@@ -89,7 +89,6 @@ class ClockSettingsActivity : ClockBaseActivity() {
                     )
                 ),
             ),
-            bin = false,
             helpUrl = "$REPO#readme",
             aboutPage = ABOUT,
         )

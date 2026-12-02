@@ -125,6 +125,12 @@ class ClockApp : org.fossify.commons.FossifyApp() {
     override fun onCreate() {
         super.onCreate()
         family.plenty.share.PlentyData.app = ClockData
+        // the recycle bin puts deleted alarms, timers and cities back
+        family.plenty.bin.PlentyBin.restorers[ClockStore.BIN] = { c, e ->
+            val item = ClockStore.fromJson(org.json.JSONObject(e.data))
+            if (item != null) ClockStore.get(c).put(item.copyMeta(rev = 0))
+            item != null
+        }
         family.plenty.connect.ConnectSync.register(this) { c, force, done -> ClockSync.maybeSync(c, force, done) }
         family.plenty.connect.Connect.onLeft = { c -> ClockSync.forget(c) }
         family.plenty.welcome.PlentyWelcome.connectKinds = listOf(ClockSync.ALARMS to getString(R.string.clk_sync_kind))
