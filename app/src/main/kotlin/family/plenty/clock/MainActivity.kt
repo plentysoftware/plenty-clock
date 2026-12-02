@@ -184,8 +184,8 @@ class MainActivity : ClockBaseActivity() {
     // ---------------------------------------------------------------- colours and bits
 
     private val page get() = getProperBackgroundColor()
-    private val text get() = getProperTextColor()
-    private val muted get() = PlentyTheme.mix(text, page, 0.4f)
+    private val ink get() = getProperTextColor()
+    private val muted get() = PlentyTheme.mix(ink, page, 0.4f)
     private val card get() = PlentyUi.cardColor(this)
     private val accent get() = PlentyTheme.buttonColor(this)
     private val textAccent get() = PlentyTheme.textAccent(this)
@@ -310,14 +310,14 @@ class MainActivity : ClockBaseActivity() {
         left.addView(TextView(this).apply {
             text = timeText(a.hour, a.minute)
             textSize = 40f
-            setTextColor(if (a.on) text else muted)
+            setTextColor(if (a.on) ink else muted)
             includeFontPadding = false
         })
         row.addView(left, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         val sw = SwitchCompat(this).apply {
             isChecked = a.on
-            thumbTintList = ColorStateList(arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()), intArrayOf(accent, PlentyTheme.mix(card, text, 0.15f)))
-            trackTintList = ColorStateList(arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()), intArrayOf(PlentyTheme.mix(accent, card, 0.5f), PlentyTheme.mix(card, text, 0.35f)))
+            thumbTintList = ColorStateList(arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()), intArrayOf(accent, PlentyTheme.mix(card, ink, 0.15f)))
+            trackTintList = ColorStateList(arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()), intArrayOf(PlentyTheme.mix(accent, card, 0.5f), PlentyTheme.mix(card, ink, 0.35f)))
             contentDescription = getString(R.string.clk_alarm_on_for, a.label.ifBlank { timeText(a.hour, a.minute, 1f).toString() })
             setOnCheckedChangeListener { _, on ->
                 // turning a one-off alarm on: it rings at the next time from now
@@ -390,7 +390,7 @@ class MainActivity : ClockBaseActivity() {
 
     private fun notice(words: String, onClick: () -> Unit) = cardBox().apply {
         background = ripple(soft, 20)
-        addView(PlentyUi.text(this@MainActivity, words, 0.9f, PlentyTheme.readableAccent(text, soft, true)))
+        addView(PlentyUi.text(this@MainActivity, words, 0.9f, PlentyTheme.readableAccent(ink, soft, true)))
         isClickable = true
         setOnClickListener { onClick() }
     }
@@ -422,11 +422,11 @@ class MainActivity : ClockBaseActivity() {
             background = PlentyUi.rounded(this@MainActivity, card, 28)
             setPadding(dp(18), dp(18), dp(18), dp(18))
         }
-        val face = AnalogClockView(this, PlentyTheme.mix(card, page, 0.6f), text, PlentyTheme.mix(text, card, 0.6f), accent)
+        val face = AnalogClockView(this, PlentyTheme.mix(card, page, 0.6f), ink, PlentyTheme.mix(ink, card, 0.6f), accent)
         face.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         head.addView(face, LinearLayout.LayoutParams(dp(124), dp(124)))
         val words = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(18), 0, 0, 0) }
-        val big = TextView(this).apply { textSize = 44f; setTextColor(text); typeface = Typeface.create("sans-serif-light", Typeface.NORMAL); includeFontPadding = false }
+        val big = TextView(this).apply { textSize = 44f; setTextColor(ink); typeface = Typeface.create("sans-serif-light", Typeface.NORMAL); includeFontPadding = false }
         val date = PlentyUi.text(this, "", 0.95f, muted)
         words.addView(big)
         words.addView(date)
@@ -453,7 +453,7 @@ class MainActivity : ClockBaseActivity() {
             left.addView(PlentyUi.text(this, c.name, 1.05f, bold = true))
             left.addView(PlentyUi.text(this, Zones.dayText(this, c.zone) + " · " + Zones.offsetText(this, c.zone), 0.82f, muted))
             box.addView(left, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-            val t = TextView(this).apply { textSize = 30f; setTextColor(text); typeface = Typeface.create("sans-serif-light", Typeface.NORMAL) }
+            val t = TextView(this).apply { textSize = 30f; setTextColor(ink); typeface = Typeface.create("sans-serif-light", Typeface.NORMAL) }
             box.addView(t)
             times.add(t to c.zone)
             col.addView(box)
@@ -494,7 +494,7 @@ class MainActivity : ClockBaseActivity() {
         val field = EditText(this).apply {
             hint = getString(R.string.clk_search_cities)
             setSingleLine()
-            setTextColor(text)
+            setTextColor(ink)
             setHintTextColor(muted)
         }
         box.addView(field)
@@ -507,7 +507,7 @@ class MainActivity : ClockBaseActivity() {
                 listBox.addView(TextView(this).apply {
                     this.text = name
                     textSize = 16f
-                    setTextColor(this@MainActivity.text)
+                    setTextColor(this@MainActivity.ink)
                     minHeight = dp(48)
                     gravity = Gravity.CENTER_VERTICAL
                     setPadding(dp(4), 0, dp(4), 0)
@@ -544,7 +544,7 @@ class MainActivity : ClockBaseActivity() {
             val ring = RingView(this, soft, accent, dp(11).toFloat())
             ringBox.addView(ring, FrameLayout.LayoutParams(dp(220), dp(220), Gravity.CENTER))
             val inner = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER }
-            val left = TextView(this).apply { textSize = 46f; setTextColor(text); typeface = Typeface.create("sans-serif-light", Typeface.NORMAL); gravity = Gravity.CENTER }
+            val left = TextView(this).apply { textSize = 46f; setTextColor(ink); typeface = Typeface.create("sans-serif-light", Typeface.NORMAL); gravity = Gravity.CENTER }
             val sub = PlentyUi.text(this, "", 0.8f, muted).apply { gravity = Gravity.CENTER }
             inner.addView(left)
             inner.addView(sub)
@@ -578,7 +578,7 @@ class MainActivity : ClockBaseActivity() {
         fun showTyped() {
             val d = typed.padStart(6, '0')
             shown.text = "${d.substring(0, 2)}h ${d.substring(2, 4)}m ${d.substring(4)}s"
-            shown.setTextColor(if (typed.isEmpty()) muted else text)
+            shown.setTextColor(if (typed.isEmpty()) muted else ink)
         }
         showTyped()
         entry.addView(shown, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(6); bottomMargin = dp(10) })
@@ -590,7 +590,7 @@ class MainActivity : ClockBaseActivity() {
                     text = k
                     textSize = 22f
                     gravity = Gravity.CENTER
-                    setTextColor(text)
+                    setTextColor(ink)
                     background = ripple(PlentyTheme.mix(card, page, 0.6f), 20)
                     isClickable = true
                     contentDescription = if (k == "⌫") getString(R.string.clk_delete_digit) else k
@@ -674,7 +674,7 @@ class MainActivity : ClockBaseActivity() {
     }
 
     private fun askLabel(title: String, start: String, done: (String) -> Unit) {
-        val field = EditText(this).apply { setText(start); setSingleLine(); hint = getString(R.string.clk_label_hint); setTextColor(text); setHintTextColor(muted) }
+        val field = EditText(this).apply { setText(start); setSingleLine(); hint = getString(R.string.clk_label_hint); setTextColor(ink); setHintTextColor(muted) }
         val box = FrameLayout(this).apply { setPadding(dp(20), dp(8), dp(20), 0); addView(field) }
         AlertDialog.Builder(this).setTitle(title).setView(box)
             .setPositiveButton(R.string.clk_save) { _, _ -> done(field.text.toString().trim()) }
@@ -698,7 +698,7 @@ class MainActivity : ClockBaseActivity() {
             background = PlentyUi.rounded(this@MainActivity, card, 28)
             setPadding(dp(18), dp(36), dp(18), dp(24))
         }
-        val big = TextView(this).apply { textSize = 58f; setTextColor(text); typeface = Typeface.create("sans-serif-light", Typeface.NORMAL); gravity = Gravity.CENTER }
+        val big = TextView(this).apply { textSize = 58f; setTextColor(ink); typeface = Typeface.create("sans-serif-light", Typeface.NORMAL); gravity = Gravity.CENTER }
         box.addView(big)
         val buttons = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         val elapsed = Stopwatch.elapsed(this)
@@ -725,10 +725,10 @@ class MainActivity : ClockBaseActivity() {
                 val c = when {
                     splits.size > 1 && splits[i] == fastest -> PlentyTheme.readableAccent(0xFF2E9E5B.toInt(), card, true)
                     splits.size > 1 && splits[i] == slowest -> PlentyTheme.readableAccent(0xFFD9534F.toInt(), card, true)
-                    else -> text
+                    else -> ink
                 }
                 row.addView(PlentyUi.text(this, "+" + Stopwatch.format(splits[i]), 0.95f, c).apply { setPadding(0, 0, dp(18), 0) })
-                row.addView(PlentyUi.text(this, Stopwatch.format(laps[i]), 0.95f, text, bold = true))
+                row.addView(PlentyUi.text(this, Stopwatch.format(laps[i]), 0.95f, ink, bold = true))
                 list.addView(row)
             }
             col.addView(list)

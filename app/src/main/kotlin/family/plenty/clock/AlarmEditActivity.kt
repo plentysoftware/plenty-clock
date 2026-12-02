@@ -77,8 +77,8 @@ class AlarmEditActivity : ClockBaseActivity() {
     }
 
     private val page get() = getProperBackgroundColor()
-    private val text get() = getProperTextColor()
-    private val muted get() = PlentyTheme.mix(text, page, 0.4f)
+    private val ink get() = getProperTextColor()
+    private val muted get() = PlentyTheme.mix(ink, page, 0.4f)
     private val card get() = PlentyUi.cardColor(this)
     private val accent get() = PlentyTheme.buttonColor(this)
     private val soft get() = PlentyTheme.mix(card, accent, if (PlentyTheme.isDark(this)) 0.28f else 0.2f)
@@ -116,7 +116,7 @@ class AlarmEditActivity : ClockBaseActivity() {
         timeBox.addView(TextView(this).apply {
             text = timeText(alarm.hour, alarm.minute)
             textSize = 64f
-            setTextColor(text)
+            setTextColor(ink)
             typeface = Typeface.create("sans-serif-light", Typeface.NORMAL)
         })
         Alarms.nextAt(alarm.copy(on = true, setAt = System.currentTimeMillis(), skipUntil = 0), System.currentTimeMillis())?.let {
@@ -135,7 +135,7 @@ class AlarmEditActivity : ClockBaseActivity() {
                 textSize = 14f
                 setTypeface(typeface, Typeface.BOLD)
                 val bg = if (on) accent else card
-                setTextColor(if (on) PlentyTheme.onColor(bg) else text)
+                setTextColor(if (on) PlentyTheme.onColor(bg) else ink)
                 background = ripple(bg, 22)
                 isClickable = true
                 contentDescription = DayOfWeek.of(d).getDisplayName(TextStyle.FULL, Locale.getDefault()) + if (on) ", " + getString(R.string.clk_on) else ""
@@ -184,8 +184,8 @@ class AlarmEditActivity : ClockBaseActivity() {
             addView(SwitchCompat(this@AlarmEditActivity).apply {
                 isChecked = alarm.vibrate
                 contentDescription = getString(R.string.clk_vibrate)
-                thumbTintList = ColorStateList(arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()), intArrayOf(accent, PlentyTheme.mix(card, text, 0.15f)))
-                trackTintList = ColorStateList(arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()), intArrayOf(PlentyTheme.mix(accent, card, 0.5f), PlentyTheme.mix(card, text, 0.35f)))
+                thumbTintList = ColorStateList(arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()), intArrayOf(accent, PlentyTheme.mix(card, ink, 0.15f)))
+                trackTintList = ColorStateList(arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()), intArrayOf(PlentyTheme.mix(accent, card, 0.5f), PlentyTheme.mix(card, ink, 0.35f)))
                 setOnCheckedChangeListener { _, v -> alarm = alarm.copy(vibrate = v) }
             })
         })
@@ -232,7 +232,7 @@ class AlarmEditActivity : ClockBaseActivity() {
     }
 
     private fun askLabel() {
-        val field = EditText(this).apply { setText(alarm.label); setSingleLine(); hint = getString(R.string.clk_label_hint); setTextColor(text); setHintTextColor(muted) }
+        val field = EditText(this).apply { setText(alarm.label); setSingleLine(); hint = getString(R.string.clk_label_hint); setTextColor(ink); setHintTextColor(muted) }
         val box = android.widget.FrameLayout(this).apply { setPadding(dp(20), dp(8), dp(20), 0); addView(field) }
         AlertDialog.Builder(this).setTitle(R.string.clk_label).setView(box)
             .setPositiveButton(R.string.clk_save) { _, _ -> alarm = alarm.copy(label = field.text.toString().trim().take(60)); draw() }
