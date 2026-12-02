@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="clock_icon_background">#FF3B4A57</color>
+    <color name="plenty_default_bar">#FF3B4A57</color>
+    <color name="plenty_default_accent">#FFFFC23D</color>
+</resources>
