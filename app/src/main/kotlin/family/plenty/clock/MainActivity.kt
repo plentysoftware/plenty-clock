@@ -255,6 +255,8 @@ class MainActivity : ClockBaseActivity() {
             TIMER -> drawTimers()
             else -> drawStopwatch()
         }
+        // the first delete says where it went (the recycle bin)
+        family.plenty.bin.PlentyBin.tellIfPending(this)
     }
 
     private fun add() {

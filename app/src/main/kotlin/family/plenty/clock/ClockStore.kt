@@ -12,6 +12,7 @@ import java.util.UUID
  * here since the last sync), so the same alarms come back on a new phone.
  */
 class ClockStore private constructor(context: Context) {
+    private val app = context.applicationContext
     private val file = File(context.applicationContext.filesDir, "clock.json")
     private val items = LinkedHashMap<String, Item>()
     private val listeners = ArrayList<() -> Unit>()
@@ -98,7 +99,19 @@ class ClockStore private constructor(context: Context) {
         save()
     }
 
+    /** Deleting: a copy goes to the recycle bin for 30 days first. */
     fun delete(id: String) {
+        synchronized(this) { items[id] }?.takeIf { !it.deleted }?.let { old ->
+            val (title, detail) = when (old) {
+                is Alarm -> (old.label.ifBlank { app.getString(R.string.clk_alarm) }) to "%d:%02d".format(old.hour, old.minute)
+                is TimerPreset -> (old.label.ifBlank { app.getString(R.string.clk_timer) }) to "${old.seconds / 60} min"
+                is City -> old.name to app.getString(R.string.clk_world)
+            }
+            try {
+                family.plenty.bin.PlentyBin.put(app, BIN, title, detail, itemJson(old, meta = false).toString())
+            } catch (_: Exception) {
+            }
+        }
         synchronized(this) {
             val old = items[id] ?: return
             // never sent: just forget it
@@ -197,6 +210,7 @@ class ClockStore private constructor(context: Context) {
     }
 
     companion object {
+        const val BIN = "clock"
         @Volatile private var instance: ClockStore? = null
         fun get(context: Context) = instance ?: synchronized(this) { instance ?: ClockStore(context).also { instance = it } }
 
