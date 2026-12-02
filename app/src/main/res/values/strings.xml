@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Plenty Clock</string>
+    <string name="app_launcher_name">Plenty Clock</string>
+
+    <!-- Tabs -->
+    <string name="clk_alarms">Alarms</string>
+    <string name="clk_world">World</string>
+    <string name="clk_timer">Timer</string>
+    <string name="clk_stopwatch">Stopwatch</string>
+    <string name="clk_settings">Settings</string>
+    <string name="clk_more">More</string>
+
+    <!-- Alarms -->
+    <string name="clk_alarm">Alarm</string>
+    <string name="clk_add_alarm">New alarm</string>
+    <string name="clk_new_alarm">New alarm</string>
+    <string name="clk_change_alarm">Change alarm</string>
+    <string name="clk_next_alarm">Next alarm %1$s · %2$s</string>
+    <string name="clk_no_alarms_on">No alarms on</string>
+    <string name="clk_no_alarms">No alarms yet</string>
+    <string name="clk_no_alarms_hint">Tap + to set one.</string>
+    <string name="clk_alarm_on_for">Alarm %s on</string>
+    <string name="clk_rings_in">Rings %s</string>
+    <string name="clk_in_dh">in %1$d d %2$d h</string>
+    <string name="clk_in_hm">in %1$d h %2$d min</string>
+    <string name="clk_in_m">in %d min</string>
+    <string name="clk_am">am</string>
+    <string name="clk_pm">pm</string>
+    <string name="clk_once">Once</string>
+    <string name="clk_today">Today</string>
+    <string name="clk_tomorrow">Tomorrow</string>
+    <string name="clk_yesterday">Yesterday</string>
+    <string name="clk_every_day">Every day</string>
+    <string name="clk_weekdays">Weekdays</string>
+    <string name="clk_weekends">Weekends</string>
+    <string name="clk_snoozed_until">Snoozed until %s</string>
+    <string name="clk_skipping_next">Skipping the next one</string>
+    <string name="clk_cancel_snooze">Stop snoozing</string>
+    <string name="clk_skip_next">Skip the next one</string>
+    <string name="clk_dont_skip">Don\'t skip</string>
+    <string name="clk_duplicate">Make a copy</string>
+    <string name="clk_delete">Delete</string>
+    <string name="clk_delete_alarm">Delete this alarm?</string>
+    <string name="clk_delete_alarm_sure">It won\'t ring again.</string>
+    <string name="clk_needs_notifications">Allow notifications so alarms can show their Snooze and Stop buttons. Tap here.</string>
+    <string name="clk_needs_full_screen">Allow Plenty Clock to show alarms over your lock screen. Tap here.</string>
+
+    <!-- Changing an alarm -->
+    <string name="clk_change_time">Change the time</string>
+    <string name="clk_repeat">Repeat</string>
+    <string name="clk_on">on</string>
+    <string name="clk_details">Details</string>
+    <string name="clk_label">Label</string>
+    <string name="clk_label_hint">Work, gym, school run…</string>
+    <string name="clk_none">None</string>
+    <string name="clk_sound">Sound</string>
+    <string name="clk_default_sound">The phone\'s alarm sound</string>
+    <string name="clk_vibrate">Vibrate</string>
+    <string name="clk_snooze_length">Snooze for</string>
+    <string name="clk_snooze_default">As in Settings (%d min)</string>
+    <string name="clk_min">%d min</string>
+    <string name="clk_sec">%d s</string>
+    <string name="clk_h">%d h</string>
+    <string name="clk_h_min">%1$d h %2$d min</string>
+    <string name="clk_save">Save</string>
+    <string name="clk_no_sound_picker">This phone has no sound picker.</string>
+
+    <!-- Ringing -->
+    <string name="clk_snooze">Snooze</string>
+    <string name="clk_snooze_for">Snooze %d min</string>
+    <string name="clk_stop">Stop</string>
+    <string name="clk_add_minute">+1 min</string>
+    <string name="clk_times_up">Time\'s up</string>
+    <string name="clk_timer_done">Your timer is done</string>
+    <string name="clk_channel_ringing">Alarms and timers ringing</string>
+    <string name="clk_channel_timers">Timers counting down</string>
+
+    <!-- World -->
+    <string name="clk_add_city">Add a city</string>
+    <string name="clk_search_cities">Search cities</string>
+    <string name="clk_no_cities">Add cities with +, to see their time here.</string>
+    <string name="clk_same_time">Same time</string>
+    <string name="clk_ahead">%s ahead</string>
+    <string name="clk_behind">%s behind</string>
+    <string name="clk_hours">%d h</string>
+    <string name="clk_hours_minutes">%1$d h %2$d min</string>
+    <string name="clk_move_up">Move up</string>
+    <string name="clk_move_down">Move down</string>
+    <string name="clk_remove">Remove</string>
+
+    <!-- Timer -->
+    <string name="clk_set_timer">Set a timer</string>
+    <string name="clk_another_timer">Another timer</string>
+    <string name="clk_start">Start</string>
+    <string name="clk_pause">Pause</string>
+    <string name="clk_reset">Reset</string>
+    <string name="clk_paused">Paused</string>
+    <string name="clk_ends_at">Ends at %s</string>
+    <string name="clk_time_left">%s left</string>
+    <string name="clk_delete_digit">Delete a digit</string>
+    <string name="clk_save_preset">Save</string>
+    <string name="clk_saved_timers">Saved timers</string>
+    <string name="clk_saved_timers_hint">Tap to start one. Hold to remove it.</string>
+    <string name="clk_remove_preset">Remove this saved timer?</string>
+    <string name="clk_timers_running">%d running</string>
+    <string name="clk_timer_running">Running</string>
+
+    <!-- Stopwatch -->
+    <string name="clk_lap">Lap</string>
+    <string name="clk_lap_n">Lap %d</string>
+
+    <!-- Settings -->
+    <string name="clk_settings_desc">Alarm sounds, snooze, timers, world clocks, Plenty Connect, and the look of the app.</string>
+    <string name="clk_section_clock">Clock</string>
+    <string name="clk_snooze_short">Snooze %d min</string>
+    <string name="clk_alarms_desc">How alarms sound, how long they snooze, and making sure they always ring.</string>
+    <string name="clk_when_it_rings">When it rings</string>
+    <string name="clk_sound_info">For alarms without a sound of their own.</string>
+    <string name="clk_phone_sound">The phone\'s alarm sound</string>
+    <string name="clk_louder">Get louder slowly</string>
+    <string name="clk_louder_info">Starts quietly and reaches full volume in about a minute.</string>
+    <string name="clk_silence_after">Stop ringing after</string>
+    <string name="clk_silence_after_info">If nobody answers, an alarm snoozes and a timer stops.</string>
+    <string name="clk_never">Never</string>
+    <string name="clk_volume_buttons">Volume buttons</string>
+    <string name="clk_volume_buttons_info">What they do while an alarm rings.</string>
+    <string name="clk_change_volume">Change the volume</string>
+    <string name="clk_make_sure">Making sure alarms ring</string>
+    <string name="clk_make_sure_note">Plenty Clock uses Android\'s own alarm clock, so alarms ring on time even in battery saver. These let the ringing screen show over your lock screen.</string>
+    <string name="clk_exact_alarms">Alarms and reminders</string>
+    <string name="clk_exact_alarms_info">Rings at exactly the right time.</string>
+    <string name="clk_full_screen">Full-screen alarms</string>
+    <string name="clk_full_screen_info">Shows Snooze and Stop over the lock screen.</string>
+    <string name="clk_battery">Battery</string>
+    <string name="clk_battery_info">Some phones close apps to save battery. If alarms are ever late, let Plenty Clock run freely here.</string>
+    <string name="clk_allowed">Allowed</string>
+    <string name="clk_not_allowed">Not allowed</string>
+    <string name="clk_timer_and_stopwatch">Timer and stopwatch</string>
+    <string name="clk_timers_desc">The sound for timers.</string>
+    <string name="clk_timer_sound">Timer sound</string>
+    <string name="clk_timers_note">Timers and the stopwatch keep going when you close the app. Saved timers are saved with Plenty Connect; running ones stay on this phone.</string>
+    <string name="clk_world_desc">Your own city and the clocks for other places.</string>
+    <string name="clk_home_city">Show your own city</string>
+    <string name="clk_home_city_info">Under the clock at the top of World.</string>
+    <string name="clk_about">About Plenty Clock</string>
+    <string name="clk_about_desc">Version, licence and source code.</string>
+    <string name="clk_version">Version</string>
+    <string name="clk_licence">Licence</string>
+    <string name="clk_source">Source code</string>
+    <string name="clk_privacy">Your alarms stay on this phone, and on your own Plenty Connect server if you join one. No ads, no account, no tracking.</string>
+    <string name="clk_sync_kind">Alarms, saved timers and world clocks</string>
+
+    <!-- Your data -->
+    <string name="clk_not_backup">That isn\'t a Plenty Clock file.</string>
+    <string name="clk_imported">Added %d alarms, timers and cities</string>
+</resources>
