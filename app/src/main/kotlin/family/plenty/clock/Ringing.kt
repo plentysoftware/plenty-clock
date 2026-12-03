@@ -50,6 +50,15 @@ object Ringing {
     const val ACTION_STOP = "family.plenty.clock.STOP"
     const val ACTION_SNOOZE = "family.plenty.clock.SNOOZE"
     const val ACTION_MINUTE = "family.plenty.clock.MINUTE"
+    const val ACTION_MUSIC_OK = "family.plenty.clock.MUSIC_OK"
+    const val ACTION_MUSIC_FAILED = "family.plenty.clock.MUSIC_FAILED"
+
+    /** The alarm whose music the ringing screen has already asked Plenty Music for (so it asks once). */
+    @Volatile var musicAskedFor: String? = null
+
+    /** The alarm's sound, if it's music from Plenty Music. */
+    fun musicSound(context: Context, kind: String, id: String): String? =
+        if (kind == ALARM) ClockStore.get(context).alarm(id)?.sound?.takeIf { WakeMusic.isMusic(it) } else null
 
     /** What's ringing now (kind, id), for the ringing screen. */
     @Volatile var now: Pair<String, String>? = null
@@ -72,6 +81,7 @@ object Ringing {
     fun snooze(context: Context) {
         val (kind, id) = now ?: return
         if (kind == ALARM) {
+            if (musicSound(context, kind, id) != null) WakeMusic.pause(context)
             val a = ClockStore.get(context).alarm(id)
             val mins = a?.snooze?.takeIf { it > 0 } ?: ClockPrefs(context).snoozeMinutes
             Snooze.snooze(context, id, mins)
@@ -110,6 +120,7 @@ class RingService : Service() {
     private var player: MediaPlayer? = null
     private var vibrator: Vibrator? = null
     private val handler = Handler(Looper.getMainLooper())
+    private val musicWait = Handler(Looper.getMainLooper())
     private var volume = 0f
     private var focus: android.media.AudioFocusRequest? = null
 
@@ -120,6 +131,13 @@ class RingService : Service() {
             Ringing.ACTION_STOP -> { Ringing.stop(this); return START_NOT_STICKY }
             Ringing.ACTION_SNOOZE -> { Ringing.snooze(this); return START_NOT_STICKY }
             Ringing.ACTION_MINUTE -> { Ringing.addMinute(this); return START_NOT_STICKY }
+            Ringing.ACTION_MUSIC_OK -> { musicWait.removeCallbacksAndMessages(null); if (Ringing.now == null) stopSelf(); return START_NOT_STICKY }
+            Ringing.ACTION_MUSIC_FAILED -> {
+                musicWait.removeCallbacksAndMessages(null)
+                val ringing = Ringing.now
+                if (ringing == null) stopSelf() else if (player == null) ringSound(ringing.first, ringing.second, ignoreMusic = true)
+                return START_NOT_STICKY
+            }
         }
         val kind = intent?.getStringExtra("kind") ?: Ringing.ALARM
         val id = intent?.getStringExtra(Alarms.EXTRA_ID) ?: run { stopSelf(); return START_NOT_STICKY }
@@ -130,6 +148,7 @@ class RingService : Service() {
         }
         // a second one while one rings: the new one takes over
         stopSound()
+        if (Ringing.now != kind to id) Ringing.musicAskedFor = null
         Ringing.now = kind to id
         Ringing.channel(this)
         val note = notification(kind, id)
@@ -167,10 +186,24 @@ class RingService : Service() {
     }
 
     private fun play(kind: String, id: String) {
+        val alarm = if (kind == Ringing.ALARM) ClockStore.get(this).alarm(id) else null
+        if (Ringing.musicSound(this, kind, id) != null) {
+            // the ringing screen asks Plenty Music to play; if no music has started in a while, the usual sound rings
+            if (alarm?.vibrate != false) vibrate()
+            musicWait.removeCallbacksAndMessages(null)
+            musicWait.postDelayed({ if (player == null && Ringing.now == kind to id) ringSound(kind, id, ignoreMusic = true) }, WakeMusic.WAIT_MS)
+            return
+        }
+        ringSound(kind, id, ignoreMusic = false)
+        if (alarm?.vibrate != false) vibrate()
+    }
+
+    private fun ringSound(kind: String, id: String, ignoreMusic: Boolean) {
         val prefs = ClockPrefs(this)
         val alarm = if (kind == Ringing.ALARM) ClockStore.get(this).alarm(id) else null
         val chosen = when (kind) {
-            Ringing.ALARM -> alarm?.sound?.ifEmpty { null } ?: prefs.alarmSound.ifEmpty { null }
+            Ringing.ALARM -> alarm?.sound?.takeUnless { it.isEmpty() || (ignoreMusic && WakeMusic.isMusic(it)) }
+                ?: prefs.alarmSound.takeUnless { it.isEmpty() || WakeMusic.isMusic(it) }
             else -> prefs.timerSound.ifEmpty { null }
         }
         val uri = chosen?.let { Uri.parse(it) } ?: RingtoneManager.getActualDefaultRingtoneUri(this, RingtoneManager.TYPE_ALARM)
@@ -204,7 +237,6 @@ class RingService : Service() {
             }
         }
         if (slow) rise()
-        if (alarm?.vibrate != false) vibrate()
     }
 
     /** From quiet to full over about a minute. */
@@ -233,6 +265,7 @@ class RingService : Service() {
 
     private fun stopSound() {
         handler.removeCallbacksAndMessages(null)
+        musicWait.removeCallbacksAndMessages(null)
         try { player?.stop() } catch (_: Exception) {}
         player?.release()
         player = null
@@ -271,6 +304,28 @@ class RingActivity : ClockBaseActivity() {
             return
         }
         draw()
+        askForMusic()
+    }
+
+    /** Wake-up music: ask Plenty Music to play (once for each ring). */
+    private fun askForMusic() {
+        val (kind, id) = Ringing.now ?: return
+        val sound = Ringing.musicSound(this, kind, id) ?: return
+        if (Ringing.musicAskedFor == id) return
+        Ringing.musicAskedFor = id
+        val fade = if (ClockPrefs(this).louderSlowly) 60 else 5
+        if (!WakeMusic.play(this, sound, fade)) tellService(Ringing.ACTION_MUSIC_FAILED)
+    }
+
+    private fun tellService(action: String) {
+        try { startService(Intent(this, RingService::class.java).setAction(action)) } catch (_: Exception) {}
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        @Suppress("DEPRECATION")
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == WakeMusic.REQUEST) tellService(if (resultCode == RESULT_OK) Ringing.ACTION_MUSIC_OK else Ringing.ACTION_MUSIC_FAILED)
     }
 
     override fun onDestroy() {

@@ -20,7 +20,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.SwitchCompat
 import family.plenty.theme.PlentyTheme
+import family.plenty.ui.PlentyChoice
 import family.plenty.ui.PlentyDialogs
+import family.plenty.ui.choose
 import family.plenty.ui.PlentyTopBar
 import family.plenty.ui.PlentyUi
 import family.plenty.ui.showPlenty
@@ -48,6 +50,15 @@ class AlarmEditActivity : ClockBaseActivity() {
         }
         if (r.resultCode == RESULT_OK) {
             alarm = if (uri == null) alarm.copy(sound = "", soundName = "") else alarm.copy(sound = uri.toString(), soundName = RingtoneManager.getRingtone(this, uri)?.getTitle(this) ?: "")
+            draw()
+        }
+    }
+
+    private val pickMusic = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
+        val play = r.data?.getStringExtra("play")
+        if (r.resultCode == RESULT_OK && !play.isNullOrBlank()) {
+            val name = r.data?.getStringExtra("name").orEmpty()
+            alarm = alarm.copy(sound = WakeMusic.PREFIX + play, soundName = "Plenty Music: " + name.ifBlank { "music" })
             draw()
         }
     }
@@ -246,12 +257,22 @@ class AlarmEditActivity : ClockBaseActivity() {
     }
 
     private fun chooseSound() {
+        if (!WakeMusic.available(this)) return chooseRingtone()
+        PlentyDialogs.choose(this, getString(R.string.clk_sound), null, listOf(
+            PlentyChoice("A sound", "A ringtone or alarm sound on this phone") { chooseRingtone() },
+            PlentyChoice("Music from Plenty Music", "A playlist, your liked songs or a mix, getting louder slowly. If it can't play, the alarm sound rings instead.") {
+                try { pickMusic.launch(Intent(WakeMusic.ACTION_PICK).setPackage(WakeMusic.PACKAGE)) } catch (_: Exception) { chooseRingtone() }
+            },
+        ))
+    }
+
+    private fun chooseRingtone() {
         val i = Intent(RingtoneManager.ACTION_RINGTONE_PICKER)
             .putExtra(RingtoneManager.EXTRA_RINGTONE_TYPE, RingtoneManager.TYPE_ALARM)
             .putExtra(RingtoneManager.EXTRA_RINGTONE_TITLE, getString(R.string.clk_sound))
             .putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, true)
             .putExtra(RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, false)
-            .putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, alarm.sound.ifEmpty { null }?.let { Uri.parse(it) })
+            .putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, alarm.sound.takeUnless { it.isEmpty() || WakeMusic.isMusic(it) }?.let { Uri.parse(it) })
         try {
             pickSound.launch(i)
         } catch (_: Exception) {
