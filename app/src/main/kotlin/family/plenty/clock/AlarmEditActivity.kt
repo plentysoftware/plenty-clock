@@ -1,5 +1,6 @@
 package family.plenty.clock
 
+import org.fossify.commons.extensions.getTimePickerDialogTheme
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.graphics.Typeface
@@ -224,11 +225,16 @@ class AlarmEditActivity : ClockBaseActivity() {
     }
 
     private fun pickTime() {
-        val theme = if (PlentyTheme.isDark(this)) android.R.style.Theme_DeviceDefault_Dialog_Alert else android.R.style.Theme_DeviceDefault_Light_Dialog_Alert
-        android.app.TimePickerDialog(this, theme, { _, h, m ->
+        // the same clock face as Plenty Calendar's, in the app's colours (not Android's own blue)
+        val picker = android.app.TimePickerDialog(this, getTimePickerDialogTheme(), { _, h, m ->
             alarm = alarm.copy(hour = h, minute = m)
             draw()
-        }, alarm.hour, alarm.minute, DateFormat.is24HourFormat(this)).show()
+        }, alarm.hour, alarm.minute, DateFormat.is24HourFormat(this))
+        picker.show()
+        val accent = PlentyTheme.textAccent(this)
+        listOf(android.content.DialogInterface.BUTTON_POSITIVE, android.content.DialogInterface.BUTTON_NEGATIVE).forEach {
+            picker.getButton(it)?.apply { setTextColor(accent); isAllCaps = false }
+        }
     }
 
     private fun askLabel() {
