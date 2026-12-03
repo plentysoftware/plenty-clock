@@ -44,7 +44,7 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
-          script: python3 tools/sizes.py sizes.apk out 2>&1 | tee -a build.log
+          script: bash -o pipefail -c 'python3 tools/sizes.py sizes.apk out 2>&1 | tee -a build.log'
       - name: Save the screenshots and report
         if: always()
         env:

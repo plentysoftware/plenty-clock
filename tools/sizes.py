@@ -24,7 +24,7 @@ n_shot = 0
 def sh(*args, timeout=60):
     try:
         return subprocess.run(args, capture_output=True, text=True, timeout=timeout).stdout
-    except subprocess.TimeoutExpired:
+    except (subprocess.TimeoutExpired, OSError):
         return ""
 
 
@@ -36,13 +36,8 @@ def shell(cmd, timeout=60):
     return adb("shell", cmd, timeout=timeout)
 
 
-def package_of(apk):
-    out = sh("aapt2", "dump", "badging", apk) or sh("aapt", "dump", "badging", apk)
-    m = re.search(r"package: name='([^']+)'", out)
-    return m.group(1) if m else "org.plentysoftware.clock.debug"
-
-
-PKG = package_of(APK)
+# the debug build's app ID (DebugCheck is only in debug builds)
+PKG = os.environ.get("PLENTY_PKG", "org.plentysoftware.clock.debug")
 CHECK = f"am broadcast -a org.plentysoftware.clock.debug.CHECK -p {PKG}"
 
 
@@ -246,4 +241,10 @@ def main():
     print(f"{len(problems)} problems")
 
 
-main()
+try:
+    main()
+except Exception as e:
+    # still a report, saying what stopped it
+    with open(os.path.join(OUT, "report.md"), "w") as f:
+        f.write(f"# Screen sizes check: {PKG}\n\n## Problems\n\n- The check stopped: {e!r}\n" + "\n".join(report) + "\n")
+    raise
