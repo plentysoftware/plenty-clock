@@ -1,4 +1,4 @@
-package family.plenty.clock
+package org.plentysoftware.clock
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull

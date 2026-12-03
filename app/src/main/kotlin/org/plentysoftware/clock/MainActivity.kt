@@ -1,4 +1,4 @@
-package family.plenty.clock
+package org.plentysoftware.clock
 
 import android.content.Intent
 import android.content.res.ColorStateList
@@ -28,12 +28,12 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.SwitchCompat
 import androidx.core.view.ViewCompat
 import com.google.android.material.floatingactionbutton.FloatingActionButton
-import family.plenty.theme.PlentyTheme
-import family.plenty.ui.PlentyBottomBar
-import family.plenty.ui.PlentyDialogs
-import family.plenty.ui.PlentyTopBar
-import family.plenty.ui.PlentyUi
-import family.plenty.ui.showPlenty
+import org.plentysoftware.theme.PlentyTheme
+import org.plentysoftware.ui.PlentyBottomBar
+import org.plentysoftware.ui.PlentyDialogs
+import org.plentysoftware.ui.PlentyTopBar
+import org.plentysoftware.ui.PlentyUi
+import org.plentysoftware.ui.showPlenty
 import org.fossify.commons.activities.BaseSimpleActivity
 import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperTextColor
@@ -120,7 +120,7 @@ class MainActivity : ClockBaseActivity() {
         setContentView(root)
         store.onChange(changed)
         Timers.onChange(changed)
-        family.plenty.welcome.PlentyWelcome.maybeShow(this)
+        org.plentysoftware.welcome.PlentyWelcome.maybeShow(this)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
@@ -155,7 +155,7 @@ class MainActivity : ClockBaseActivity() {
         tick()
         Alarms.schedule(this)
         ClockSync.maybeSync(this)
-        family.plenty.connect.ConnectSync.schedule(this)
+        org.plentysoftware.connect.ConnectSync.schedule(this)
     }
 
     override fun onPause() {
@@ -256,7 +256,7 @@ class MainActivity : ClockBaseActivity() {
             else -> drawStopwatch()
         }
         // the first delete says where it went (the recycle bin)
-        family.plenty.bin.PlentyBin.tellIfPending(this)
+        org.plentysoftware.bin.PlentyBin.tellIfPending(this)
     }
 
     private fun add() {

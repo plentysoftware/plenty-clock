@@ -1,1 +1,1 @@
--keep class family.plenty.clock.** { *; }
+-keep class org.plentysoftware.clock.** { *; }

@@ -1,10 +1,10 @@
-package family.plenty.clock
+package org.plentysoftware.clock
 
 import android.content.Context
-import family.plenty.connect.Connect
-import family.plenty.connect.ConnectPull
-import family.plenty.share.PlentyDataSource
-import family.plenty.share.PlentyExport
+import org.plentysoftware.connect.Connect
+import org.plentysoftware.connect.ConnectPull
+import org.plentysoftware.share.PlentyDataSource
+import org.plentysoftware.share.PlentyExport
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.booleanOrNull
@@ -124,20 +124,20 @@ object ClockData : PlentyDataSource {
 class ClockApp : org.fossify.commons.FossifyApp() {
     override fun onCreate() {
         super.onCreate()
-        family.plenty.share.PlentyData.app = ClockData
+        org.plentysoftware.share.PlentyData.app = ClockData
         // the recycle bin puts deleted alarms, timers and cities back
-        family.plenty.bin.PlentyBin.restorers[ClockStore.BIN] = { c, e ->
+        org.plentysoftware.bin.PlentyBin.restorers[ClockStore.BIN] = { c, e ->
             val item = ClockStore.fromJson(org.json.JSONObject(e.data))
             if (item != null) ClockStore.get(c).put(item.copyMeta(rev = 0))
             item != null
         }
-        family.plenty.connect.ConnectSync.register(this) { c, force, done -> ClockSync.maybeSync(c, force, done) }
-        family.plenty.connect.Connect.onLeft = { c -> ClockSync.forget(c) }
-        family.plenty.welcome.PlentyWelcome.connectKinds = listOf(ClockSync.ALARMS to getString(R.string.clk_sync_kind))
+        org.plentysoftware.connect.ConnectSync.register(this) { c, force, done -> ClockSync.maybeSync(c, force, done) }
+        org.plentysoftware.connect.Connect.onLeft = { c -> ClockSync.forget(c) }
+        org.plentysoftware.welcome.PlentyWelcome.connectKinds = listOf(ClockSync.ALARMS to getString(R.string.clk_sync_kind))
         // anything changed (here, or from your other phones): set with Android again, and sent soon
         ClockStore.get(this).onChange {
             Alarms.schedule(this)
-            family.plenty.connect.ConnectSync.soon(this)
+            org.plentysoftware.connect.ConnectSync.soon(this)
         }
         Alarms.schedule(this)
         Timers.reschedule(this)

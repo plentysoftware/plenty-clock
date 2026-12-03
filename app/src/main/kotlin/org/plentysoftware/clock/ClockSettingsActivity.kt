@@ -1,4 +1,4 @@
-package family.plenty.clock
+package org.plentysoftware.clock
 
 import android.app.Activity
 import android.content.Intent
@@ -7,12 +7,12 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContracts
-import family.plenty.settings.ConnectPage
-import family.plenty.settings.PlentySettingsScreen
-import family.plenty.settings.SettingsPage
-import family.plenty.settings.SettingsRow
-import family.plenty.settings.SettingsSection
-import family.plenty.settings.SharedPages
+import org.plentysoftware.settings.ConnectPage
+import org.plentysoftware.settings.PlentySettingsScreen
+import org.plentysoftware.settings.SettingsPage
+import org.plentysoftware.settings.SettingsRow
+import org.plentysoftware.settings.SettingsSection
+import org.plentysoftware.settings.SharedPages
 import org.fossify.commons.extensions.toast
 
 /** Plenty Clock's settings: alarms and timers first, then the pages every Plenty app has. */
@@ -205,6 +205,6 @@ class ClockSettingsActivity : ClockBaseActivity() {
         const val TIMERS = "timers"
         const val WORLD = "world"
         const val ABOUT = "about"
-        private const val REPO = "https://github.com/d-plenty/plenty-clock"
+        private const val REPO = "https://github.com/plentysoftware/plenty-clock"
     }
 }

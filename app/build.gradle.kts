@@ -14,7 +14,7 @@ base {
 }
 
 android {
-    namespace = "family.plenty.clock"
+    namespace = "org.plentysoftware.clock"
     compileSdk = libs.versions.app.build.compileSDKVersion.get().toInt()
 
     defaultConfig {

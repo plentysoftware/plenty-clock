@@ -1,4 +1,4 @@
-package family.plenty.clock
+package org.plentysoftware.clock
 
 import android.app.KeyguardManager
 import android.app.Notification
@@ -34,8 +34,8 @@ import android.widget.TextView
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
-import family.plenty.theme.PlentyTheme
-import family.plenty.ui.PlentyUi
+import org.plentysoftware.theme.PlentyTheme
+import org.plentysoftware.ui.PlentyUi
 import java.util.Date
 
 /**
@@ -47,11 +47,11 @@ object Ringing {
     const val TIMER = "timer"
     const val CHANNEL = "ringing"
     const val NOTE_ID = 7002
-    const val ACTION_STOP = "family.plenty.clock.STOP"
-    const val ACTION_SNOOZE = "family.plenty.clock.SNOOZE"
-    const val ACTION_MINUTE = "family.plenty.clock.MINUTE"
-    const val ACTION_MUSIC_OK = "family.plenty.clock.MUSIC_OK"
-    const val ACTION_MUSIC_FAILED = "family.plenty.clock.MUSIC_FAILED"
+    const val ACTION_STOP = "org.plentysoftware.clock.STOP"
+    const val ACTION_SNOOZE = "org.plentysoftware.clock.SNOOZE"
+    const val ACTION_MINUTE = "org.plentysoftware.clock.MINUTE"
+    const val ACTION_MUSIC_OK = "org.plentysoftware.clock.MUSIC_OK"
+    const val ACTION_MUSIC_FAILED = "org.plentysoftware.clock.MUSIC_FAILED"
 
     /** The alarm whose music the ringing screen has already asked Plenty Music for (so it asks once). */
     @Volatile var musicAskedFor: String? = null

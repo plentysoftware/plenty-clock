@@ -19,7 +19,7 @@
 
     <!-- Plenty Music, to wake up to it -->
     <queries>
-        <package android:name="family.plenty.music" />
+        <package android:name="org.plentysoftware.music" />
     </queries>
 
     <application
@@ -34,7 +34,7 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
 
-        <activity
+        <activity android:label="@string/app_home_name"
             android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleTask">
@@ -61,7 +61,7 @@
             android:launchMode="singleInstance"
             android:showWhenLocked="true"
             android:turnScreenOn="true"
-            android:taskAffinity="family.plenty.clock.ringing" />
+            android:taskAffinity="org.plentysoftware.clock.ringing" />
 
         <activity
             android:name=".ClockSettingsActivity"

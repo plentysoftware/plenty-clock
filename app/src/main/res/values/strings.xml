@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Plenty Clock</string>
     <string name="app_launcher_name">Plenty Clock</string>
+    <string name="app_home_name">Clock</string>
 
     <!-- Tabs -->
     <string name="clk_alarms">Alarms</string>

@@ -1,4 +1,4 @@
-package family.plenty.clock
+package org.plentysoftware.clock
 
 import android.app.AlarmManager
 import android.app.PendingIntent
@@ -19,7 +19,7 @@ import java.util.Locale
  * Only the next ring of each alarm is set; when it rings, the one after is set.
  */
 object Alarms {
-    const val ACTION_RING = "family.plenty.clock.RING"
+    const val ACTION_RING = "org.plentysoftware.clock.RING"
     const val EXTRA_ID = "id"
 
     /**

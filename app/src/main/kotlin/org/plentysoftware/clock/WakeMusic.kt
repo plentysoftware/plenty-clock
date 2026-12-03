@@ -1,4 +1,4 @@
-package family.plenty.clock
+package org.plentysoftware.clock
 
 import android.app.Activity
 import android.content.Context
@@ -11,11 +11,11 @@ import android.content.Intent
  * alarm's usual sound rings instead, so an alarm is never silent.
  */
 object WakeMusic {
-    const val PACKAGE = "family.plenty.music"
+    const val PACKAGE = "org.plentysoftware.music"
     const val PREFIX = "plentymusic:"
-    const val ACTION_PICK = "family.plenty.music.action.PICK_WAKE"
-    const val ACTION_PLAY = "family.plenty.music.action.WAKE_PLAY"
-    const val ACTION_PAUSE = "family.plenty.music.action.WAKE_PAUSE"
+    const val ACTION_PICK = "org.plentysoftware.music.action.PICK_WAKE"
+    const val ACTION_PLAY = "org.plentysoftware.music.action.WAKE_PLAY"
+    const val ACTION_PAUSE = "org.plentysoftware.music.action.WAKE_PAUSE"
     const val REQUEST = 4417
 
     /** How long the ringing waits for the music before it rings the usual sound. */

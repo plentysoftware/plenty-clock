@@ -1,4 +1,4 @@
-package family.plenty.clock
+package org.plentysoftware.clock
 
 import android.app.AlarmManager
 import android.app.NotificationChannel
@@ -18,7 +18,7 @@ import java.util.UUID
  * Android to ring at its end, so it rings even if the app is closed. While any run, a notification counts down.
  */
 object Timers {
-    const val ACTION_DONE = "family.plenty.clock.TIMER_DONE"
+    const val ACTION_DONE = "org.plentysoftware.clock.TIMER_DONE"
     private const val NOTE_ID = 7001
     const val CHANNEL = "timers"
 

@@ -1,4 +1,4 @@
-package family.plenty.clock
+package org.plentysoftware.clock
 
 import android.content.Context
 import org.json.JSONArray
@@ -108,7 +108,7 @@ class ClockStore private constructor(context: Context) {
                 is City -> old.name to app.getString(R.string.clk_world)
             }
             try {
-                family.plenty.bin.PlentyBin.put(app, BIN, title, detail, itemJson(old, meta = false).toString())
+                org.plentysoftware.bin.PlentyBin.put(app, BIN, title, detail, itemJson(old, meta = false).toString())
             } catch (_: Exception) {
             }
         }
