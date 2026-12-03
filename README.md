@@ -77,6 +77,10 @@ cd plenty-clock
 ./gradlew :app:assembleFossDebug
 ```
 
+## Credits
+
+Built on [Fossify Commons](https://github.com/FossifyOrg/Commons) (GPL-3.0). Thank you to the Fossify team and everyone who worked on Simple Mobile Tools before them.
+
 ## Privacy
 
 No ads, no account, no analytics, no tracking. Your data stays on your phone, and on your own Plenty Connect server if you join one.
