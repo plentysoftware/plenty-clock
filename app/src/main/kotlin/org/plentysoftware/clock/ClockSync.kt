@@ -3,6 +3,8 @@ package org.plentysoftware.clock
 import android.content.Context
 import org.plentysoftware.connect.Connect
 import org.plentysoftware.connect.ConnectPull
+import org.plentysoftware.connect.ConnectRestore
+import java.util.UUID
 import org.plentysoftware.share.PlentyDataSource
 import org.plentysoftware.share.PlentyExport
 import kotlinx.serialization.json.Json
@@ -56,7 +58,12 @@ object ClockSync {
     private fun syncOnce(context: Context) {
         val client = Connect.client(context)
         val store = ClockStore.get(context)
-        // 1. what changed here
+        // 1. your things from an old install of this app or an old phone, taken over by this one (once each)
+        store.together { ConnectRestore.run(context, client, ClockRestore(context)) }
+        // 2. what changed on your other phones. First, so a new install's starting timers (and anything set again
+        //    by hand) are matched with the same ones already on the server instead of being sent again as doubles.
+        pull(context, client, store)
+        // 3. what changed here
         store.allRaw().filter { it.dirty }.chunked(200).forEach { batch ->
             val body = buildJsonObject {
                 put("lastWins", true)
@@ -72,27 +79,71 @@ object ClockSync {
                 }))
             }
             val results = client.call("POST", "/api/v1/sync", body).jsonObject["results"]?.jsonArray ?: JsonArray(emptyList())
-            results.forEachIndexed { i, e ->
+            store.together { results.forEachIndexed { i, e ->
                 val r = e.jsonObject
                 val item = batch.getOrNull(i) ?: return@forEachIndexed
-                if (r["ok"]?.jsonPrimitive?.booleanOrNull == true) store.markSent(item.id, r["rev"]?.jsonPrimitive?.longOrNull ?: item.rev)
-            }
-        }
-        // 2. what changed on your other phones
-        val me = client.personId
-        ConnectPull(context, client, "clock").pull(listOf(ALARMS)) { changes ->
-            changes.filter { me == null || it.owner == me }.forEach { ch ->
-                val item = if (ch.deleted) null else ch.data?.let { ClockStore.fromJson(JSONObject(it.toString()), ch.id) }
-                store.fromServer(item, ch.id, ch.rev, ch.deleted)
-            }
+                if (r["ok"]?.jsonPrimitive?.booleanOrNull == true) store.markSent(item.id, r["rev"]?.jsonPrimitive?.longOrNull ?: item.rev, item)
+            } }
         }
         Alarms.schedule(context)
+    }
+
+    private fun pull(context: Context, client: org.plentysoftware.connect.ConnectClient, store: ClockStore) {
+        val me = client.personId
+        ConnectPull(context, client, "clock").pull(listOf(ALARMS)) { changes ->
+            // yours only: alarms, timers and cities are never shared
+            store.together { changes.filter { me == null || it.owner == me }.forEach { ch ->
+                val item = if (ch.deleted) null else try {
+                    ch.data?.let { ClockStore.fromJson(JSONObject(it.toString()), ch.id) }
+                } catch (_: Exception) {
+                    null
+                }
+                store.fromServer(item, ch.id, ch.rev, ch.deleted)
+            } }
+        }
     }
 
     /** After leaving the server. */
     fun forget(context: Context) {
         ClockStore.get(context).forgetServer()
         ConnectPull(context, Connect.client(context), "clock").reset()
+    }
+}
+
+/**
+ * Your alarms, timers and cities back from an old install or an old phone (Plenty Connect 0.11, [ConnectRestore]).
+ * Clock's things keep the same id on the phone and on the server, so taking one over gives it this install's
+ * name on both. Nothing is doubled: the copy already pulled, or the same thing made here, becomes the one taken over.
+ */
+class ClockRestore(context: Context) : ConnectRestore.App {
+    private val app = context.applicationContext
+    private val store = ClockStore.get(app)
+    private val client = Connect.client(app)
+    /** What each taken-over thing replaced here, to put back if the server says no. */
+    private val replaced = HashMap<String, ClockStore.Item?>()
+
+    override val collections = listOf(ClockSync.ALARMS)
+
+    override fun isHere(change: ConnectPull.Change, localId: String) = store.has(change.id)
+
+    override fun restore(change: ConnectPull.Change): String? {
+        val pre = client.prefix ?: return null
+        val item = change.data?.let { ClockStore.fromJson(JSONObject(it.toString()), change.id) } ?: return null
+        // this install's own name, already here: nothing to make
+        if (change.id.startsWith(pre)) {
+            if (store.has(change.id)) return change.id.removePrefix(pre)
+            store.takeOver(item, change.id, change.id, change.rev)
+            return change.id.removePrefix(pre)
+        }
+        val local = UUID.randomUUID().toString()
+        replaced[local] = store.takeOver(item, change.id, pre + local, change.rev)
+        return local
+    }
+
+    override fun discard(change: ConnectPull.Change, localId: String) {
+        val pre = client.prefix ?: return
+        if (change.id.startsWith(pre)) return
+        store.putBack(pre + localId, replaced.remove(localId))
     }
 }
 

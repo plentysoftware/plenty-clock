@@ -89,9 +89,17 @@ class ClockSettingsActivity : ClockBaseActivity() {
                     )
                 ),
             ),
+            // ringing over the lock screen is a notification setting of Android's: it's here too, with the app's notifications
+            notificationRows = listOf(fullScreenRow()),
             helpUrl = "$REPO#readme",
             aboutPage = ABOUT,
         )
+    }
+
+    private fun fullScreenRow() = SettingsRow.Action(s(R.string.clk_full_screen), s(R.string.clk_full_screen_info), value = {
+        s(if (Build.VERSION.SDK_INT < 34 || getSystemService(android.app.NotificationManager::class.java).canUseFullScreenIntent()) R.string.clk_allowed else R.string.clk_not_allowed)
+    }) { a ->
+        if (Build.VERSION.SDK_INT >= 34) open(a, Intent(android.provider.Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.parse("package:$packageName")))
     }
 
     private fun alarms() = SettingsPage(
@@ -128,11 +136,7 @@ class ClockSettingsActivity : ClockBaseActivity() {
                     }) { a ->
                         if (Build.VERSION.SDK_INT >= 31) open(a, Intent(android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:$packageName")))
                     },
-                    SettingsRow.Action(s(R.string.clk_full_screen), s(R.string.clk_full_screen_info), value = {
-                        s(if (Build.VERSION.SDK_INT < 34 || getSystemService(android.app.NotificationManager::class.java).canUseFullScreenIntent()) R.string.clk_allowed else R.string.clk_not_allowed)
-                    }) { a ->
-                        if (Build.VERSION.SDK_INT >= 34) open(a, Intent(android.provider.Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.parse("package:$packageName")))
-                    },
+                    fullScreenRow(),
                     SettingsRow.Action(s(R.string.clk_battery), s(R.string.clk_battery_info)) { a ->
                         open(a, Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
                     },

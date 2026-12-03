@@ -127,10 +127,11 @@ class AlarmEditActivity : ClockBaseActivity() {
         }
         timeBox.addView(TextView(this).apply {
             text = timeText(alarm.hour, alarm.minute)
-            textSize = 64f
             setTextColor(ink)
             typeface = Typeface.create("sans-serif-light", Typeface.NORMAL)
-        })
+            gravity = Gravity.CENTER
+            fit(this, 64f)
+        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, fitHeight(64f)))
         Alarms.nextAt(alarm.copy(on = true, setAt = System.currentTimeMillis(), skipUntil = 0), System.currentTimeMillis())?.let {
             timeBox.addView(PlentyUi.text(this, getString(R.string.clk_rings_in, Alarms.untilText(this, it)), 0.9f, PlentyTheme.textAccent(this)))
         }

@@ -76,6 +76,9 @@
     <string name="clk_timer_done">Your timer is done</string>
     <string name="clk_channel_ringing">Alarms and timers ringing</string>
     <string name="clk_channel_timers">Timers counting down</string>
+    <string name="clk_channel_missed">Missed alarms</string>
+    <string name="clk_missed_title">Missed alarm</string>
+    <string name="clk_missed_text">%1$s at %2$s didn\'t ring: the phone was off or restarting.</string>
 
     <!-- World -->
     <string name="clk_add_city">Add a city</string>

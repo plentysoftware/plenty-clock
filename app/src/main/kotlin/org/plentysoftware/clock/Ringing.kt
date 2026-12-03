@@ -154,6 +154,8 @@ class RingService : Service() {
         val note = notification(kind, id)
         ServiceCompat.startForeground(this, Ringing.NOTE_ID, note, if (Build.VERSION.SDK_INT >= 34) ServiceInfo.FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED else 0)
         if (kind == Ringing.ALARM) Alarms.rang(this, id)
+        // a timer that rang is stopped at 0 straight away (Add a minute or Start again from there)
+        else Timers.finished(this, id)
         play(kind, id)
         Ringing.changed()
         val prefs = ClockPrefs(this)
@@ -338,52 +340,92 @@ class RingActivity : ClockBaseActivity() {
         val bar = PlentyTheme.shownBarColor(this)
         val on = PlentyTheme.onColor(bar)
         val accent = PlentyTheme.buttonColor(this)
-        val root = LinearLayout(this).apply {
+        val dm = resources.displayMetrics
+        // sideways (or a short screen): the time on the left, the buttons on the right, so Stop is never off the screen
+        val wide = dm.widthPixels > dm.heightPixels
+        val p = PlentyUi.dp(this, if (wide) 24 else 28)
+        val words = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
-            setBackgroundColor(bar)
-            val p = PlentyUi.dp(this@RingActivity, 28)
-            setPadding(p, PlentyUi.dp(this@RingActivity, 96), p, PlentyUi.dp(this@RingActivity, 56))
         }
-        root.addView(TextView(this).apply {
+        words.addView(TextView(this).apply {
             text = getString(if (kind == Ringing.ALARM) R.string.clk_alarm else R.string.clk_timer)
             setTextColor(PlentyTheme.readableAccent(accent, bar, true))
             textSize = 16f
+            gravity = Gravity.CENTER
             setTypeface(typeface, Typeface.BOLD)
         })
-        root.addView(TextView(this).apply {
+        words.addView(TextView(this).apply {
             text = DateFormat.getTimeFormat(this@RingActivity).format(Date())
             setTextColor(on)
-            textSize = 76f
             typeface = Typeface.create("sans-serif-light", Typeface.NORMAL)
-        })
-        root.addView(TextView(this).apply {
+            gravity = Gravity.CENTER
+            fit(this, 76f)
+        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, fitHeight(76f)))
+        words.addView(TextView(this).apply {
             text = Ringing.title(this@RingActivity, kind, id)
             setTextColor(on)
             textSize = 24f
             gravity = Gravity.CENTER
+            maxLines = 3
+            ellipsize = android.text.TextUtils.TruncateAt.END
         })
-        root.addView(View(this), LinearLayout.LayoutParams(1, 0, 1f))
         fun big(label: String, filled: Boolean, onClick: () -> Unit) = TextView(this).apply {
             text = label
             gravity = Gravity.CENTER
             textSize = 20f
+            maxLines = 2
             setTypeface(typeface, Typeface.BOLD)
             val bg = if (filled) accent else PlentyTheme.mix(bar, on, 0.16f)
             setTextColor(PlentyTheme.onColor(bg))
             background = PlentyUi.rounded(this@RingActivity, bg, 36)
+            minHeight = PlentyUi.dp(this@RingActivity, 72)
+            setPadding(PlentyUi.dp(this@RingActivity, 16), PlentyUi.dp(this@RingActivity, 8), PlentyUi.dp(this@RingActivity, 16), PlentyUi.dp(this@RingActivity, 8))
             isClickable = true
             setOnClickListener { onClick(); finish() }
         }
-        val h = PlentyUi.dp(this, 72)
-        if (kind == Ringing.ALARM) {
-            root.addView(big(getString(R.string.clk_snooze_for, ClockStore.get(this).alarm(id)?.snooze?.takeIf { it > 0 } ?: ClockPrefs(this).snoozeMinutes), false) { Ringing.snooze(this) },
-                LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, h))
+        val buttons = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER }
+        val first = if (kind == Ringing.ALARM) {
+            big(getString(R.string.clk_snooze_for, ClockStore.get(this).alarm(id)?.snooze?.takeIf { it > 0 } ?: ClockPrefs(this).snoozeMinutes), false) { Ringing.snooze(this) }
         } else {
-            root.addView(big(getString(R.string.clk_add_minute), false) { Ringing.addMinute(this) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, h))
+            big(getString(R.string.clk_add_minute), false) { Ringing.addMinute(this) }
         }
-        root.addView(big(getString(R.string.clk_stop), true) { Ringing.stop(this) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, h).apply { topMargin = PlentyUi.dp(this@RingActivity, 14) })
+        buttons.addView(first, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        buttons.addView(big(getString(R.string.clk_stop), true) { Ringing.stop(this) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = PlentyUi.dp(this@RingActivity, 14) })
+
+        val root = LinearLayout(this).apply {
+            setBackgroundColor(bar)
+            setPadding(p, p, p, p)
+        }
+        if (wide) {
+            root.orientation = LinearLayout.HORIZONTAL
+            root.gravity = Gravity.CENTER_VERTICAL
+            root.addView(android.widget.ScrollView(this).apply { isFillViewport = true; addView(words.apply { gravity = Gravity.CENTER }) },
+                LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f))
+            root.addView(buttons, LinearLayout.LayoutParams(minOf(PlentyUi.dp(this, 320), dm.widthPixels / 2), ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginStart = p })
+        } else {
+            root.orientation = LinearLayout.VERTICAL
+            root.gravity = Gravity.CENTER_HORIZONTAL
+            // the words in the top part of the screen (scrolling if text is very large), the buttons always at the bottom
+            root.addView(android.widget.ScrollView(this).apply {
+                isFillViewport = true
+                addView(LinearLayout(this@RingActivity).apply {
+                    orientation = LinearLayout.VERTICAL
+                    gravity = Gravity.CENTER_HORIZONTAL
+                    setPadding(0, minOf(PlentyUi.dp(this@RingActivity, 72), dm.heightPixels / 12), 0, 0)
+                    addView(words, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+                })
+            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+            root.addView(buttons, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = p })
+        }
+        // clear of the status bar, the gesture bar and a camera cut-out, whichever way round the phone is
+        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
+            val i = insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.systemBars() or androidx.core.view.WindowInsetsCompat.Type.displayCutout())
+            v.setPadding(p + i.left, p + i.top, p + i.right, p + i.bottom)
+            insets
+        }
         setContentView(root)
+        androidx.core.view.ViewCompat.requestApplyInsets(root)
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {

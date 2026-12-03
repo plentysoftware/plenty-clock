@@ -63,6 +63,19 @@ abstract class ClockBaseActivity : BaseSimpleActivity() {
         return s
     }
 
+    /**
+     * A big number (a time, a countdown) that always fits on one line: as big as [maxSp], smaller on a small
+     * screen, with large text, or a long time like 12:45:30. Its height is [fitHeight].
+     */
+    fun fit(tv: TextView, maxSp: Float) {
+        tv.maxLines = 1
+        tv.includeFontPadding = false
+        androidx.core.widget.TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(tv, 14, maxSp.toInt(), 1, android.util.TypedValue.COMPLEX_UNIT_SP)
+    }
+
+    /** The height for a [fit] number of [maxSp]. */
+    fun fitHeight(maxSp: Float) = android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP, maxSp * 1.25f, resources.displayMetrics).toInt()
+
     fun timeText(at: Long, zone: ZoneId = ZoneId.systemDefault(), small: Float = 0.45f): CharSequence {
         val t = Instant.ofEpochMilli(at).atZone(zone)
         return timeText(t.hour, t.minute, small)
@@ -311,10 +324,9 @@ class MainActivity : ClockBaseActivity() {
         if (a.label.isNotBlank()) left.addView(PlentyUi.text(this, a.label, 0.9f, muted))
         left.addView(TextView(this).apply {
             text = timeText(a.hour, a.minute)
-            textSize = 40f
             setTextColor(if (a.on) ink else muted)
-            includeFontPadding = false
-        })
+            fit(this, 40f)
+        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, fitHeight(40f)))
         row.addView(left, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         val sw = SwitchCompat(this).apply {
             isChecked = a.on
@@ -426,11 +438,12 @@ class MainActivity : ClockBaseActivity() {
         }
         val face = AnalogClockView(this, PlentyTheme.mix(card, page, 0.6f), ink, PlentyTheme.mix(ink, card, 0.6f), accent)
         face.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-        head.addView(face, LinearLayout.LayoutParams(dp(124), dp(124)))
+        val faceSize = if (resources.configuration.screenWidthDp < 380) 96 else 124
+        head.addView(face, LinearLayout.LayoutParams(dp(faceSize), dp(faceSize)))
         val words = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(18), 0, 0, 0) }
-        val big = TextView(this).apply { textSize = 44f; setTextColor(ink); typeface = Typeface.create("sans-serif-light", Typeface.NORMAL); includeFontPadding = false }
+        val big = TextView(this).apply { setTextColor(ink); typeface = Typeface.create("sans-serif-light", Typeface.NORMAL); fit(this, 44f) }
         val date = PlentyUi.text(this, "", 0.95f, muted)
-        words.addView(big)
+        words.addView(big, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, fitHeight(44f)))
         words.addView(date)
         if (prefs.homeCity) words.addView(PlentyUi.text(this, Zones.cityName(here.id), 0.85f, textAccent, bold = true))
         head.addView(words, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
@@ -452,7 +465,7 @@ class MainActivity : ClockBaseActivity() {
                 setOnClickListener { cityMenu(c) }
             }
             val left = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-            left.addView(PlentyUi.text(this, c.name, 1.05f, bold = true))
+            left.addView(PlentyUi.text(this, c.name, 1.05f, bold = true).apply { maxLines = 2; ellipsize = android.text.TextUtils.TruncateAt.END })
             left.addView(PlentyUi.text(this, Zones.dayText(this, c.zone) + " · " + Zones.offsetText(this, c.zone), 0.82f, muted))
             box.addView(left, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             val t = TextView(this).apply { textSize = 30f; setTextColor(ink); typeface = Typeface.create("sans-serif-light", Typeface.NORMAL) }
@@ -541,16 +554,16 @@ class MainActivity : ClockBaseActivity() {
         val updates = ArrayList<() -> Unit>()
         running.forEach { t ->
             val box = cardBox().apply { gravity = Gravity.CENTER_HORIZONTAL }
-            box.addView(PlentyUi.text(this, t.label.ifBlank { getString(R.string.clk_timer) }, 0.95f, muted, bold = true))
+            box.addView(PlentyUi.text(this, t.label.ifBlank { getString(R.string.clk_timer) }, 0.95f, muted, bold = true).apply { gravity = Gravity.CENTER; maxLines = 2; ellipsize = android.text.TextUtils.TruncateAt.END })
             val ringBox = FrameLayout(this)
             val ring = RingView(this, soft, accent, dp(11).toFloat())
             ringBox.addView(ring, FrameLayout.LayoutParams(dp(220), dp(220), Gravity.CENTER))
             val inner = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER }
-            val left = TextView(this).apply { textSize = 46f; setTextColor(ink); typeface = Typeface.create("sans-serif-light", Typeface.NORMAL); gravity = Gravity.CENTER }
-            val sub = PlentyUi.text(this, "", 0.8f, muted).apply { gravity = Gravity.CENTER }
-            inner.addView(left)
+            val left = TextView(this).apply { setTextColor(ink); typeface = Typeface.create("sans-serif-light", Typeface.NORMAL); gravity = Gravity.CENTER; fit(this, 46f) }
+            val sub = PlentyUi.text(this, "", 0.8f, muted).apply { gravity = Gravity.CENTER; maxLines = 2 }
+            inner.addView(left, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, fitHeight(46f)))
             inner.addView(sub)
-            ringBox.addView(inner, FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER))
+            ringBox.addView(inner, FrameLayout.LayoutParams(dp(170), ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER))
             box.addView(ringBox, LinearLayout.LayoutParams(dp(220), dp(220)).apply { topMargin = dp(12); bottomMargin = dp(14) })
             val buttons = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
             buttons.addView(pillButton(getString(R.string.clk_add_minute)) { Timers.addMinute(this, t.id) })
@@ -576,14 +589,14 @@ class MainActivity : ClockBaseActivity() {
         // a new timer: type the time
         val entry = cardBox().apply { gravity = Gravity.CENTER_HORIZONTAL }
         entry.addView(PlentyUi.text(this, getString(if (running.isEmpty()) R.string.clk_set_timer else R.string.clk_another_timer), 0.95f, muted, bold = true))
-        val shown = TextView(this).apply { textSize = 44f; gravity = Gravity.CENTER; typeface = Typeface.create("sans-serif-light", Typeface.NORMAL) }
+        val shown = TextView(this).apply { gravity = Gravity.CENTER; typeface = Typeface.create("sans-serif-light", Typeface.NORMAL); fit(this, 44f) }
         fun showTyped() {
             val d = typed.padStart(6, '0')
             shown.text = "${d.substring(0, 2)}h ${d.substring(2, 4)}m ${d.substring(4)}s"
             shown.setTextColor(if (typed.isEmpty()) muted else ink)
         }
         showTyped()
-        entry.addView(shown, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(6); bottomMargin = dp(10) })
+        entry.addView(shown, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, fitHeight(44f)).apply { topMargin = dp(6); bottomMargin = dp(10) })
         val pad = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         listOf(listOf("1", "2", "3"), listOf("4", "5", "6"), listOf("7", "8", "9"), listOf("00", "0", "⌫")).forEach { r ->
             val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
@@ -679,7 +692,7 @@ class MainActivity : ClockBaseActivity() {
         val field = EditText(this).apply { setText(start); setSingleLine(); hint = getString(R.string.clk_label_hint); setTextColor(ink); setHintTextColor(muted) }
         val box = FrameLayout(this).apply { setPadding(dp(20), dp(8), dp(20), 0); addView(field) }
         AlertDialog.Builder(this).setTitle(title).setView(box)
-            .setPositiveButton(R.string.clk_save) { _, _ -> done(field.text.toString().trim()) }
+            .setPositiveButton(R.string.clk_save) { _, _ -> done(field.text.toString().trim().take(60)) }
             .setNegativeButton(android.R.string.cancel, null).showPlenty(this)
     }
 
@@ -700,8 +713,8 @@ class MainActivity : ClockBaseActivity() {
             background = PlentyUi.rounded(this@MainActivity, card, 28)
             setPadding(dp(18), dp(36), dp(18), dp(24))
         }
-        val big = TextView(this).apply { textSize = 58f; setTextColor(ink); typeface = Typeface.create("sans-serif-light", Typeface.NORMAL); gravity = Gravity.CENTER }
-        box.addView(big)
+        val big = TextView(this).apply { setTextColor(ink); typeface = Typeface.create("sans-serif-light", Typeface.NORMAL); gravity = Gravity.CENTER; fit(this, 58f) }
+        box.addView(big, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, fitHeight(58f)))
         val buttons = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         val elapsed = Stopwatch.elapsed(this)
         buttons.addView(pillButton(getString(if (running) R.string.clk_lap else R.string.clk_reset)) {

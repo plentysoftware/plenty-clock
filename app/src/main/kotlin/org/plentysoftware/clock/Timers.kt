@@ -42,10 +42,14 @@ object Timers {
 
     fun get(c: Context, id: String) = all(c).firstOrNull { it.id == id }
 
-    private fun save(c: Context, list: List<Running>) {
+    private fun write(c: Context, list: List<Running>) {
         prefs(c).edit().putString("list", JSONArray(list.map {
             JSONObject().put("id", it.id).put("label", it.label).put("total", it.total).put("endsAt", it.endsAt).put("left", it.left).put("running", it.running)
         }).toString()).apply()
+    }
+
+    private fun save(c: Context, list: List<Running>) {
+        write(c, list)
         reschedule(c)
         synchronized(listeners) { listeners.toList() }.forEach { it() }
     }
@@ -74,18 +78,33 @@ object Timers {
     /** Rang: kept on the list, stopped at 0, so it can be restarted. */
     fun finished(c: Context, id: String) = change(c, id) { it.copy(running = false, left = 0) }
 
-    /** Sets each running timer's end with Android, and shows or clears the countdown notification. */
+    /** A timer that ended this long ago without ringing (the phone was off) still rings; older ones just stop. */
+    private const val LATE = 10 * 60_000L
+
+    /**
+     * Sets each running timer's end with Android, and shows or clears the countdown notification. A running timer
+     * whose end went by without ringing (the phone was off or restarting) rings now if it ended in the last few
+     * minutes, or is stopped at 0 if it's older, so it doesn't count "running" at 0 for ever.
+     */
     fun reschedule(c: Context) {
         val am = c.getSystemService(AlarmManager::class.java)
         val now = System.currentTimeMillis()
-        val list = all(c)
+        var list = all(c)
+        val stale = list.filter { it.running && it.endsAt <= now - LATE && Ringing.now != Ringing.TIMER to it.id }
+        if (stale.isNotEmpty()) {
+            val ids = stale.map { it.id }.toSet()
+            list = list.map { if (it.id in ids) it.copy(running = false, left = 0) else it }
+            write(c, list)
+        }
         list.forEach { t ->
-            if (t.running && t.endsAt > now) {
+            if (t.running && Ringing.now != Ringing.TIMER to t.id) {
+                // a time gone by rings straight away
+                val at = maxOf(t.endsAt, now)
                 try {
-                    if (Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t.endsAt, pending(c, t.id))
-                    else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t.endsAt, pending(c, t.id))
+                    if (Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()) am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending(c, t.id))
+                    else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending(c, t.id))
                 } catch (_: SecurityException) {
-                    am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, t.endsAt, pending(c, t.id))
+                    am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending(c, t.id))
                 }
             } else {
                 am.cancel(pending(c, t.id))

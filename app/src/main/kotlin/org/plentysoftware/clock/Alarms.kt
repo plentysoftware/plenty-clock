@@ -1,6 +1,9 @@
 package org.plentysoftware.clock
 
 import android.app.AlarmManager
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import androidx.core.app.NotificationCompat
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -52,10 +55,13 @@ object Alarms {
         val store = ClockStore.get(c)
         val known = c.getSharedPreferences("plenty_clock_set", Context.MODE_PRIVATE)
         val wasSet = known.getStringSet("ids", emptySet())!!
+        missed(c, now)
         val nowSet = HashSet<String>()
+        val times = known.edit()
         for (a in store.alarms()) {
             val at = nextAt(a, now) ?: continue
             nowSet.add(a.id)
+            times.putLong(AT + a.id, at)
             val show = PendingIntent.getActivity(c, 0, Intent(c, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
             try {
                 if (Build.VERSION.SDK_INT >= 31 && !am.canScheduleExactAlarms()) {
@@ -68,9 +74,56 @@ object Alarms {
             }
         }
         // alarms deleted or turned off
-        (wasSet - nowSet).forEach { am.cancel(ring(c, it)) }
-        known.edit().putStringSet("ids", nowSet).apply()
+        (wasSet - nowSet).forEach { am.cancel(ring(c, it)); times.remove(AT + it) }
+        times.putStringSet("ids", nowSet).apply()
         Snooze.reschedule(c)
+    }
+
+    /** Each alarm's next ring time as last set with Android ("at_<id>"), to see if one was missed. */
+    private const val AT = "at_"
+
+    /** An alarm a little late isn't missed (Android hands it over in a moment); one long gone isn't news. */
+    private const val GRACE = 5 * 60_000L
+    private const val WINDOW = 12 * 3600_000L
+    const val MISSED_CHANNEL = "missed"
+
+    /**
+     * Alarms whose time went by without ringing: the phone was off, or restarting, at the time (Android forgets
+     * alarms when it restarts; they're set again when it starts). Each gets a "Missed alarm" note, and a one-off
+     * alarm is turned off, as if it had rung, instead of quietly moving to tomorrow.
+     */
+    private fun missed(c: Context, now: Long) {
+        val known = c.getSharedPreferences("plenty_clock_set", Context.MODE_PRIVATE)
+        val store = ClockStore.get(c)
+        for (a in store.alarms()) {
+            val at = known.getLong(AT + a.id, 0)
+            if (at == 0L || at > now - GRACE) continue
+            known.edit().remove(AT + a.id).apply()
+            if (at < now - WINDOW || !a.on || Ringing.now?.second == a.id) continue
+            notifyMissed(c, a, at)
+            if (a.days.isEmpty()) store.put(a.copy(on = false, skipUntil = 0))
+        }
+    }
+
+    private fun notifyMissed(c: Context, a: ClockStore.Alarm, at: Long) {
+        val nm = c.getSystemService(NotificationManager::class.java)
+        nm.createNotificationChannel(NotificationChannel(MISSED_CHANNEL, c.getString(R.string.clk_channel_missed), NotificationManager.IMPORTANCE_DEFAULT))
+        val open = PendingIntent.getActivity(c, 3, Intent(c, MainActivity::class.java).putExtra(MainActivity.EXTRA_TAB, MainActivity.ALARMS), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+        val name = a.label.ifBlank { c.getString(R.string.clk_alarm) }
+        val time = android.text.format.DateFormat.getTimeFormat(c).format(java.util.Date(at))
+        val n = NotificationCompat.Builder(c, MISSED_CHANNEL)
+            .setSmallIcon(R.drawable.ic_notification)
+            .setContentTitle(c.getString(R.string.clk_missed_title))
+            .setContentText(c.getString(R.string.clk_missed_text, name, time))
+            .setStyle(NotificationCompat.BigTextStyle().bigText(c.getString(R.string.clk_missed_text, name, time)))
+            .setContentIntent(open)
+            .setAutoCancel(true)
+            .setCategory(NotificationCompat.CATEGORY_REMINDER)
+            .build()
+        try {
+            nm.notify(7100 + (a.id.hashCode() and 0x3FF), n)
+        } catch (_: SecurityException) {
+        }
     }
 
     fun ring(c: Context, id: String): PendingIntent = PendingIntent.getBroadcast(
@@ -190,6 +243,14 @@ class AlarmReceiver : BroadcastReceiver() {
 /** City names for time zones: "Australia/Brisbane" is Brisbane. */
 object Zones {
     fun cityName(zone: String) = zone.substringAfterLast('/').replace('_', ' ')
+
+    /** A time zone this phone knows (one from a newer phone, a backup or a typo isn't). */
+    fun known(zone: String) = try {
+        ZoneId.of(zone)
+        true
+    } catch (_: Exception) {
+        false
+    }
 
     /** Every place with its own time zone, by city, for the add-a-city list. */
     fun all(): List<Pair<String, String>> = ZoneId.getAvailableZoneIds()

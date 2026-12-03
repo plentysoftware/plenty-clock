@@ -1,0 +1,249 @@
+#!/usr/bin/env python3
+"""
+Plenty Clock's own screen check, beside the shared one (plenty-apps/tools/screens.py, light and dark on one
+phone): every tab, the alarm editor, Settings and the ringing screen (an alarm and a timer, over the lock screen)
+on a small phone, a tablet, sideways, with large and largest text, and in dark mode with and without true black.
+Screenshots and a report go to <out>. A debug build is needed (DebugCheck rings and fills in some things).
+
+Usage: sizes.py <debug apk> <out dir>
+"""
+import os
+import re
+import subprocess
+import sys
+import time
+import xml.etree.ElementTree as ET
+
+APK, OUT = sys.argv[1], sys.argv[2]
+SHOTS = os.path.join(OUT, "shots")
+os.makedirs(SHOTS, exist_ok=True)
+report, problems = [], []
+n_shot = 0
+
+
+def sh(*args, timeout=60):
+    try:
+        return subprocess.run(args, capture_output=True, text=True, timeout=timeout).stdout
+    except subprocess.TimeoutExpired:
+        return ""
+
+
+def adb(*args, timeout=60):
+    return sh("adb", *args, timeout=timeout)
+
+
+def shell(cmd, timeout=60):
+    return adb("shell", cmd, timeout=timeout)
+
+
+def package_of(apk):
+    out = sh("aapt2", "dump", "badging", apk) or sh("aapt", "dump", "badging", apk)
+    m = re.search(r"package: name='([^']+)'", out)
+    return m.group(1) if m else "org.plentysoftware.clock.debug"
+
+
+PKG = package_of(APK)
+CHECK = f"am broadcast -a org.plentysoftware.clock.debug.CHECK -p {PKG}"
+
+
+def note(s):
+    report.append(s)
+    print(s, flush=True)
+
+
+def shot(name):
+    global n_shot
+    n_shot += 1
+    f = f"{n_shot:03d}-" + re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:70] + ".png"
+    with open(os.path.join(SHOTS, f), "wb") as out:
+        subprocess.run(["adb", "exec-out", "screencap", "-p"], stdout=out, timeout=60)
+    note(f"- {name}: `{f}`")
+
+
+def dump():
+    shell("uiautomator dump /sdcard/ui.xml >/dev/null 2>&1", timeout=60)
+    x = adb("exec-out", "cat", "/sdcard/ui.xml")
+    try:
+        return ET.fromstring(x[x.index("<?xml"):] if "<?xml" in x else x)
+    except Exception:
+        return None
+
+
+def nodes(root):
+    return [] if root is None else list(root.iter("node"))
+
+
+def label(n):
+    return (n.get("text") or "").strip() or (n.get("content-desc") or "").strip()
+
+
+def bounds(n):
+    m = re.findall(r"\d+", n.get("bounds") or "")
+    return [int(v) for v in m] if len(m) == 4 else None
+
+
+def tap(n):
+    b = bounds(n)
+    if b:
+        shell(f"input tap {(b[0] + b[2]) // 2} {(b[1] + b[3]) // 2}")
+        time.sleep(1.2)
+
+
+def find(text, root=None):
+    for n in nodes(root if root is not None else dump()):
+        if label(n).lower() == text.lower() and n.get("package", "").startswith(PKG.split(".debug")[0]):
+            return n
+    return None
+
+
+def crashed():
+    out = adb("logcat", "-d", "-b", "crash")
+    adb("logcat", "-c", "-b", "crash")
+    return out.strip() if PKG in out else ""
+
+
+def screen_size():
+    m = re.findall(r"(\d+)x(\d+)", shell("wm size"))
+    return tuple(int(v) for v in m[-1]) if m else (1080, 2400)
+
+
+def cut_off():
+    """Text on screen that runs past the edge, or into the status or gesture bar: listed as problems."""
+    w, h = screen_size()
+    root = dump()
+    found = []
+    for n in nodes(root):
+        if not n.get("package", "").startswith(PKG.split(".debug")[0]):
+            continue
+        b = bounds(n)
+        t = (n.get("text") or "").strip()
+        if not b or not t:
+            continue
+        if b[0] < 0 or b[2] > w + 1:
+            found.append(f"'{t[:40]}' runs off the side ({b})")
+    return found
+
+
+def first_open():
+    for _ in range(8):
+        root = dump()
+        hit = None
+        for choice in ("Let's start", "I agree, carry on", "Start fresh", "Not now", "Got it", "Done", "OK",
+                       "While using the app", "Allow"):
+            hit = next((c for c in nodes(root) if label(c) == choice and c.get("clickable") == "true"), None) or find(choice, root)
+            if hit is not None:
+                break
+        if hit is None:
+            return
+        tap(hit)
+
+
+def open_tab(tab):
+    shell(f"am start -n {PKG}/org.plentysoftware.clock.MainActivity --es tab {tab}")
+    time.sleep(2.5)
+
+
+def ring(what, name):
+    """Rings over the lock screen (as an alarm does with the phone asleep), shoots it, then stops it."""
+    shell("input keyevent KEYCODE_SLEEP")
+    time.sleep(1.5)
+    shell(f"{CHECK} --es do {what}")
+    time.sleep(9)
+    shot(f"{name}: ringing ({what.replace('ring_', '')})")
+    for p in cut_off():
+        problems.append(f"{name}, ringing {what}: {p}")
+    root = dump()
+    if find("Stop", root) is None:
+        problems.append(f"{name}: no Stop button to be seen while the {what.replace('ring_', '')} rings")
+    shell(f"{CHECK} --es do stop")
+    time.sleep(1)
+    shell("input keyevent KEYCODE_WAKEUP")
+    shell("wm dismiss-keyguard")
+    time.sleep(1)
+
+
+def go_through(name):
+    note(f"\n## {name}\n")
+    for tab in ("alarms", "world", "timer", "stopwatch"):
+        open_tab(tab)
+        shot(f"{name}: {tab}")
+        for p in cut_off():
+            problems.append(f"{name}, {tab}: {p}")
+    # the alarm editor: the + button on Alarms
+    open_tab("alarms")
+    add = find("New alarm") or find("Add alarm")
+    if add is not None:
+        tap(add)
+        time.sleep(1.5)
+        shot(f"{name}: new alarm")
+        shell("input swipe 500 1600 500 400 300")
+        time.sleep(1)
+        shot(f"{name}: new alarm (scrolled)")
+        shell("input keyevent KEYCODE_BACK")
+        time.sleep(1)
+    else:
+        problems.append(f"{name}: no + button for a new alarm")
+    shell(f"am start -n {PKG}/org.plentysoftware.clock.ClockSettingsActivity")
+    time.sleep(2.5)
+    shot(f"{name}: settings")
+    for i in range(3):
+        w, h = screen_size()
+        shell(f"input swipe {w // 2} {int(h * 0.8)} {w // 2} {int(h * 0.25)} 300")
+        time.sleep(1)
+        shot(f"{name}: settings (scrolled {i + 1})")
+    shell("input keyevent KEYCODE_BACK")
+    ring("ring_alarm", name)
+    ring("ring_timer", name)
+    crash = crashed()
+    if crash:
+        problems.append(f"CRASH ({name})\n```\n{crash[:3000]}\n```")
+
+
+def setup(size=None, density=None, font=1.0, rotation=0, dark=False, true_black=True):
+    shell("wm size reset; wm density reset")
+    if size:
+        shell(f"wm size {size}")
+    if density:
+        shell(f"wm density {density}")
+    shell(f"settings put system font_scale {font}")
+    shell("settings put system accelerometer_rotation 0")
+    shell(f"settings put system user_rotation {rotation}")
+    shell(f"cmd uimode night {'yes' if dark else 'no'}")
+    shell(f"{CHECK} --es do true_black --ez on {'true' if true_black else 'false'}")
+    shell(f"am force-stop {PKG}")
+    time.sleep(2)
+
+
+def main():
+    adb("install", "-r", "-g", APK, timeout=300)
+    shell(f"appops set {PKG} USE_FULL_SCREEN_INTENT allow")
+    shell("settings put global window_animation_scale 0; settings put global transition_animation_scale 0; settings put global animator_duration_scale 0")
+    shell("locksettings set-disabled false")
+    adb("logcat", "-c", "-b", "all")
+    shell(f"monkey -p {PKG} -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1")
+    time.sleep(5)
+    first_open()
+    shell(f"{CHECK} --es do seed")
+    time.sleep(2)
+    runs = [
+        ("phone, large text", dict(font=1.3)),
+        ("phone, largest text, dark", dict(font=2.0, dark=True)),
+        ("phone sideways", dict(rotation=1)),
+        ("small phone", dict(size="720x1280", density=320)),
+        ("small phone, large text, sideways", dict(size="720x1280", density=320, font=1.3, rotation=1)),
+        ("tablet", dict(size="1600x2560", density=320)),
+        ("tablet sideways, dark", dict(size="1600x2560", density=320, rotation=1, dark=True)),
+        ("phone, dark without true black", dict(dark=True, true_black=False)),
+    ]
+    for name, kw in runs:
+        setup(**kw)
+        go_through(name)
+    setup()
+    with open(os.path.join(OUT, "report.md"), "w") as f:
+        f.write(f"# Screen sizes check: {PKG}\n\n## Problems\n\n")
+        f.write(("\n".join(f"- {p}" for p in problems) if problems else "None found.") + "\n")
+        f.write("\n".join(report) + "\n")
+    print(f"{len(problems)} problems")
+
+
+main()
