@@ -77,6 +77,14 @@
     <string name="clk_channel_ringing">Alarms and timers ringing</string>
     <string name="clk_channel_timers">Timers counting down</string>
     <string name="clk_channel_missed">Missed alarms</string>
+    <string name="clk_on_alarms_tab">On the Alarms tab</string>
+    <string name="clk_next_event">Next calendar event</string>
+    <string name="clk_next_event_info">Shows your next event from the phone\'s calendars (Plenty Calendar\'s included) above your alarms. Clock asks for calendar access when you turn this on. It only reads the next two weeks, on this phone, and keeps and sends nothing.</string>
+    <string name="clk_calendar_refused">Calendar access is turned off for Plenty Clock. Allow it under Permissions to show your next event.</string>
+    <string name="clk_next_in_calendar">Next in your calendar</string>
+    <string name="clk_no_title">(No title)</string>
+    <string name="clk_all_day">all day</string>
+    <string name="clk_event_when">%1$s, %2$s</string>
     <string name="clk_missed_title">Missed alarm</string>
     <string name="clk_missed_text">%1$s at %2$s didn\'t ring: the phone was off or restarting.</string>
 

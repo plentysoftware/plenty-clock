@@ -38,6 +38,22 @@ class ClockSettingsActivity : ClockBaseActivity() {
         screen.draw()
     }
 
+    /** Calendar access for "Next calendar event": on only if it's given. */
+    private val askCalendar = registerForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
+        prefs.nextEvent = ok
+        if (!ok) {
+            // asked before and refused for good: Android won't ask again, so say where to allow it
+            if (!shouldShowRequestPermissionRationale(android.Manifest.permission.READ_CALENDAR)) {
+                toast(R.string.clk_calendar_refused)
+                try {
+                    startActivity(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+                } catch (_: Exception) {
+                }
+            }
+        }
+        screen.draw()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         screen = PlentySettingsScreen(this, ::page) { row -> if (SharedPages.changesLook(row, this)) recreate() }
@@ -140,6 +156,18 @@ class ClockSettingsActivity : ClockBaseActivity() {
                     SettingsRow.Action(s(R.string.clk_battery), s(R.string.clk_battery_info)) { a ->
                         open(a, Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
                     },
+                )
+            ),
+            SettingsSection(
+                s(R.string.clk_on_alarms_tab), listOf(
+                    SettingsRow.Toggle(s(R.string.clk_next_event), s(R.string.clk_next_event_info), get = { NextEvent.shown(this) }, set = { on ->
+                        when {
+                            !on -> prefs.nextEvent = false
+                            NextEvent.allowed(this) -> prefs.nextEvent = true
+                            // calendar access is asked for only now, when it's turned on
+                            else -> askCalendar.launch(android.Manifest.permission.READ_CALENDAR)
+                        }
+                    }),
                 )
             ),
         )

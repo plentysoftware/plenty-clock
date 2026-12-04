@@ -47,18 +47,30 @@ object Alarms {
     fun next(context: Context, now: Long = System.currentTimeMillis()): Pair<ClockStore.Alarm, Long>? =
         ClockStore.get(context).alarms().mapNotNull { a -> nextAt(a, now)?.let { a to it } }.minByOrNull { it.second }
 
-    /** Sets every alarm with Android again (after any change, a restart, or the time zone changing). */
+    /**
+     * An alarm, from the list, or (the phone restarted and isn't unlocked yet) from its copy in device storage.
+     */
+    fun find(c: Context, id: String): ClockStore.Alarm? =
+        if (Locked.unlocked(c)) ClockStore.get(c).alarm(id) else Locked.alarm(c, id)
+
+    /**
+     * Sets every alarm with Android again (after any change, a restart, or the time zone changing). After a restart,
+     * before the phone is unlocked, from the alarms' copy in device storage (see Locked).
+     */
     fun schedule(context: Context) {
         val c = context.applicationContext
         val am = c.getSystemService(AlarmManager::class.java)
         val now = System.currentTimeMillis()
-        val store = ClockStore.get(c)
-        val known = c.getSharedPreferences("plenty_clock_set", Context.MODE_PRIVATE)
+        val unlocked = Locked.unlocked(c)
+        val known = Locked.prefs(c, "plenty_clock_set")
         val wasSet = known.getStringSet("ids", emptySet())!!
-        missed(c, now)
+        if (unlocked) missed(c, now)
+        val alarms = if (unlocked) ClockStore.get(c).alarms() else Locked.alarms(c)
+        // the copy for ringing before an unlock, kept current (also right after this version is installed)
+        if (unlocked) Locked.saveCopy(c, alarms)
         val nowSet = HashSet<String>()
         val times = known.edit()
-        for (a in store.alarms()) {
+        for (a in alarms) {
             val at = nextAt(a, now) ?: continue
             nowSet.add(a.id)
             times.putLong(AT + a.id, at)
@@ -93,7 +105,7 @@ object Alarms {
      * alarm is turned off, as if it had rung, instead of quietly moving to tomorrow.
      */
     private fun missed(c: Context, now: Long) {
-        val known = c.getSharedPreferences("plenty_clock_set", Context.MODE_PRIVATE)
+        val known = Locked.prefs(c, "plenty_clock_set")
         val store = ClockStore.get(c)
         for (a in store.alarms()) {
             val at = known.getLong(AT + a.id, 0)
@@ -133,6 +145,13 @@ object Alarms {
 
     /** After a one-off alarm rings it turns itself off; a repeating one sets its next ring. */
     fun rang(context: Context, id: String) {
+        if (!Locked.unlocked(context)) {
+            // rang before the phone was unlocked: a one-off is off (in the list too, once unlocked)
+            val a = Locked.alarm(context, id) ?: return
+            if (a.days.isEmpty()) Locked.rangOnce(context, id)
+            schedule(context)
+            return
+        }
         val store = ClockStore.get(context)
         val a = store.alarm(id) ?: return
         val after = a.copy(on = if (a.days.isEmpty()) false else a.on, skipUntil = 0)
@@ -179,7 +198,7 @@ object Alarms {
 
 /** Snoozed alarms: when each rings again. Kept on this phone only. */
 object Snooze {
-    private fun prefs(c: Context) = c.getSharedPreferences("plenty_clock_snooze", Context.MODE_PRIVATE)
+    private fun prefs(c: Context) = Locked.prefs(c, "plenty_clock_snooze")
 
     fun snooze(c: Context, id: String, minutes: Int) {
         val at = System.currentTimeMillis() + minutes * 60_000L
@@ -221,6 +240,8 @@ object Snooze {
 /** Rings an alarm or a timer (starts the ringing service), and sets everything again after a restart. */
 class AlarmReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
+        // unlocked: the app's whole start (it may have started while locked)
+        if (Locked.unlocked(context)) ClockApp.ensureStarted(context)
         when (intent.action) {
             Alarms.ACTION_RING -> {
                 val id = intent.getStringExtra(Alarms.EXTRA_ID) ?: return
@@ -232,7 +253,8 @@ class AlarmReceiver : BroadcastReceiver() {
                 Ringing.start(context, Ringing.TIMER, id)
             }
             else -> {
-                // restarted, updated, or the time or time zone changed
+                // restarted (LOCKED_BOOT_COMPLETED before the first unlock: from device storage), updated, unlocked,
+                // or the time or time zone changed
                 Alarms.schedule(context)
                 Timers.reschedule(context)
             }

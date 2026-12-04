@@ -1,5 +1,6 @@
 package org.plentysoftware.clock
 
+import android.app.Activity
 import android.app.KeyguardManager
 import android.app.Notification
 import android.app.NotificationChannel
@@ -58,7 +59,8 @@ object Ringing {
 
     /** The alarm's sound, if it's music from Plenty Music. */
     fun musicSound(context: Context, kind: String, id: String): String? =
-        if (kind == ALARM) ClockStore.get(context).alarm(id)?.sound?.takeIf { WakeMusic.isMusic(it) } else null
+        // not before the phone is unlocked after a restart: Plenty Music can't start then (the usual sound rings)
+        if (kind == ALARM && Locked.unlocked(context)) Alarms.find(context, id)?.sound?.takeIf { WakeMusic.isMusic(it) } else null
 
     /** What's ringing now (kind, id), for the ringing screen. */
     @Volatile var now: Pair<String, String>? = null
@@ -82,8 +84,7 @@ object Ringing {
         val (kind, id) = now ?: return
         if (kind == ALARM) {
             if (musicSound(context, kind, id) != null) WakeMusic.pause(context)
-            val a = ClockStore.get(context).alarm(id)
-            val mins = a?.snooze?.takeIf { it > 0 } ?: ClockPrefs(context).snoozeMinutes
+            val mins = snoozeMinutes(context, id)
             Snooze.snooze(context, id, mins)
         }
         context.stopService(Intent(context, RingService::class.java))
@@ -108,9 +109,15 @@ object Ringing {
         })
     }
 
+    /** The alarm's own snooze, or Settings'. */
+    fun snoozeMinutes(c: Context, id: String) = Alarms.find(c, id)?.snooze?.takeIf { it > 0 } ?: ClockPrefs(c).snoozeMinutes
+
+    /** The ringing screen to show: the usual one, or the plainer one before the phone is unlocked after a restart. */
+    fun screen(c: Context): Class<*> = if (Locked.unlocked(c)) RingActivity::class.java else LockedRingActivity::class.java
+
     /** "Work" or "Alarm", "Pasta" or "Timer". */
     fun title(c: Context, kind: String, id: String): String = if (kind == ALARM) {
-        ClockStore.get(c).alarm(id)?.label?.takeIf { it.isNotBlank() } ?: c.getString(R.string.clk_alarm)
+        Alarms.find(c, id)?.label?.takeIf { it.isNotBlank() } ?: c.getString(R.string.clk_alarm)
     } else {
         Timers.get(c, id)?.label?.takeIf { it.isNotBlank() } ?: c.getString(R.string.clk_times_up)
     }
@@ -141,8 +148,8 @@ class RingService : Service() {
         }
         val kind = intent?.getStringExtra("kind") ?: Ringing.ALARM
         val id = intent?.getStringExtra(Alarms.EXTRA_ID) ?: run { stopSelf(); return START_NOT_STICKY }
-        val store = ClockStore.get(this)
-        if (kind == Ringing.ALARM && store.alarm(id) == null) {
+        if (Locked.unlocked(this)) ClockApp.ensureStarted(this)
+        if (kind == Ringing.ALARM && Alarms.find(this, id) == null) {
             stopSelf()
             return START_NOT_STICKY
         }
@@ -168,7 +175,7 @@ class RingService : Service() {
     }
 
     private fun notification(kind: String, id: String): Notification {
-        val ring = Intent(this, RingActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_USER_ACTION)
+        val ring = Intent(this, Ringing.screen(this)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_USER_ACTION)
         val full = PendingIntent.getActivity(this, 2, ring, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         fun action(a: String, req: Int) = PendingIntent.getService(this, req, Intent(this, RingService::class.java).setAction(a), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val b = NotificationCompat.Builder(this, Ringing.CHANNEL)
@@ -188,7 +195,7 @@ class RingService : Service() {
     }
 
     private fun play(kind: String, id: String) {
-        val alarm = if (kind == Ringing.ALARM) ClockStore.get(this).alarm(id) else null
+        val alarm = if (kind == Ringing.ALARM) Alarms.find(this, id) else null
         if (Ringing.musicSound(this, kind, id) != null) {
             // the ringing screen asks Plenty Music to play; if no music has started in a while, the usual sound rings
             if (alarm?.vibrate != false) vibrate()
@@ -202,7 +209,7 @@ class RingService : Service() {
 
     private fun ringSound(kind: String, id: String, ignoreMusic: Boolean) {
         val prefs = ClockPrefs(this)
-        val alarm = if (kind == Ringing.ALARM) ClockStore.get(this).alarm(id) else null
+        val alarm = if (kind == Ringing.ALARM) Alarms.find(this, id) else null
         val chosen = when (kind) {
             Ringing.ALARM -> alarm?.sound?.takeUnless { it.isEmpty() || (ignoreMusic && WakeMusic.isMusic(it)) }
                 ?: prefs.alarmSound.takeUnless { it.isEmpty() || WakeMusic.isMusic(it) }
@@ -285,21 +292,137 @@ class RingService : Service() {
     }
 }
 
-/** The ringing screen: over the lock screen, the time, the label, and big Snooze and Stop buttons. */
+/**
+ * The ringing screen's layout, for both screens ([RingActivity], and [LockedRingActivity] before the phone is
+ * unlocked after a restart): the time, the label, and big Snooze (or +1 min) and Stop buttons. Sideways (or a short
+ * screen), the time is on the left and the buttons on the right, so Stop is never off the screen.
+ */
+object RingScreen {
+    /** Over the lock screen, turning the screen on, kept on while it rings. */
+    fun showOverLock(a: Activity) {
+        if (Build.VERSION.SDK_INT >= 27) {
+            a.setShowWhenLocked(true)
+            a.setTurnScreenOn(true)
+            if (Locked.unlocked(a)) a.getSystemService(KeyguardManager::class.java)?.requestDismissKeyguard(a, null)
+        } else {
+            @Suppress("DEPRECATION")
+            a.window.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON)
+        }
+        a.window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+    }
+
+    fun draw(a: Activity, look: Locked.Look) {
+        val (kind, id) = Ringing.now ?: return
+        val bar = look.bar or 0xFF000000.toInt()
+        val on = PlentyTheme.onColor(bar)
+        val accent = look.accent or 0xFF000000.toInt()
+        val dm = a.resources.displayMetrics
+        val wide = dm.widthPixels > dm.heightPixels
+        fun dp(v: Int) = PlentyUi.dp(a, v)
+        val p = dp(if (wide) 24 else 28)
+        val words = LinearLayout(a).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+        }
+        words.addView(TextView(a).apply {
+            text = a.getString(if (kind == Ringing.ALARM) R.string.clk_alarm else R.string.clk_timer)
+            setTextColor(PlentyTheme.readableAccent(accent, bar, true))
+            textSize = 16f
+            gravity = Gravity.CENTER
+            setTypeface(typeface, Typeface.BOLD)
+        })
+        words.addView(TextView(a).apply {
+            text = DateFormat.getTimeFormat(a).format(Date())
+            setTextColor(on)
+            typeface = Typeface.create("sans-serif-light", Typeface.NORMAL)
+            gravity = Gravity.CENTER
+            fitText(this, 76f)
+        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, fitHeight(a, 76f)))
+        words.addView(TextView(a).apply {
+            text = Ringing.title(a, kind, id)
+            setTextColor(on)
+            textSize = 24f
+            gravity = Gravity.CENTER
+            maxLines = 3
+            ellipsize = android.text.TextUtils.TruncateAt.END
+        })
+        fun big(label: String, filled: Boolean, onClick: () -> Unit) = TextView(a).apply {
+            text = label
+            gravity = Gravity.CENTER
+            textSize = 20f
+            maxLines = 2
+            setTypeface(typeface, Typeface.BOLD)
+            val bg = if (filled) accent else PlentyTheme.mix(bar, on, 0.16f)
+            setTextColor(PlentyTheme.onColor(bg))
+            background = PlentyUi.rounded(a, bg, 36)
+            minHeight = dp(72)
+            setPadding(dp(16), dp(8), dp(16), dp(8))
+            isClickable = true
+            setOnClickListener { onClick(); a.finish() }
+        }
+        val buttons = LinearLayout(a).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER }
+        val first = if (kind == Ringing.ALARM) {
+            big(a.getString(R.string.clk_snooze_for, Ringing.snoozeMinutes(a, id)), false) { Ringing.snooze(a) }
+        } else {
+            big(a.getString(R.string.clk_add_minute), false) { Ringing.addMinute(a) }
+        }
+        buttons.addView(first, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+        buttons.addView(big(a.getString(R.string.clk_stop), true) { Ringing.stop(a) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(14) })
+
+        val root = LinearLayout(a).apply {
+            setBackgroundColor(bar)
+            setPadding(p, p, p, p)
+        }
+        if (wide) {
+            root.orientation = LinearLayout.HORIZONTAL
+            root.gravity = Gravity.CENTER_VERTICAL
+            root.addView(android.widget.ScrollView(a).apply { isFillViewport = true; addView(words.apply { gravity = Gravity.CENTER }) },
+                LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f))
+            root.addView(buttons, LinearLayout.LayoutParams(minOf(dp(320), dm.widthPixels / 2), ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginStart = p })
+        } else {
+            root.orientation = LinearLayout.VERTICAL
+            root.gravity = Gravity.CENTER_HORIZONTAL
+            // the words in the top part of the screen (scrolling if text is very large), the buttons always at the bottom
+            root.addView(android.widget.ScrollView(a).apply {
+                isFillViewport = true
+                addView(LinearLayout(a).apply {
+                    orientation = LinearLayout.VERTICAL
+                    gravity = Gravity.CENTER_HORIZONTAL
+                    setPadding(0, minOf(dp(72), dm.heightPixels / 12), 0, 0)
+                    addView(words, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+                })
+            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+            root.addView(buttons, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = p })
+        }
+        // clear of the status bar, the gesture bar and a camera cut-out, whichever way round the phone is
+        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
+            val i = insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.systemBars() or androidx.core.view.WindowInsetsCompat.Type.displayCutout())
+            v.setPadding(p + i.left, p + i.top, p + i.right, p + i.bottom)
+            insets
+        }
+        a.setContentView(root)
+        androidx.core.view.ViewCompat.requestApplyInsets(root)
+    }
+
+    /** The volume buttons while it rings: Snooze, Stop, or the volume (Settings). */
+    fun key(a: Activity, keyCode: Int): Boolean {
+        if (keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {
+            when (ClockPrefs(a).volumeButtons) {
+                "snooze" -> { Ringing.snooze(a); a.finish(); return true }
+                "stop" -> { Ringing.stop(a); a.finish(); return true }
+            }
+        }
+        return false
+    }
+}
+
+/** The ringing screen: over the lock screen, in the app's own look. */
 class RingActivity : ClockBaseActivity() {
     private val update = { runOnUiThread { if (Ringing.now == null) finish() else draw() } }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (Build.VERSION.SDK_INT >= 27) {
-            setShowWhenLocked(true)
-            setTurnScreenOn(true)
-            getSystemService(KeyguardManager::class.java)?.requestDismissKeyguard(this, null)
-        } else {
-            @Suppress("DEPRECATION")
-            window.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON)
-        }
-        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        RingScreen.showOverLock(this)
         Ringing.onChange(update)
         if (Ringing.now == null) {
             finish()
@@ -307,6 +430,12 @@ class RingActivity : ClockBaseActivity() {
         }
         draw()
         askForMusic()
+    }
+
+    private fun draw() {
+        val look = Locked.Look(PlentyTheme.shownBarColor(this), PlentyTheme.buttonColor(this))
+        Locked.saveLook(this, look)
+        RingScreen.draw(this, look)
     }
 
     /** Wake-up music: ask Plenty Music to play (once for each ring). */
@@ -335,109 +464,39 @@ class RingActivity : ClockBaseActivity() {
         super.onDestroy()
     }
 
-    private fun draw() {
-        val (kind, id) = Ringing.now ?: return
-        val bar = PlentyTheme.shownBarColor(this)
-        val on = PlentyTheme.onColor(bar)
-        val accent = PlentyTheme.buttonColor(this)
-        val dm = resources.displayMetrics
-        // sideways (or a short screen): the time on the left, the buttons on the right, so Stop is never off the screen
-        val wide = dm.widthPixels > dm.heightPixels
-        val p = PlentyUi.dp(this, if (wide) 24 else 28)
-        val words = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            gravity = Gravity.CENTER_HORIZONTAL
-        }
-        words.addView(TextView(this).apply {
-            text = getString(if (kind == Ringing.ALARM) R.string.clk_alarm else R.string.clk_timer)
-            setTextColor(PlentyTheme.readableAccent(accent, bar, true))
-            textSize = 16f
-            gravity = Gravity.CENTER
-            setTypeface(typeface, Typeface.BOLD)
-        })
-        words.addView(TextView(this).apply {
-            text = DateFormat.getTimeFormat(this@RingActivity).format(Date())
-            setTextColor(on)
-            typeface = Typeface.create("sans-serif-light", Typeface.NORMAL)
-            gravity = Gravity.CENTER
-            fit(this, 76f)
-        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, fitHeight(76f)))
-        words.addView(TextView(this).apply {
-            text = Ringing.title(this@RingActivity, kind, id)
-            setTextColor(on)
-            textSize = 24f
-            gravity = Gravity.CENTER
-            maxLines = 3
-            ellipsize = android.text.TextUtils.TruncateAt.END
-        })
-        fun big(label: String, filled: Boolean, onClick: () -> Unit) = TextView(this).apply {
-            text = label
-            gravity = Gravity.CENTER
-            textSize = 20f
-            maxLines = 2
-            setTypeface(typeface, Typeface.BOLD)
-            val bg = if (filled) accent else PlentyTheme.mix(bar, on, 0.16f)
-            setTextColor(PlentyTheme.onColor(bg))
-            background = PlentyUi.rounded(this@RingActivity, bg, 36)
-            minHeight = PlentyUi.dp(this@RingActivity, 72)
-            setPadding(PlentyUi.dp(this@RingActivity, 16), PlentyUi.dp(this@RingActivity, 8), PlentyUi.dp(this@RingActivity, 16), PlentyUi.dp(this@RingActivity, 8))
-            isClickable = true
-            setOnClickListener { onClick(); finish() }
-        }
-        val buttons = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER }
-        val first = if (kind == Ringing.ALARM) {
-            big(getString(R.string.clk_snooze_for, ClockStore.get(this).alarm(id)?.snooze?.takeIf { it > 0 } ?: ClockPrefs(this).snoozeMinutes), false) { Ringing.snooze(this) }
-        } else {
-            big(getString(R.string.clk_add_minute), false) { Ringing.addMinute(this) }
-        }
-        buttons.addView(first, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
-        buttons.addView(big(getString(R.string.clk_stop), true) { Ringing.stop(this) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = PlentyUi.dp(this@RingActivity, 14) })
-
-        val root = LinearLayout(this).apply {
-            setBackgroundColor(bar)
-            setPadding(p, p, p, p)
-        }
-        if (wide) {
-            root.orientation = LinearLayout.HORIZONTAL
-            root.gravity = Gravity.CENTER_VERTICAL
-            root.addView(android.widget.ScrollView(this).apply { isFillViewport = true; addView(words.apply { gravity = Gravity.CENTER }) },
-                LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f))
-            root.addView(buttons, LinearLayout.LayoutParams(minOf(PlentyUi.dp(this, 320), dm.widthPixels / 2), ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginStart = p })
-        } else {
-            root.orientation = LinearLayout.VERTICAL
-            root.gravity = Gravity.CENTER_HORIZONTAL
-            // the words in the top part of the screen (scrolling if text is very large), the buttons always at the bottom
-            root.addView(android.widget.ScrollView(this).apply {
-                isFillViewport = true
-                addView(LinearLayout(this@RingActivity).apply {
-                    orientation = LinearLayout.VERTICAL
-                    gravity = Gravity.CENTER_HORIZONTAL
-                    setPadding(0, minOf(PlentyUi.dp(this@RingActivity, 72), dm.heightPixels / 12), 0, 0)
-                    addView(words, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
-                })
-            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
-            root.addView(buttons, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = p })
-        }
-        // clear of the status bar, the gesture bar and a camera cut-out, whichever way round the phone is
-        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(root) { v, insets ->
-            val i = insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.systemBars() or androidx.core.view.WindowInsetsCompat.Type.displayCutout())
-            v.setPadding(p + i.left, p + i.top, p + i.right, p + i.bottom)
-            insets
-        }
-        setContentView(root)
-        androidx.core.view.ViewCompat.requestApplyInsets(root)
-    }
-
-    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
-        if (keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {
-            when (ClockPrefs(this).volumeButtons) {
-                "snooze" -> { Ringing.snooze(this); finish(); return true }
-                "stop" -> { Ringing.stop(this); finish(); return true }
-            }
-        }
-        return super.onKeyDown(keyCode, event)
-    }
+    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean = RingScreen.key(this, keyCode) || super.onKeyDown(keyCode, event)
 
     /** Back does nothing while it rings: Snooze or Stop. */
     override fun onBackPressedCompat(): Boolean = true
+}
+
+/**
+ * The ringing screen before the phone is unlocked after a restart. The usual one needs the app's look and settings,
+ * which Android doesn't let an app read until the first unlock, so this one is plainer: the same layout and
+ * buttons, in the colours last seen ([Locked.look]).
+ */
+class LockedRingActivity : androidx.activity.ComponentActivity() {
+    private val update = { runOnUiThread { if (Ringing.now == null) finish() else RingScreen.draw(this, Locked.look(this)) } }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        RingScreen.showOverLock(this)
+        Ringing.onChange(update)
+        // Back does nothing while it rings: Snooze or Stop
+        onBackPressedDispatcher.addCallback(this, object : androidx.activity.OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {}
+        })
+        if (Ringing.now == null) {
+            finish()
+            return
+        }
+        RingScreen.draw(this, Locked.look(this))
+    }
+
+    override fun onDestroy() {
+        Ringing.removeListener(update)
+        super.onDestroy()
+    }
+
+    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean = RingScreen.key(this, keyCode) || super.onKeyDown(keyCode, event)
 }

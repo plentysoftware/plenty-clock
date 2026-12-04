@@ -48,10 +48,33 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
 
+/** A big number on one line, shrinking to fit (see ClockBaseActivity.fit). */
+fun fitText(tv: TextView, maxSp: Float) {
+    tv.maxLines = 1
+    tv.includeFontPadding = false
+    androidx.core.widget.TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(tv, 14, maxSp.toInt(), 1, android.util.TypedValue.COMPLEX_UNIT_SP)
+}
+
+/** The height for a [fitText] number of [maxSp]. */
+fun fitHeight(c: android.content.Context, maxSp: Float) =
+    android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP, maxSp * 1.25f, c.resources.displayMetrics).toInt()
+
 abstract class ClockBaseActivity : BaseSimpleActivity() {
     companion object {
         /** The widest the cards get. */
         const val MAX_CONTENT_DP = 640
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        // the app's whole start, if it started while the phone was locked after a restart (an alarm rang)
+        ClockApp.ensureStarted(this)
+        super.onCreate(savedInstanceState)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // the colours for the ringing screen before an unlock after a restart
+        Locked.saveLook(this, Locked.Look(PlentyTheme.shownBarColor(this), PlentyTheme.buttonColor(this)))
     }
 
     override fun getAppIconIDs() = arrayListOf(R.mipmap.ic_launcher)
@@ -72,11 +95,7 @@ abstract class ClockBaseActivity : BaseSimpleActivity() {
      * A big number (a time, a countdown) that always fits on one line: as big as [maxSp], smaller on a small
      * screen, with large text, or a long time like 12:45:30. Its height is [fitHeight].
      */
-    fun fit(tv: TextView, maxSp: Float) {
-        tv.maxLines = 1
-        tv.includeFontPadding = false
-        androidx.core.widget.TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(tv, 14, maxSp.toInt(), 1, android.util.TypedValue.COMPLEX_UNIT_SP)
-    }
+    fun fit(tv: TextView, maxSp: Float) = fitText(tv, maxSp)
 
     /** 16 dp at the sides, more on a wide screen (a tablet, sideways), so the cards aren't stretched across it. */
     fun sidePadding(): Int {
@@ -85,7 +104,7 @@ abstract class ClockBaseActivity : BaseSimpleActivity() {
     }
 
     /** The height for a [fit] number of [maxSp]. */
-    fun fitHeight(maxSp: Float) = android.util.TypedValue.applyDimension(android.util.TypedValue.COMPLEX_UNIT_SP, maxSp * 1.25f, resources.displayMetrics).toInt()
+    fun fitHeight(maxSp: Float) = fitHeight(this, maxSp)
 
     fun timeText(at: Long, zone: ZoneId = ZoneId.systemDefault(), small: Float = 0.45f): CharSequence {
         val t = Instant.ofEpochMilli(at).atZone(zone)
@@ -177,6 +196,7 @@ class MainActivity : ClockBaseActivity() {
         fab.imageTintList = ColorStateList.valueOf(PlentyTheme.onColor(PlentyTheme.buttonColor(this)))
         draw()
         tick()
+        lookUpEvent(force = true)
         Alarms.schedule(this)
         ClockSync.maybeSync(this)
         org.plentysoftware.connect.ConnectSync.schedule(this)
@@ -297,7 +317,11 @@ class MainActivity : ClockBaseActivity() {
         top.setTitle(getString(R.string.clk_alarms))
         val next = Alarms.next(this)
         top.setSubtitle(next?.let { (_, at) -> getString(R.string.clk_next_alarm, Alarms.untilText(this, at), dayAndTime(at)) } ?: getString(R.string.clk_no_alarms_on))
-        ticker = { Alarms.next(this)?.let { (_, at) -> top.setSubtitle(getString(R.string.clk_next_alarm, Alarms.untilText(this, at), dayAndTime(at))) } }
+        ticker = {
+            Alarms.next(this)?.let { (_, at) -> top.setSubtitle(getString(R.string.clk_next_alarm, Alarms.untilText(this, at), dayAndTime(at))) }
+            // the event started (the next one now), or every five minutes
+            lookUpEvent()
+        }
         val col = column()
         val alarms = store.alarms()
         if (alarms.isEmpty()) {
@@ -316,11 +340,59 @@ class MainActivity : ClockBaseActivity() {
             })
             gap(col, 10)
         }
+        nextEvent?.let { e ->
+            col.addView(eventCard(e))
+            gap(col, 10)
+        }
         alarms.forEach { a ->
             col.addView(alarmCard(a))
             gap(col, 10)
         }
         content.addView(scroller(col))
+    }
+
+    // ---------------------------------------------------------------- the next calendar event (Settings, Alarms)
+
+    /** The next calendar event, looked up when Clock opens and every few minutes while it's open. */
+    private var nextEvent: NextEvent.Event? = null
+    private var eventLooked = 0L
+    @Volatile private var eventLooking = false
+
+    private fun lookUpEvent(force: Boolean = false) {
+        if (!NextEvent.shown(this)) {
+            if (nextEvent != null) {
+                nextEvent = null
+                if (tab == ALARMS) draw()
+            }
+            return
+        }
+        val now = System.currentTimeMillis()
+        if (eventLooking || (!force && now - eventLooked < 5 * 60_000L && nextEvent?.let { it.begin > now || it.allDay } != false)) return
+        eventLooking = true
+        eventLooked = now
+        org.fossify.commons.helpers.ensureBackgroundThread {
+            val found = NextEvent.find(applicationContext)
+            runOnUiThread {
+                eventLooking = false
+                if (isDestroyed) return@runOnUiThread
+                if (found != nextEvent) {
+                    nextEvent = found
+                    if (tab == ALARMS) draw()
+                }
+            }
+        }
+    }
+
+    private fun eventCard(e: NextEvent.Event): View = cardBox().apply {
+        contentDescription = getString(R.string.clk_next_in_calendar) + ": " + e.title.ifBlank { getString(R.string.clk_no_title) } + ", " + NextEvent.whenText(this@MainActivity, e)
+        addView(PlentyUi.text(this@MainActivity, getString(R.string.clk_next_in_calendar), 0.85f, PlentyTheme.readableAccent(accent, card, true), bold = true))
+        addView(PlentyUi.text(this@MainActivity, e.title.ifBlank { getString(R.string.clk_no_title) }, 1.1f, ink, bold = true).apply {
+            maxLines = 2
+            ellipsize = android.text.TextUtils.TruncateAt.END
+        })
+        addView(PlentyUi.text(this@MainActivity, NextEvent.whenText(this@MainActivity, e), 0.95f, muted))
+        isClickable = true
+        setOnClickListener { NextEvent.open(this@MainActivity, e) }
     }
 
     private fun dayAndTime(at: Long): String {

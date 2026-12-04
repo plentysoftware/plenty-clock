@@ -25,7 +25,7 @@ object Timers {
     /** [endsAt]: wall-clock ms it ends while running; [left]: ms left while paused. */
     data class Running(val id: String = UUID.randomUUID().toString(), val label: String, val total: Long, val endsAt: Long, val left: Long, val running: Boolean)
 
-    private fun prefs(c: Context) = c.getSharedPreferences("plenty_clock_timers", Context.MODE_PRIVATE)
+    private fun prefs(c: Context) = Locked.prefs(c, "plenty_clock_timers")
     private val listeners = ArrayList<() -> Unit>()
     fun onChange(l: () -> Unit) = synchronized(listeners) { listeners.add(l) }
     fun removeListener(l: () -> Unit) = synchronized(listeners) { listeners.remove(l) }
@@ -156,7 +156,7 @@ object Timers {
 
 /** The stopwatch: keeps going when the app is closed (it's only a start time). */
 object Stopwatch {
-    private fun prefs(c: Context) = c.getSharedPreferences("plenty_clock_stopwatch", Context.MODE_PRIVATE)
+    private fun prefs(c: Context) = Locked.prefs(c, "plenty_clock_stopwatch")
 
     /** Elapsed-realtime when it was started (0: stopped), and time from before the last pause. */
     fun startedAt(c: Context) = prefs(c).getLong("started", 0)

@@ -173,7 +173,26 @@ object ClockData : PlentyDataSource {
 }
 
 class ClockApp : org.fossify.commons.FossifyApp() {
+    private var started = false
+
+    /**
+     * Before the phone is unlocked after a restart (an alarm ringing, or setting them again), only the ringing
+     * parts run (see Locked): the shared start reads settings Android doesn't let an app read until the first
+     * unlock. The whole start runs the moment the phone is unlocked, or when anything else opens.
+     */
+    @android.annotation.SuppressLint("MissingSuperCall") // called in start(), at once or once unlocked
     override fun onCreate() {
+        if (!Locked.unlocked(this)) {
+            Locked.whenUnlocked(this) { start() }
+            return
+        }
+        start()
+    }
+
+    @Synchronized
+    private fun start() {
+        if (started) return
+        started = true
         super.onCreate()
         org.plentysoftware.share.PlentyData.app = ClockData
         // the recycle bin puts deleted alarms, timers and cities back
@@ -190,7 +209,16 @@ class ClockApp : org.fossify.commons.FossifyApp() {
             Alarms.schedule(this)
             org.plentysoftware.connect.ConnectSync.soon(this)
         }
+        // a one-off alarm that rang while locked is off in the list too
+        Locked.afterUnlock(this)
         Alarms.schedule(this)
         Timers.reschedule(this)
+    }
+
+    companion object {
+        /** The whole start, if the app started while the phone was locked and it's unlocked now. */
+        fun ensureStarted(c: Context) {
+            if (Locked.unlocked(c)) (c.applicationContext as? ClockApp)?.start()
+        }
     }
 }

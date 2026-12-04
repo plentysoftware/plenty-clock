@@ -332,6 +332,8 @@ class ClockStore private constructor(private val app: Context?, private val file
             }
         } catch (_: Exception) {
         }
+        // the alarms' copy for ringing before the phone is unlocked after a restart
+        if (app != null) Locked.saveCopy(app, alarms())
         if (notify) synchronized(listeners) { listeners.toList() }.forEach { it() }
     }
 
@@ -406,7 +408,8 @@ class ClockStore private constructor(private val app: Context?, private val file
 
 /** Plenty Clock's own settings. */
 class ClockPrefs(context: Context) {
-    private val p = context.getSharedPreferences("plenty_clock", Context.MODE_PRIVATE)
+    // in device storage: read while the phone is still locked after a restart (see Locked)
+    private val p = Locked.prefs(context, "plenty_clock")
 
     var snoozeMinutes: Int
         get() = p.getInt("snooze", 10)
@@ -441,6 +444,11 @@ class ClockPrefs(context: Context) {
     var volumeButtons: String
         get() = p.getString("volume_buttons", "snooze") ?: "snooze"
         set(v) = p.edit().putString("volume_buttons", v).apply()
+
+    /** The next calendar event at the top of the Alarms tab (off until turned on; needs calendar access). */
+    var nextEvent: Boolean
+        get() = p.getBoolean("next_event", false)
+        set(v) = p.edit().putBoolean("next_event", v).apply()
 
     var showSeconds: Boolean
         get() = p.getBoolean("seconds", false)
