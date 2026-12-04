@@ -97,15 +97,21 @@ def crashed():
     return out.strip() if PKG in out else ""
 
 
-def screen_size():
+def screen_size(root=None):
+    """The screen as it is now, the right way round (wm size gives it upright, even sideways)."""
+    root = root if root is not None else dump()
+    for n in nodes(root):
+        b = bounds(n)
+        if b:
+            return b[2], b[3]
     m = re.findall(r"(\d+)x(\d+)", shell("wm size"))
     return tuple(int(v) for v in m[-1]) if m else (1080, 2400)
 
 
 def cut_off():
     """Text on screen that runs past the edge, or into the status or gesture bar: listed as problems."""
-    w, h = screen_size()
     root = dump()
+    w, h = screen_size(root)
     found = []
     for n in nodes(root):
         if not n.get("package", "").startswith(PKG.split(".debug")[0]):
@@ -166,7 +172,8 @@ def go_through(name):
             problems.append(f"{name}, {tab}: {p}")
     # the alarm editor: the + button on Alarms
     open_tab("alarms")
-    add = find("New alarm") or find("Add alarm")
+    # (an element without children counts as false: compare with None)
+    add = find("New alarm")
     if add is not None:
         tap(add)
         time.sleep(1.5)
@@ -203,10 +210,14 @@ def setup(size=None, density=None, font=1.0, rotation=0, dark=False, true_black=
     shell(f"settings put system font_scale {font}")
     shell("settings put system accelerometer_rotation 0")
     shell(f"settings put system user_rotation {rotation}")
+    shell(f"wm user-rotation lock {rotation}")
     shell(f"cmd uimode night {'yes' if dark else 'no'}")
     shell(f"{CHECK} --es do true_black --ez on {'true' if true_black else 'false'}")
     shell(f"am force-stop {PKG}")
     time.sleep(2)
+    # started again from cold: wait past its start-up screen
+    open_tab("alarms")
+    time.sleep(4)
 
 
 def main():

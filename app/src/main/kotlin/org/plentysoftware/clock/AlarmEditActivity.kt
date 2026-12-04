@@ -113,7 +113,7 @@ class AlarmEditActivity : ClockBaseActivity() {
             }, getString(android.R.string.cancel))
         }
         root.addView(top)
-        val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(16), dp(16), dp(24)) }
+        val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; val side = sidePadding(); setPadding(side, dp(16), side, dp(24)) }
 
         // the time
         val timeBox = LinearLayout(this).apply {

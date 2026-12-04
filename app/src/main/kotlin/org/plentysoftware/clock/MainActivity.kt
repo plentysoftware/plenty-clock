@@ -49,6 +49,11 @@ import java.time.format.FormatStyle
 import java.util.Locale
 
 abstract class ClockBaseActivity : BaseSimpleActivity() {
+    companion object {
+        /** The widest the cards get. */
+        const val MAX_CONTENT_DP = 640
+    }
+
     override fun getAppIconIDs() = arrayListOf(R.mipmap.ic_launcher)
     override fun getAppLauncherName() = getString(R.string.app_launcher_name)
     override fun getRepositoryName() = null
@@ -71,6 +76,12 @@ abstract class ClockBaseActivity : BaseSimpleActivity() {
         tv.maxLines = 1
         tv.includeFontPadding = false
         androidx.core.widget.TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(tv, 14, maxSp.toInt(), 1, android.util.TypedValue.COMPLEX_UNIT_SP)
+    }
+
+    /** 16 dp at the sides, more on a wide screen (a tablet, sideways), so the cards aren't stretched across it. */
+    fun sidePadding(): Int {
+        val w = resources.configuration.screenWidthDp
+        return PlentyUi.dp(this, maxOf(16, (w - MAX_CONTENT_DP) / 2))
     }
 
     /** The height for a [fit] number of [maxSp]. */
@@ -250,7 +261,8 @@ class MainActivity : ClockBaseActivity() {
 
     private fun column(): LinearLayout = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        setPadding(dp(16), dp(14), dp(16), dp(110))
+        val side = sidePadding()
+        setPadding(side, dp(14), side, dp(110))
     }
 
     private fun gap(v: LinearLayout, h: Int) = v.addView(View(this), LinearLayout.LayoutParams(1, dp(h)))
@@ -358,7 +370,11 @@ class MainActivity : ClockBaseActivity() {
                     setTextColor(if (inIt) PlentyTheme.readableAccent(accent, soft, true) else muted)
                     if (inIt) background = PlentyUi.rounded(this@MainActivity, soft, 12)
                     importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-                }, LinearLayout.LayoutParams(dp(24), dp(24)).apply { marginEnd = dp(4) })
+                    // a little bigger with large text, so the letters don't run into each other
+                    minWidth = dp(24)
+                    minHeight = dp(24)
+                    setPadding(dp(3), 0, dp(3), 0)
+                }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginEnd = dp(4) })
             }
             days.contentDescription = Alarms.daysText(this, a)
         }
