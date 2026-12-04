@@ -83,8 +83,15 @@ object NextEvent {
             day.isBefore(today.plusDays(7)) -> day.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.getDefault())
             else -> DateFormat.format(DateFormat.getBestDateTimePattern(Locale.getDefault(), "EEEdMMM"), Date.from(day.atStartOfDay(zone).toInstant())).toString()
         }
-        val time = if (e.allDay) c.getString(R.string.clk_all_day) else DateFormat.getTimeFormat(c).format(Date(e.begin))
+        val time = if (e.allDay) c.getString(R.string.clk_all_day) else timeOfDay(c, Instant.ofEpochMilli(e.begin).atZone(zone))
         return c.getString(R.string.clk_event_when, dayText, time)
+    }
+
+    /** "9:30 am" like the rest of Clock (or "09:30" on a 24-hour phone). */
+    private fun timeOfDay(c: Context, t: java.time.ZonedDateTime): String {
+        if (DateFormat.is24HourFormat(c)) return "%d:%02d".format(t.hour, t.minute)
+        val h = if (t.hour % 12 == 0) 12 else t.hour % 12
+        return "%d:%02d %s".format(h, t.minute, c.getString(if (t.hour < 12) R.string.clk_am else R.string.clk_pm))
     }
 
     /** Opens the event in the phone's calendar app. */
