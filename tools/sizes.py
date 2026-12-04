@@ -337,6 +337,8 @@ def main():
     time.sleep(5)
     first_open()
     shell(f"{CHECK} --es do seed")
+    shell(f"pm grant {PKG} android.permission.READ_CALENDAR; pm grant {PKG} android.permission.WRITE_CALENDAR")
+    shell(f"{CHECK} --es do calendar")
     time.sleep(2)
     runs = [
         ("phone, large text", dict(font=1.3)),

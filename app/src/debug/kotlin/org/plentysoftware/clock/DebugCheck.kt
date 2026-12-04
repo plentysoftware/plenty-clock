@@ -53,8 +53,45 @@ class DebugCheck : BroadcastReceiver() {
             "report" -> ClockStore.get(context).alarms().filter { it.label == LOCKED_LABEL }.forEach {
                 android.util.Log.i("PlentyCheck", "locked_alarm on=${it.on}")
             }
-            "true_black" -> org.plentysoftware.theme.PlentyTheme.setTrueBlack(context, intent.getBooleanExtra("on", true))
+            // a local test calendar with one event tomorrow at 9:30, and "Next calendar event" on
+            "calendar" -> {
+                try {
+                    calendar(context)
+                    ClockPrefs(context).nextEvent = true
+                } catch (e: Exception) {
+                    android.util.Log.w("PlentyCheck", "calendar: $e")
+                }
+            }
+                        "true_black" -> org.plentysoftware.theme.PlentyTheme.setTrueBlack(context, intent.getBooleanExtra("on", true))
         }
+    }
+
+    private fun calendar(c: Context) {
+        val cal = android.provider.CalendarContract
+        val asAdapter = cal.Calendars.CONTENT_URI.buildUpon()
+            .appendQueryParameter(cal.CALLER_IS_SYNCADAPTER, "true")
+            .appendQueryParameter(cal.Calendars.ACCOUNT_NAME, "Plenty check")
+            .appendQueryParameter(cal.Calendars.ACCOUNT_TYPE, cal.ACCOUNT_TYPE_LOCAL).build()
+        val existing = c.contentResolver.query(cal.Calendars.CONTENT_URI, arrayOf(cal.Calendars._ID), "${cal.Calendars.ACCOUNT_NAME} = ?", arrayOf("Plenty check"), null)?.use { if (it.moveToFirst()) it.getLong(0) else null }
+        val calId = existing ?: android.content.ContentUris.parseId(c.contentResolver.insert(asAdapter, android.content.ContentValues().apply {
+            put(cal.Calendars.ACCOUNT_NAME, "Plenty check")
+            put(cal.Calendars.ACCOUNT_TYPE, cal.ACCOUNT_TYPE_LOCAL)
+            put(cal.Calendars.NAME, "Plenty check")
+            put(cal.Calendars.CALENDAR_DISPLAY_NAME, "Plenty check")
+            put(cal.Calendars.CALENDAR_COLOR, 0xFF2E7D32.toInt())
+            put(cal.Calendars.CALENDAR_ACCESS_LEVEL, cal.Calendars.CAL_ACCESS_OWNER)
+            put(cal.Calendars.OWNER_ACCOUNT, "Plenty check")
+            put(cal.Calendars.VISIBLE, 1)
+            put(cal.Calendars.SYNC_EVENTS, 1)
+        })!!)
+        val start = java.time.LocalDate.now().plusDays(1).atTime(9, 30).atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
+        c.contentResolver.insert(cal.Events.CONTENT_URI, android.content.ContentValues().apply {
+            put(cal.Events.CALENDAR_ID, calId)
+            put(cal.Events.TITLE, "Sam's dentist")
+            put(cal.Events.DTSTART, start)
+            put(cal.Events.DTEND, start + 3600_000L)
+            put(cal.Events.EVENT_TIMEZONE, java.util.TimeZone.getDefault().id)
+        })
     }
 
     companion object {

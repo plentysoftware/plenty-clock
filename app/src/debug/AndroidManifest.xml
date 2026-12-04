@@ -2,6 +2,8 @@
 <!-- Debug builds only: lets the screen checks (tools/sizes.py) ring an alarm and change a look setting from adb.
      Only the shell (adb) can send to it: it needs DUMP, which apps can't have. Not in release builds. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- debug builds only: the check makes a test calendar with one event (the release build only reads) -->
+    <uses-permission android:name="android.permission.WRITE_CALENDAR" />
     <application>
         <receiver
             android:name=".DebugCheck"
