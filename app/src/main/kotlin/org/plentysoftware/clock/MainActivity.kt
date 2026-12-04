@@ -74,7 +74,7 @@ abstract class ClockBaseActivity : BaseSimpleActivity() {
     override fun onResume() {
         super.onResume()
         // the colours for the ringing screen before an unlock after a restart
-        Locked.saveLook(this, Locked.Look(PlentyTheme.shownBarColor(this), PlentyTheme.buttonColor(this)))
+        Locked.saveLook(this, Locked.Look(PlentyTheme.shownBarColor(this), PlentyTheme.buttonColor(this), PlentyTheme.corner(this, 36) / resources.displayMetrics.density))
     }
 
     override fun getAppIconIDs() = arrayListOf(R.mipmap.ic_launcher)

@@ -143,21 +143,23 @@ object Locked {
     // ---------------------------------------------------------------- the ringing screen's look
 
     /** The ringing screen's colours: worked out from the app's look while unlocked, kept for the locked one. */
-    data class Look(val bar: Int, val accent: Int)
+    data class Look(val bar: Int, val accent: Int, val cornerDp: Float = 36f) {
+        fun corner(c: Context) = cornerDp * c.resources.displayMetrics.density
+    }
 
     /** Clock's usual look, until it's been seen once. */
     val DEFAULT = Look(bar = 0xFF37474F.toInt(), accent = 0xFFFFC107.toInt())
 
     fun saveLook(c: Context, look: Look) {
         val s = state(c)
-        if (s.getInt("bar", 0) != look.bar || s.getInt("accent", 0) != look.accent) {
-            s.edit().putInt("bar", look.bar).putInt("accent", look.accent).apply()
+        if (s.getInt("bar", 0) != look.bar || s.getInt("accent", 0) != look.accent || s.getFloat("corner", -1f) != look.cornerDp) {
+            s.edit().putInt("bar", look.bar).putInt("accent", look.accent).putFloat("corner", look.cornerDp).apply()
         }
     }
 
     fun look(c: Context): Look {
         val s = state(c)
         if (!s.contains("bar")) return DEFAULT
-        return Look(s.getInt("bar", DEFAULT.bar), s.getInt("accent", DEFAULT.accent))
+        return Look(s.getInt("bar", DEFAULT.bar), s.getInt("accent", DEFAULT.accent), s.getFloat("corner", 36f))
     }
 }

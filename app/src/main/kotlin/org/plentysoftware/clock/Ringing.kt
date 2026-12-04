@@ -311,6 +311,44 @@ object RingScreen {
         a.window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
     }
 
+    /**
+     * Before an unlock after a restart, nothing on this screen may read the app's or the shared code's settings
+     * (Android refuses until the first unlock): only Locked's device storage, Clock's own settings file there, and
+     * the alarms' copy. If drawing fails anyway, [plain] still gives Snooze and Stop.
+     */
+    fun drawSafely(a: Activity, look: Locked.Look) {
+        try {
+            draw(a, look)
+        } catch (_: Exception) {
+            plain(a)
+        }
+    }
+
+    /** The barest ringing screen: Android's own buttons, nothing else. */
+    fun plain(a: Activity) {
+        val (kind, id) = Ringing.now ?: return
+        val col = LinearLayout(a).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+            setPadding(48, 96, 48, 96)
+            setBackgroundColor(0xFF000000.toInt())
+        }
+        col.addView(TextView(a).apply {
+            text = try { Ringing.title(a, kind, id) } catch (_: Exception) { a.getString(R.string.clk_alarm) }
+            textSize = 28f
+            setTextColor(0xFFFFFFFF.toInt())
+            gravity = Gravity.CENTER
+        })
+        fun button(label: Int, onClick: () -> Unit) = android.widget.Button(a).apply {
+            text = a.getString(label)
+            textSize = 22f
+            setOnClickListener { onClick(); a.finish() }
+        }
+        if (kind == Ringing.ALARM) col.addView(button(R.string.clk_snooze) { Ringing.snooze(a) })
+        col.addView(button(R.string.clk_stop) { Ringing.stop(a) })
+        a.setContentView(col)
+    }
+
     fun draw(a: Activity, look: Locked.Look) {
         val (kind, id) = Ringing.now ?: return
         val bar = look.bar or 0xFF000000.toInt()
@@ -354,7 +392,8 @@ object RingScreen {
             setTypeface(typeface, Typeface.BOLD)
             val bg = if (filled) accent else PlentyTheme.mix(bar, on, 0.16f)
             setTextColor(PlentyTheme.onColor(bg))
-            background = PlentyUi.rounded(a, bg, 36)
+            // a plain rounded shape (the shared one reads the look's settings, not readable before an unlock)
+            background = android.graphics.drawable.GradientDrawable().apply { setColor(bg); cornerRadius = look.corner(a) }
             minHeight = dp(72)
             setPadding(dp(16), dp(8), dp(16), dp(8))
             isClickable = true
@@ -433,7 +472,7 @@ class RingActivity : ClockBaseActivity() {
     }
 
     private fun draw() {
-        val look = Locked.Look(PlentyTheme.shownBarColor(this), PlentyTheme.buttonColor(this))
+        val look = Locked.Look(PlentyTheme.shownBarColor(this), PlentyTheme.buttonColor(this), PlentyTheme.corner(this, 36) / resources.displayMetrics.density)
         Locked.saveLook(this, look)
         RingScreen.draw(this, look)
     }
@@ -476,7 +515,7 @@ class RingActivity : ClockBaseActivity() {
  * buttons, in the colours last seen ([Locked.look]).
  */
 class LockedRingActivity : androidx.activity.ComponentActivity() {
-    private val update = { runOnUiThread { if (Ringing.now == null) finish() else RingScreen.draw(this, Locked.look(this)) } }
+    private val update = { runOnUiThread { if (Ringing.now == null) finish() else RingScreen.drawSafely(this, Locked.look(this)) } }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -490,7 +529,7 @@ class LockedRingActivity : androidx.activity.ComponentActivity() {
             finish()
             return
         }
-        RingScreen.draw(this, Locked.look(this))
+        RingScreen.drawSafely(this, Locked.look(this))
     }
 
     override fun onDestroy() {

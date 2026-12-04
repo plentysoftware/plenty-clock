@@ -230,6 +230,33 @@ def wait_boot(limit=300):
     return False
 
 
+def unlocked_now():
+    out = shell("dumpsys user")
+    return "RUNNING_UNLOCKED" in out
+
+
+def unlock():
+    for attempt in range(4):
+        shell("input keyevent KEYCODE_WAKEUP")
+        time.sleep(1)
+        shell("wm dismiss-keyguard")
+        time.sleep(1)
+        if attempt % 2:
+            shell("input keyevent 82")
+            time.sleep(1)
+        w, h = screen_size()
+        shell(f"input swipe {w // 2} {int(h * 0.85)} {w // 2} {int(h * 0.3)} 250")
+        time.sleep(1.5)
+        shell("input text 1111")
+        time.sleep(0.5)
+        shell("input keyevent 66")
+        time.sleep(6)
+        if unlocked_now():
+            note("- unlocked with the PIN")
+            return True
+    return False
+
+
 def locked_restart():
     """
     An alarm after a restart, before the phone is unlocked: a screen PIN, a one-off alarm a few minutes ahead,
@@ -277,14 +304,10 @@ def locked_restart():
     crash = crashed()
     if crash:
         problems.append(f"CRASH ({name}, locked)\n```\n{crash[:3000]}\n```")
-    # unlock: PIN, then the list
-    shell("input keyevent KEYCODE_WAKEUP")
-    time.sleep(1)
-    shell("input swipe 500 1800 500 600 200")
-    time.sleep(1)
-    shell("input text 1111")
-    shell("input keyevent KEYCODE_ENTER")
-    time.sleep(8)
+    # unlock: the PIN, tried a few ways until Android says the phone is unlocked
+    if not unlock():
+        problems.append(f"{name}: the check couldn't unlock the emulator (its own problem, not Clock's)")
+        return
     adb("logcat", "-c")
     shell(f"{CHECK} --es do report")
     time.sleep(2)
