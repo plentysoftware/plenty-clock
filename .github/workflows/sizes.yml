@@ -5,6 +5,11 @@ name: Screen sizes
 # Runs on every push to main or to a check/ branch, or start it by hand.
 on:
   workflow_dispatch:
+    inputs:
+      only:
+        description: '"locked" for only the alarm after a restart, before unlocking'
+        default: ''
+
   push:
     branches: [main, 'check/**']
 concurrency:
@@ -44,7 +49,7 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
-          script: bash -o pipefail -c 'python3 tools/sizes.py sizes.apk out 2>&1 | tee -a build.log'
+          script: ONLY="${{ inputs.only }}" bash -o pipefail -c 'python3 tools/sizes.py sizes.apk out 2>&1 | tee -a build.log'
       - name: Save the screenshots and report
         if: always()
         env:

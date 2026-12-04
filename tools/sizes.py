@@ -292,15 +292,21 @@ def locked_restart():
     if not seen:
         problems.append(f"{name}: no locked ringing screen came up (the alarm didn't ring before unlock)")
     else:
+        # the screen's contents can't be read while locked (uiautomator), so Stop is tapped where it is: the
+        # bottom button, across the middle
         stop = find("Stop")
-        if stop is None:
-            problems.append(f"{name}: no Stop button on the locked ringing screen")
-        else:
+        if stop is not None:
             tap(stop)
-            time.sleep(3)
-            if "RingService" in shell(f"dumpsys activity services {PKG}"):
-                problems.append(f"{name}: still ringing after Stop")
-            shot(f"{name}: after Stop")
+        else:
+            w, h = screen_size()
+            shell(f"input tap {w // 2} {int(h * 0.90)}")
+            time.sleep(1.5)
+        time.sleep(3)
+        if "RingService" in shell(f"dumpsys activity services {PKG}"):
+            problems.append(f"{name}: still ringing after tapping Stop")
+        else:
+            note("- Stop stopped it")
+        shot(f"{name}: after Stop")
     crash = crashed()
     if crash:
         problems.append(f"CRASH ({name}, locked)\n```\n{crash[:3000]}\n```")
@@ -351,6 +357,8 @@ def main():
         ("phone, dark without true black", dict(dark=True, true_black=False)),
     ]
     for name, kw in runs:
+        if os.environ.get("ONLY") == "locked":
+            break
         setup(**kw)
         go_through(name)
     setup()
