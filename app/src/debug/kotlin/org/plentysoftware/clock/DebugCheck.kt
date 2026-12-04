@@ -3,6 +3,7 @@ package org.plentysoftware.clock
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.provider.CalendarContract
 
 /**
  * Debug builds only, for the screen checks (tools/sizes.py), from adb:
@@ -67,30 +68,29 @@ class DebugCheck : BroadcastReceiver() {
     }
 
     private fun calendar(c: Context) {
-        val cal = android.provider.CalendarContract
-        val asAdapter = cal.Calendars.CONTENT_URI.buildUpon()
-            .appendQueryParameter(cal.CALLER_IS_SYNCADAPTER, "true")
-            .appendQueryParameter(cal.Calendars.ACCOUNT_NAME, "Plenty check")
-            .appendQueryParameter(cal.Calendars.ACCOUNT_TYPE, cal.ACCOUNT_TYPE_LOCAL).build()
-        val existing = c.contentResolver.query(cal.Calendars.CONTENT_URI, arrayOf(cal.Calendars._ID), "${cal.Calendars.ACCOUNT_NAME} = ?", arrayOf("Plenty check"), null)?.use { if (it.moveToFirst()) it.getLong(0) else null }
+        val asAdapter = CalendarContract.Calendars.CONTENT_URI.buildUpon()
+            .appendQueryParameter(CalendarContract.CALLER_IS_SYNCADAPTER, "true")
+            .appendQueryParameter(CalendarContract.Calendars.ACCOUNT_NAME, "Plenty check")
+            .appendQueryParameter(CalendarContract.Calendars.ACCOUNT_TYPE, CalendarContract.ACCOUNT_TYPE_LOCAL).build()
+        val existing = c.contentResolver.query(CalendarContract.Calendars.CONTENT_URI, arrayOf(CalendarContract.Calendars._ID), "${CalendarContract.Calendars.ACCOUNT_NAME} = ?", arrayOf("Plenty check"), null)?.use { if (it.moveToFirst()) it.getLong(0) else null }
         val calId = existing ?: android.content.ContentUris.parseId(c.contentResolver.insert(asAdapter, android.content.ContentValues().apply {
-            put(cal.Calendars.ACCOUNT_NAME, "Plenty check")
-            put(cal.Calendars.ACCOUNT_TYPE, cal.ACCOUNT_TYPE_LOCAL)
-            put(cal.Calendars.NAME, "Plenty check")
-            put(cal.Calendars.CALENDAR_DISPLAY_NAME, "Plenty check")
-            put(cal.Calendars.CALENDAR_COLOR, 0xFF2E7D32.toInt())
-            put(cal.Calendars.CALENDAR_ACCESS_LEVEL, cal.Calendars.CAL_ACCESS_OWNER)
-            put(cal.Calendars.OWNER_ACCOUNT, "Plenty check")
-            put(cal.Calendars.VISIBLE, 1)
-            put(cal.Calendars.SYNC_EVENTS, 1)
+            put(CalendarContract.Calendars.ACCOUNT_NAME, "Plenty check")
+            put(CalendarContract.Calendars.ACCOUNT_TYPE, CalendarContract.ACCOUNT_TYPE_LOCAL)
+            put(CalendarContract.Calendars.NAME, "Plenty check")
+            put(CalendarContract.Calendars.CALENDAR_DISPLAY_NAME, "Plenty check")
+            put(CalendarContract.Calendars.CALENDAR_COLOR, 0xFF2E7D32.toInt())
+            put(CalendarContract.Calendars.CALENDAR_ACCESS_LEVEL, CalendarContract.Calendars.CAL_ACCESS_OWNER)
+            put(CalendarContract.Calendars.OWNER_ACCOUNT, "Plenty check")
+            put(CalendarContract.Calendars.VISIBLE, 1)
+            put(CalendarContract.Calendars.SYNC_EVENTS, 1)
         })!!)
         val start = java.time.LocalDate.now().plusDays(1).atTime(9, 30).atZone(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli()
-        c.contentResolver.insert(cal.Events.CONTENT_URI, android.content.ContentValues().apply {
-            put(cal.Events.CALENDAR_ID, calId)
-            put(cal.Events.TITLE, "Sam's dentist")
-            put(cal.Events.DTSTART, start)
-            put(cal.Events.DTEND, start + 3600_000L)
-            put(cal.Events.EVENT_TIMEZONE, java.util.TimeZone.getDefault().id)
+        c.contentResolver.insert(CalendarContract.Events.CONTENT_URI, android.content.ContentValues().apply {
+            put(CalendarContract.Events.CALENDAR_ID, calId)
+            put(CalendarContract.Events.TITLE, "Sam's dentist")
+            put(CalendarContract.Events.DTSTART, start)
+            put(CalendarContract.Events.DTEND, start + 3600_000L)
+            put(CalendarContract.Events.EVENT_TIMEZONE, java.util.TimeZone.getDefault().id)
         })
     }
 
