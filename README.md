@@ -40,11 +40,11 @@ Plenty Clock has your alarms, timers, stopwatch and world clocks in one simple a
 ## What it does
 
 - **Alarms**: Repeat on the days you pick, a label, your own sound, snooze, and a gentle rise in volume.
-- **Next up**: The next alarm and your next Plenty Calendar event at the top of the screen.
+- **Next up**: Your next alarm at the top of the screen, and a note if an alarm was missed.
 - **Timers**: As many as you like at once, with presets like eggs or the washing machine.
 - **Stopwatch**: With laps, still running when you close the app.
 - **World clocks**: Other cities with how far ahead or behind they are.
-- **Plenty Connect**: Alarms, timers and cities saved to your household server.
+- **Plenty Connect**: Alarms, timers and cities saved to your household server, and back on a new phone straight away.
 - **Plenty Connect**: sync and back up with your household's own server, over an encrypted link. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
 - **Move your data**: back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.
 - **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.
