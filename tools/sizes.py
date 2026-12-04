@@ -220,6 +220,90 @@ def setup(size=None, density=None, font=1.0, rotation=0, dark=False, true_black=
     time.sleep(4)
 
 
+def wait_boot(limit=300):
+    adb("wait-for-device", timeout=limit)
+    end = time.time() + limit
+    while time.time() < end:
+        if shell("getprop sys.boot_completed").strip() == "1":
+            return True
+        time.sleep(5)
+    return False
+
+
+def locked_restart():
+    """
+    An alarm after a restart, before the phone is unlocked: a screen PIN, a one-off alarm a few minutes ahead,
+    restart, and don't unlock. The plainer ringing screen must show and Stop must work; after unlocking, the
+    one-off alarm is off in the list.
+    """
+    name = "restart, still locked"
+    note(f"\n## {name}\n")
+    shell("locksettings set-pin 1111")
+    shell(f"{CHECK} --es do alarm_in --ei minutes 4")
+    time.sleep(2)
+    set_line = re.findall(r"alarm_in (\d+):(\d+)", adb("logcat", "-d", "-s", "PlentyCheck"))
+    note(f"- alarm set for {set_line[-1][0]}:{int(set_line[-1][1]):02d}" if set_line else "- (alarm time not logged)")
+    adb("reboot")
+    time.sleep(10)
+    if not wait_boot():
+        problems.append(f"{name}: the emulator didn't start again")
+        return
+    note("- restarted, not unlocked")
+    time.sleep(10)
+    shot(f"{name}: after the restart (locked)")
+    # wait for the alarm (up to 6 minutes after the restart)
+    seen = False
+    end = time.time() + 360
+    while time.time() < end:
+        acts = shell("dumpsys activity activities")
+        if "LockedRingActivity" in acts or "RingActivity" in acts:
+            seen = "LockedRingActivity" in acts
+            break
+        time.sleep(10)
+    time.sleep(4)
+    shot(f"{name}: the alarm ringing")
+    if not seen:
+        problems.append(f"{name}: no locked ringing screen came up (the alarm didn't ring before unlock)")
+    else:
+        stop = find("Stop")
+        if stop is None:
+            problems.append(f"{name}: no Stop button on the locked ringing screen")
+        else:
+            tap(stop)
+            time.sleep(3)
+            if "RingService" in shell(f"dumpsys activity services {PKG}"):
+                problems.append(f"{name}: still ringing after Stop")
+            shot(f"{name}: after Stop")
+    crash = crashed()
+    if crash:
+        problems.append(f"CRASH ({name}, locked)\n```\n{crash[:3000]}\n```")
+    # unlock: PIN, then the list
+    shell("input keyevent KEYCODE_WAKEUP")
+    time.sleep(1)
+    shell("input swipe 500 1800 500 600 200")
+    time.sleep(1)
+    shell("input text 1111")
+    shell("input keyevent KEYCODE_ENTER")
+    time.sleep(8)
+    adb("logcat", "-c")
+    shell(f"{CHECK} --es do report")
+    time.sleep(2)
+    rep = adb("logcat", "-d", "-s", "PlentyCheck")
+    if "locked_alarm on=false" in rep:
+        note("- after unlocking: the one-off alarm is off, as it rang")
+    elif "locked_alarm on=true" in rep:
+        problems.append(f"{name}: after unlocking, the one-off alarm that rang while locked is still on")
+    else:
+        problems.append(f"{name}: couldn't read the alarm after unlocking")
+    open_tab("alarms")
+    time.sleep(2)
+    shot(f"{name}: Alarms after unlocking")
+    crash = crashed()
+    if crash:
+        problems.append(f"CRASH ({name}, after unlocking)\n```\n{crash[:3000]}\n```")
+    shell("locksettings clear --old 1111")
+
+
 def main():
     adb("install", "-r", "-g", APK, timeout=300)
     shell(f"appops set {PKG} USE_FULL_SCREEN_INTENT allow")
@@ -245,6 +329,7 @@ def main():
         setup(**kw)
         go_through(name)
     setup()
+    locked_restart()
     with open(os.path.join(OUT, "report.md"), "w") as f:
         f.write(f"# Screen sizes check: {PKG}\n\n## Problems\n\n")
         f.write(("\n".join(f"- {p}" for p in problems) if problems else "None found.") + "\n")

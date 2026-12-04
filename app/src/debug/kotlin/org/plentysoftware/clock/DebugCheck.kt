@@ -40,11 +40,25 @@ class DebugCheck : BroadcastReceiver() {
                     Stopwatch.lap(context)
                 }
             }
+            // a one-off alarm a few minutes from now (the locked-restart check)
+            "alarm_in" -> {
+                val mins = intent.getIntExtra("minutes", 4)
+                val at = java.time.ZonedDateTime.now().plusMinutes(mins.toLong())
+                val store = ClockStore.get(context)
+                store.alarms().filter { it.label == LOCKED_LABEL }.forEach { store.delete(it.id) }
+                store.put(ClockStore.Alarm(hour = at.hour, minute = at.minute, label = LOCKED_LABEL, on = true))
+                android.util.Log.i("PlentyCheck", "alarm_in ${at.hour}:${at.minute}")
+            }
+            // how the locked-restart alarm is now, in the log
+            "report" -> ClockStore.get(context).alarms().filter { it.label == LOCKED_LABEL }.forEach {
+                android.util.Log.i("PlentyCheck", "locked_alarm on=${it.on}")
+            }
             "true_black" -> org.plentysoftware.theme.PlentyTheme.setTrueBlack(context, intent.getBooleanExtra("on", true))
         }
     }
 
     companion object {
         const val ID = "screen-check-alarm"
+        const val LOCKED_LABEL = "Sam's restart check"
     }
 }
