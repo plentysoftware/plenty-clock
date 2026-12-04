@@ -33,6 +33,13 @@
 </p>
 
 
+<p align="center">
+  <img src="https://apps.plentysoftware.org/clock/shots/1.webp" width="200" alt="Plenty Clock: main screen">
+  <img src="https://apps.plentysoftware.org/clock/shots/2.webp" width="200" alt="Plenty Clock: World, tab 2 of 4">
+  <img src="https://apps.plentysoftware.org/clock/shots/3.webp" width="200" alt="Plenty Clock: Timer, tab 3 of 4">
+  <img src="https://apps.plentysoftware.org/clock/shots/4.webp" width="200" alt="Plenty Clock: Stopwatch, tab 4 of 4">
+</p>
+
 Plenty Clock has your alarms, timers, stopwatch and world clocks in one simple app, and can keep them on your own Plenty Connect server so a new phone has them straight away.
 
 > **Testing.** Plenty Clock is in testing (versions 0.x; the badge above shows the newest). It works, but expect rough edges, and back up anything important. Releases marked "(testing)" may not have been tried on a phone yet.
@@ -40,7 +47,8 @@ Plenty Clock has your alarms, timers, stopwatch and world clocks in one simple a
 ## What it does
 
 - **Alarms**: Repeat on the days you pick, a label, your own sound, snooze, and a gentle rise in volume.
-- **Next up**: Your next alarm at the top of the screen, and a note if an alarm was missed.
+- **Next up**: Your next alarm at the top of the screen, a note if an alarm was missed, and (if you turn it on) your next calendar event.
+- **Rings after a restart**: Alarms ring even if the phone restarted overnight and hasn't been unlocked yet.
 - **Timers**: As many as you like at once, with presets like eggs or the washing machine.
 - **Stopwatch**: With laps, still running when you close the app.
 - **World clocks**: Other cities with how far ahead or behind they are.
@@ -80,6 +88,8 @@ cd plenty-clock
 ## Credits
 
 Built on [Fossify Commons](https://github.com/FossifyOrg/Commons) (GPL-3.0). Thank you to the Fossify team and everyone who worked on Simple Mobile Tools before them.
+
+And the libraries in every Plenty app (Android Jetpack, Material Components, Glide, ZXing and more): [every one, with its licence](https://apps.plentysoftware.org/credits/).
 
 ## Privacy
 
