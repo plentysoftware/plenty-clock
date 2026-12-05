@@ -113,7 +113,7 @@
     <string name="clk_delete_digit">Delete a digit</string>
     <string name="clk_save_preset">Save</string>
     <string name="clk_saved_timers">Saved timers</string>
-    <string name="clk_saved_timers_hint">Tap to start one. Hold to remove it.</string>
+    <string name="clk_saved_timers_hint">Tap one to start it. Hold it to change, move or remove it.</string>
     <string name="clk_remove_preset">Remove this saved timer?</string>
     <string name="clk_timers_running">%d running</string>
     <string name="clk_timer_running">Running</string>
@@ -123,10 +123,10 @@
     <string name="clk_lap_n">Lap %d</string>
 
     <!-- Settings -->
-    <string name="clk_settings_desc">Alarm sounds, snooze, timers, world clocks, Plenty Connect, and the look of the app.</string>
+    <string name="clk_settings_desc">Alarms, ringing, waking up, timers, world clocks, bedside, Home Assistant, Plenty Connect and the look of the app.</string>
     <string name="clk_section_clock">Clock</string>
     <string name="clk_snooze_short">Snooze %d min</string>
-    <string name="clk_alarms_desc">How alarms sound, how long they snooze, and making sure they always ring.</string>
+    <string name="clk_alarms_desc">How alarms sound and vibrate, snoozing, public holidays and pausing.</string>
     <string name="clk_when_it_rings">When it rings</string>
     <string name="clk_sound_info">For alarms without a sound of their own.</string>
     <string name="clk_phone_sound">The phone\'s alarm sound</string>
@@ -149,19 +149,19 @@
     <string name="clk_allowed">Allowed</string>
     <string name="clk_not_allowed">Not allowed</string>
     <string name="clk_timer_and_stopwatch">Timer and stopwatch</string>
-    <string name="clk_timers_desc">The sound for timers.</string>
+    <string name="clk_timers_desc">The timer sound, and keeping the screen on.</string>
     <string name="clk_timer_sound">Timer sound</string>
-    <string name="clk_timers_note">Timers and the stopwatch keep going when you close the app. Saved timers are saved with Plenty Connect; running ones stay on this phone.</string>
+    <string name="clk_timers_note">Timers, the interval timer and the stopwatch keep going when you close the app. Saved timers and saved stopwatch times are saved with Plenty Connect; running ones stay on this phone.</string>
     <string name="clk_world_desc">Your own city and the clocks for other places.</string>
     <string name="clk_home_city">Show your own city</string>
     <string name="clk_home_city_info">Under the clock at the top of World.</string>
     <string name="clk_about">About Plenty Clock</string>
-    <string name="clk_about_desc">Version, licence and source code.</string>
+    <string name="clk_about_desc">Version, what\'s new, licence, source code, credits and privacy.</string>
     <string name="clk_version">Version</string>
     <string name="clk_licence">Licence</string>
     <string name="clk_source">Source code</string>
-    <string name="clk_privacy">Your alarms stay on this phone, and on your own Plenty Connect server if you join one. No ads, no account, no tracking.</string>
-    <string name="clk_sync_kind">Alarms, saved timers and world clocks</string>
+    <string name="clk_privacy">Your alarms, timers and settings stay on this phone, and on your own Plenty Connect server if you join one. Clock only goes online for things you turn on: weather for the morning read-out (Open-Meteo, which sees only the place you chose) and Home Assistant. No ads, no account, no tracking.</string>
+    <string name="clk_sync_kind">Alarms, groups, saved timers, saved stopwatch times, world clocks and Clock\'s settings</string>
 
     <!-- Your data -->
     <string name="clk_not_backup">That isn\'t a Plenty Clock file.</string>

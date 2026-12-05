@@ -11,6 +11,7 @@ import android.content.Intent
 import android.os.Build
 import java.time.DayOfWeek
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.time.format.TextStyle
@@ -26,26 +27,61 @@ object Alarms {
     const val EXTRA_ID = "id"
 
     /**
-     * The next time [a] rings after [now] (ms), in [zone]. Days: 1 Monday … 7 Sunday; none rings once, at the next
-     * hour:minute after it was set. Skipping (skipUntil) moves past that ring. Null if it's off.
+     * What else decides whether an alarm rings: alarm groups turned off, every alarm paused until a day, and the
+     * public holidays (for alarms that skip them).
      */
-    fun nextAt(a: ClockStore.Alarm, now: Long, zone: ZoneId = ZoneId.systemDefault()): Long? {
+    data class Rules(val offGroups: Set<String> = emptySet(), val pausedUntil: LocalDate? = null, val holidays: Set<LocalDate> = emptySet()) {
+        companion object {
+            val NONE = Rules()
+        }
+    }
+
+    /** The longest it looks ahead for a ring (paused for months, a date far off, holidays in a row). */
+    private const val AHEAD_DAYS = 400
+
+    /**
+     * The next time [a] rings after [now] (ms), in [zone]. Days: 1 Monday … 7 Sunday; none rings once, at the next
+     * hour:minute after it was set, or on its [ClockStore.Alarm.date]. Skipping (skipUntil) moves past that ring.
+     * Null if it's off, its group is off, or (a date gone by) it won't ring again.
+     */
+    fun nextAt(a: ClockStore.Alarm, now: Long, zone: ZoneId = ZoneId.systemDefault(), rules: Rules = Rules.NONE): Long? {
         if (!a.on) return null
+        if (a.group.isNotEmpty() && a.group in rules.offGroups) return null
         var from = maxOf(now, a.skipUntil)
         if (a.days.isEmpty()) from = maxOf(from, a.setAt)
+        fun ok(day: LocalDate) = (rules.pausedUntil == null || !day.isBefore(rules.pausedUntil)) &&
+            !(a.holidays && a.days.isNotEmpty() && day in rules.holidays)
+        if (a.date.isNotEmpty()) {
+            val day = try { LocalDate.parse(a.date) } catch (_: Exception) { return null }
+            val at = day.atTime(a.hour, a.minute).atZone(zone).toInstant().toEpochMilli()
+            return if (at > from && ok(day)) at else null
+        }
         val start = ZonedDateTime.ofInstant(Instant.ofEpochMilli(from), zone)
-        for (i in 0..7) {
+        for (i in 0..AHEAD_DAYS) {
             val day = start.toLocalDate().plusDays(i.toLong())
             if (a.days.isNotEmpty() && day.dayOfWeek.value !in a.days) continue
+            if (!ok(day)) continue
             val at = day.atTime(a.hour, a.minute).atZone(zone)
             if (at.toInstant().toEpochMilli() > from) return at.toInstant().toEpochMilli()
         }
         return null
     }
 
+    /** The rules now: from the alarm list once unlocked, else from what was kept in device storage. */
+    fun rules(c: Context): Rules {
+        val known = Locked.prefs(c, "plenty_clock_set")
+        val off = if (Locked.unlocked(c)) ClockStore.get(c).groups().filter { !it.on }.map { it.id }.toSet()
+        else known.getStringSet("off_groups", emptySet())!!
+        val paused = ClockPrefs(c).pausedUntil.takeIf { it.isNotEmpty() }?.let { try { LocalDate.parse(it) } catch (_: Exception) { null } }
+            ?.takeIf { it.isAfter(LocalDate.now()) }
+        return Rules(off, paused, Holidays.days(c))
+    }
+
     /** The alarm that rings next, and when. */
-    fun next(context: Context, now: Long = System.currentTimeMillis()): Pair<ClockStore.Alarm, Long>? =
-        ClockStore.get(context).alarms().mapNotNull { a -> nextAt(a, now)?.let { a to it } }.minByOrNull { it.second }
+    fun next(context: Context, now: Long = System.currentTimeMillis()): Pair<ClockStore.Alarm, Long>? {
+        val r = rules(context)
+        return ClockStore.get(context).alarms().mapNotNull { a -> nextAt(a, now, rules = r)?.let { a to it } }.minByOrNull { it.second }
+    }
 
     /**
      * An alarm, from the list, or (the phone restarted and isn't unlocked yet) from its copy in device storage.
@@ -65,13 +101,24 @@ object Alarms {
         val known = Locked.prefs(c, "plenty_clock_set")
         val wasSet = known.getStringSet("ids", emptySet())!!
         if (unlocked) missed(c, now)
+        if (unlocked) {
+            Holidays.refresh(c)
+            known.edit().putStringSet("off_groups", ClockStore.get(c).groups().filter { !it.on }.map { it.id }.toSet()).apply()
+            // a pause that's over is forgotten
+            ClockPrefs(c).pausedUntil.takeIf { it.isNotEmpty() }?.let { d ->
+                if (try { !LocalDate.parse(d).isAfter(LocalDate.now()) } catch (_: Exception) { true }) ClockPrefs(c).pausedUntil = ""
+            }
+        }
+        val rules = rules(c)
         val alarms = if (unlocked) ClockStore.get(c).alarms() else Locked.alarms(c)
         // the copy for ringing before an unlock, kept current (also right after this version is installed)
         if (unlocked) Locked.saveCopy(c, alarms)
         val nowSet = HashSet<String>()
         val times = known.edit()
+        val upcoming = ArrayList<Pair<ClockStore.Alarm, Long>>()
         for (a in alarms) {
-            val at = nextAt(a, now) ?: continue
+            val at = nextAt(a, now, rules = rules) ?: continue
+            upcoming.add(a to at)
             nowSet.add(a.id)
             times.putLong(AT + a.id, at)
             val show = PendingIntent.getActivity(c, 0, Intent(c, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
@@ -89,6 +136,11 @@ object Alarms {
         (wasSet - nowSet).forEach { am.cancel(ring(c, it)); times.remove(AT + it) }
         times.putStringSet("ids", nowSet).apply()
         Snooze.reschedule(c)
+        // the notices before each alarm (upcoming, bedtime, wake-up lights), the widgets and the tile
+        if (unlocked) {
+            Reminders.schedule(c, upcoming, alarms.map { it.id })
+            ClockWidgets.update(c)
+        }
     }
 
     /** Each alarm's next ring time as last set with Android ("at_<id>"), to see if one was missed. */
@@ -113,11 +165,20 @@ object Alarms {
             known.edit().remove(AT + a.id).apply()
             if (at < now - WINDOW || !a.on || Ringing.now?.second == a.id) continue
             notifyMissed(c, a, at)
-            if (a.days.isEmpty()) store.put(a.copy(on = false, skipUntil = 0))
+            if (a.days.isEmpty()) store.put(a.copy(on = false, skipUntil = 0, date = ""))
         }
     }
 
-    private fun notifyMissed(c: Context, a: ClockStore.Alarm, at: Long) {
+    /** An alarm that rang with nobody stopping it (it went quiet by itself, with no snoozes left). */
+    fun rangOut(c: Context, id: String) {
+        val a = find(c, id) ?: return
+        try {
+            notifyMissed(c, a, System.currentTimeMillis(), rangOut = true)
+        } catch (_: Exception) {
+        }
+    }
+
+    private fun notifyMissed(c: Context, a: ClockStore.Alarm, at: Long, rangOut: Boolean = false) {
         val nm = c.getSystemService(NotificationManager::class.java)
         nm.createNotificationChannel(NotificationChannel(MISSED_CHANNEL, c.getString(R.string.clk_channel_missed), NotificationManager.IMPORTANCE_DEFAULT))
         val open = PendingIntent.getActivity(c, 3, Intent(c, MainActivity::class.java).putExtra(MainActivity.EXTRA_TAB, MainActivity.ALARMS), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
@@ -126,8 +187,8 @@ object Alarms {
         val n = NotificationCompat.Builder(c, MISSED_CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(c.getString(R.string.clk_missed_title))
-            .setContentText(c.getString(R.string.clk_missed_text, name, time))
-            .setStyle(NotificationCompat.BigTextStyle().bigText(c.getString(R.string.clk_missed_text, name, time)))
+            .setContentText(c.getString(if (rangOut) R.string.clk_rang_out_text else R.string.clk_missed_text, name, time))
+            .setStyle(NotificationCompat.BigTextStyle().bigText(c.getString(if (rangOut) R.string.clk_rang_out_text else R.string.clk_missed_text, name, time)))
             .setContentIntent(open)
             .setAutoCancel(true)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
@@ -156,6 +217,8 @@ object Alarms {
         val a = store.alarm(id) ?: return
         val after = a.copy(on = if (a.days.isEmpty()) false else a.on, skipUntil = 0)
         if (after != a) store.put(after)
+        Reminders.clearUpcoming(context, id)
+        HomeAssistant.alarmEvent(context, "rang", a)
         schedule(context)
     }
 
@@ -165,6 +228,13 @@ object Alarms {
     fun daysText(context: Context, a: ClockStore.Alarm, now: Long = System.currentTimeMillis()): String {
         val d = a.days
         return when {
+            d.isEmpty() && a.date.isNotEmpty() -> try {
+                val day = LocalDate.parse(a.date)
+                android.text.format.DateFormat.format(android.text.format.DateFormat.getBestDateTimePattern(Locale.getDefault(), "EEEdMMMyyyy"),
+                    java.util.Date.from(day.atStartOfDay(ZoneId.systemDefault()).toInstant())).toString()
+            } catch (_: Exception) {
+                context.getString(R.string.clk_once)
+            }
             d.isEmpty() -> {
                 val at = nextAt(a.copy(on = true), now) ?: return context.getString(R.string.clk_once)
                 val today = ZonedDateTime.now().toLocalDate()
@@ -202,9 +272,14 @@ object Snooze {
 
     fun snooze(c: Context, id: String, minutes: Int) {
         val at = System.currentTimeMillis() + minutes * 60_000L
-        prefs(c).edit().putLong(id, at).apply()
+        prefs(c).edit().putLong(id, at).putInt(COUNT + id, count(c, id) + 1).apply()
         set(c, id, at)
     }
+
+    /** Snoozes so far for this ring. */
+    fun count(c: Context, id: String) = prefs(c).getInt(COUNT + id, 0)
+    fun clearCount(c: Context, id: String) = prefs(c).edit().remove(COUNT + id).apply()
+    private const val COUNT = "n_"
 
     fun until(c: Context, id: String): Long = prefs(c).getLong(id, 0).takeIf { it > System.currentTimeMillis() } ?: 0
 
@@ -216,6 +291,7 @@ object Snooze {
     fun reschedule(c: Context) {
         val now = System.currentTimeMillis()
         prefs(c).all.forEach { (id, v) ->
+            if (id.startsWith(COUNT)) return@forEach
             val at = v as? Long ?: return@forEach
             if (at > now) set(c, id, at) else prefs(c).edit().remove(id).apply()
         }
@@ -245,8 +321,9 @@ class AlarmReceiver : BroadcastReceiver() {
         when (intent.action) {
             Alarms.ACTION_RING -> {
                 val id = intent.getStringExtra(Alarms.EXTRA_ID) ?: return
-                if (intent.getBooleanExtra("snoozed", false)) Snooze.cancel(context, id)
-                Ringing.start(context, Ringing.ALARM, id)
+                val snoozed = intent.getBooleanExtra("snoozed", false)
+                if (snoozed) Snooze.cancel(context, id)
+                Ringing.start(context, Ringing.ALARM, id, snoozed = snoozed)
             }
             Timers.ACTION_DONE -> {
                 val id = intent.getStringExtra(Alarms.EXTRA_ID) ?: return

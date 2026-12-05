@@ -23,7 +23,15 @@ object Timers {
     const val CHANNEL = "timers"
 
     /** [endsAt]: wall-clock ms it ends while running; [left]: ms left while paused. */
-    data class Running(val id: String = UUID.randomUUID().toString(), val label: String, val total: Long, val endsAt: Long, val left: Long, val running: Boolean)
+    data class Running(
+        val id: String = UUID.randomUUID().toString(), val label: String, val total: Long, val endsAt: Long, val left: Long, val running: Boolean,
+        /** Starts again by itself each time it rings. */
+        val repeat: Boolean = false,
+        /** Its own sound ("" Settings' timer sound). */
+        val sound: String = "",
+        /** How many times a repeating timer has rung. */
+        val rounds: Int = 0,
+    )
 
     private fun prefs(c: Context) = Locked.prefs(c, "plenty_clock_timers")
     private val listeners = ArrayList<() -> Unit>()
@@ -34,7 +42,8 @@ object Timers {
         val a = JSONArray(prefs(c).getString("list", "[]"))
         (0 until a.length()).map { i ->
             val o = a.getJSONObject(i)
-            Running(o.getString("id"), o.optString("label"), o.getLong("total"), o.optLong("endsAt"), o.optLong("left"), o.optBoolean("running"))
+            Running(o.getString("id"), o.optString("label"), o.getLong("total"), o.optLong("endsAt"), o.optLong("left"), o.optBoolean("running"),
+                o.optBoolean("repeat"), o.optString("sound"), o.optInt("rounds"))
         }
     } catch (_: Exception) {
         emptyList()
@@ -45,6 +54,7 @@ object Timers {
     private fun write(c: Context, list: List<Running>) {
         prefs(c).edit().putString("list", JSONArray(list.map {
             JSONObject().put("id", it.id).put("label", it.label).put("total", it.total).put("endsAt", it.endsAt).put("left", it.left).put("running", it.running)
+                .put("repeat", it.repeat).put("sound", it.sound).put("rounds", it.rounds)
         }).toString()).apply()
     }
 
@@ -56,10 +66,16 @@ object Timers {
 
     fun leftNow(t: Running, now: Long = System.currentTimeMillis()) = if (t.running) (t.endsAt - now).coerceAtLeast(0) else t.left
 
-    fun start(c: Context, seconds: Int, label: String) {
+    fun start(c: Context, seconds: Int, label: String, repeat: Boolean = false, sound: String = "") {
         val ms = seconds * 1000L
-        save(c, all(c) + Running(label = label, total = ms, endsAt = System.currentTimeMillis() + ms, left = ms, running = true))
+        save(c, all(c) + Running(label = label, total = ms, endsAt = System.currentTimeMillis() + ms, left = ms, running = true, repeat = repeat, sound = sound))
     }
+
+    /** A repeating timer rang: its next round starts now. */
+    fun again(c: Context, id: String) = change(c, id) { it.copy(running = true, endsAt = System.currentTimeMillis() + it.total, left = it.total, rounds = it.rounds + 1) }
+
+    /** Repeating on or off for a timer that's already going. */
+    fun setRepeat(c: Context, id: String, on: Boolean) = change(c, id) { it.copy(repeat = on) }
 
     fun pause(c: Context, id: String) = change(c, id) { it.copy(running = false, left = leftNow(it)) }
     fun resume(c: Context, id: String) = change(c, id) { it.copy(running = true, endsAt = System.currentTimeMillis() + it.left) }

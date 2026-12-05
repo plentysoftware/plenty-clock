@@ -63,6 +63,11 @@ object ClockSync {
         // 2. what changed on your other phones. First, so a new install's starting timers (and anything set again
         //    by hand) are matched with the same ones already on the server instead of being sent again as doubles.
         pull(context, client, store)
+        //    then: newer settings from your other phones are used here; doubles (from older versions) made one;
+        //    and this phone's settings go up if they changed
+        ClockSettingsSync.afterPull(context)
+        store.removeDoubles()
+        ClockSettingsSync.beforePush(context)
         // 3. what changed here
         store.allRaw().filter { it.dirty }.chunked(200).forEach { batch ->
             val body = buildJsonObject {
@@ -147,6 +152,76 @@ class ClockRestore(context: Context) : ConnectRestore.App {
     }
 }
 
+/**
+ * Clock's settings on Plenty Connect, so your other phones and a new phone are set up the same (sounds and the
+ * Home Assistant address stay on each phone; the token never leaves it). Each phone keeps one settings record;
+ * the newest one from any of your phones is the one used.
+ */
+object ClockSettingsSync {
+    private fun state(c: Context) = c.applicationContext.getSharedPreferences("plenty_clock_sync", Context.MODE_PRIVATE)
+
+    /** The settings that go to your other phones. */
+    fun snapshot(c: Context): JSONObject {
+        val o = JSONObject()
+        ClockPrefs(c).all().toSortedMap().forEach { (k, v) ->
+            if (k in ClockPrefs.THIS_PHONE || org.plentysoftware.settings.PlentySettingsFile.isSecret(k)) return@forEach
+            when (v) {
+                is Boolean, is Int, is Long, is String -> o.put(k, v)
+                is Float -> o.put(k, v.toDouble())
+            }
+        }
+        return o
+    }
+
+    /** Settings from a record: only the kinds and keys Clock knows. */
+    fun apply(c: Context, values: JSONObject) {
+        val prefs = ClockPrefs(c)
+        val have = prefs.all()
+        val e = prefs.raw().edit()
+        values.keys().forEach { k ->
+            if (k in ClockPrefs.THIS_PHONE || org.plentysoftware.settings.PlentySettingsFile.isSecret(k)) return@forEach
+            when (val v = values.opt(k)) {
+                is Boolean -> e.putBoolean(k, v)
+                is Int -> if (have[k] is Long) e.putLong(k, v.toLong()) else e.putInt(k, v)
+                is Long -> if (have[k] is Int) e.putInt(k, v.toInt()) else e.putLong(k, v)
+                is String -> e.putString(k, v.take(500))
+            }
+        }
+        e.apply()
+    }
+
+    private fun ownId(c: Context) = state(c).getString("own", null)
+
+    /** Newer settings from another of your phones: used here. Older records from other phones are forgotten. */
+    fun afterPull(c: Context) {
+        val store = ClockStore.get(c)
+        val own = ownId(c)
+        val records = store.settingsRecords()
+        val newest = records.maxByOrNull { it.changed } ?: return
+        val st = state(c)
+        if (newest.id != own && newest.changed > st.getLong("applied", 0)) {
+            apply(c, newest.values)
+            // what's here now is what was applied: not sent back as a change of this phone's
+            st.edit().putLong("applied", newest.changed).putString("sent", snapshot(c).toString()).apply()
+            Alarms.schedule(c)
+        }
+        records.filter { it.id != own && it.id != newest.id }.forEach { store.forgetLocally(it.id) }
+    }
+
+    /** This phone's settings changed since they were last sent (or seen): its record goes up. */
+    fun beforePush(c: Context) {
+        val now = snapshot(c).toString()
+        val st = state(c)
+        if (now == st.getString("sent", null)) return
+        val store = ClockStore.get(c)
+        val own = ownId(c)?.let { id -> store.settingsRecords().firstOrNull { it.id == id } }
+        val changed = System.currentTimeMillis()
+        val rec = (own ?: ClockStore.Settings()).copy(values = JSONObject(now), changed = changed)
+        store.put(rec)
+        st.edit().putString("own", rec.id).putString("sent", now).putLong("applied", changed).apply()
+    }
+}
+
 /** Move your data: alarms, saved timers and world clocks as one .json file. */
 object ClockData : PlentyDataSource {
     override val appName = "Plenty Clock"
@@ -155,7 +230,7 @@ object ClockData : PlentyDataSource {
     override fun export(context: Context) = PlentyExport(
         "plenty-clock-" + SimpleDateFormat("yyyy-MM-dd-HHmm", Locale.US).format(Date()) + ".json",
         "application/json",
-        ClockStore.get(context).toJson(includeMeta = false).toString(2).toByteArray(),
+        ClockStore.get(context).toJson(includeMeta = false).put("settings", ClockSettingsSync.snapshot(context)).toString(2).toByteArray(),
     )
 
     override fun import(context: Context, bytes: ByteArray, name: String?): String {
@@ -166,6 +241,8 @@ object ClockData : PlentyDataSource {
         }
         if (o.optJSONArray("items") == null) throw IllegalArgumentException(context.getString(R.string.clk_not_backup))
         val n = ClockStore.get(context).importJson(o)
+        // Clock's own settings, if the file has them (Export settings in Your data doesn't reach them yet)
+        o.optJSONObject("settings")?.let { ClockSettingsSync.apply(context, it) }
         Alarms.schedule(context)
         ClockSync.maybeSync(context, force = true)
         return context.getString(R.string.clk_imported, n)
@@ -204,6 +281,8 @@ class ClockApp : org.fossify.commons.FossifyApp() {
         org.plentysoftware.connect.ConnectSync.register(this) { c, force, done -> ClockSync.maybeSync(c, force, done) }
         org.plentysoftware.connect.Connect.onLeft = { c -> ClockSync.forget(c) }
         org.plentysoftware.welcome.PlentyWelcome.connectKinds = listOf(ClockSync.ALARMS to getString(R.string.clk_sync_kind))
+        // doubled saved timers and cities from older versions, made one (also when not on a server)
+        ClockStore.get(this).removeDoubles()
         // anything changed (here, or from your other phones): set with Android again, and sent soon
         ClockStore.get(this).onChange {
             Alarms.schedule(this)

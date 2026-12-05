@@ -154,7 +154,7 @@ def ring(what, name):
     for p in cut_off():
         problems.append(f"{name}, ringing {what}: {p}")
     root = dump()
-    if find("Stop", root) is None:
+    if find("Stop", root) is None and find("Slide to stop", root) is None:
         problems.append(f"{name}: no Stop button to be seen while the {what.replace('ring_', '')} rings")
     shell(f"{CHECK} --es do stop")
     time.sleep(1)
@@ -177,14 +177,33 @@ def go_through(name):
     if add is not None:
         tap(add)
         time.sleep(1.5)
-        shot(f"{name}: new alarm")
-        shell("input swipe 500 1600 500 400 300")
-        time.sleep(1)
-        shot(f"{name}: new alarm (scrolled)")
+        shot(f"{name}: new alarm, which kind")
+        wake = find("Wake-up alarm")
+        if wake is not None:
+            tap(wake)
+            time.sleep(1.5)
+        else:
+            problems.append(f"{name}: the new-alarm choice has no Wake-up alarm")
+        shot(f"{name}: new wake-up alarm")
+        w, h = screen_size()
+        for i in range(4):
+            shell(f"input swipe {w // 2} {int(h * 0.8)} {w // 2} {int(h * 0.3)} 300")
+            time.sleep(1)
+            shot(f"{name}: new wake-up alarm (scrolled {i + 1})")
+        for p in cut_off():
+            problems.append(f"{name}, alarm editor: {p}")
         shell("input keyevent KEYCODE_BACK")
         time.sleep(1)
     else:
         problems.append(f"{name}: no + button for a new alarm")
+    # the options on the Alarms tab
+    opts = find("Options")
+    if opts is not None:
+        tap(opts)
+        time.sleep(1)
+        shot(f"{name}: alarm options")
+        shell("input keyevent KEYCODE_BACK")
+        time.sleep(1)
     shell(f"am start -n {PKG}/org.plentysoftware.clock.ClockSettingsActivity")
     time.sleep(2.5)
     shot(f"{name}: settings")
@@ -196,9 +215,85 @@ def go_through(name):
     shell("input keyevent KEYCODE_BACK")
     ring("ring_alarm", name)
     ring("ring_timer", name)
+    if name in EXTRAS:
+        extras(name)
     crash = crashed()
     if crash:
         problems.append(f"CRASH ({name})\n```\n{crash[:3000]}\n```")
+
+
+# the runs that also go through the extras (prove you're awake, nightstand, intervals, saved timers)
+EXTRAS = ("phone, large text", "small phone", "tablet sideways, dark")
+
+
+def extras(name):
+    note(f"\n### {name}: extras\n")
+    # prove you're awake: slide to stop, then the word to type
+    for kind in ("type", "shake"):
+        shell(f"{CHECK} --es do challenge --es kind {kind}")
+        shell(f"{CHECK} --es do ring_alarm")
+        time.sleep(9)
+        root = dump()
+        slide = find("Slide to stop", root)
+        if slide is not None:
+            b = bounds(slide)
+            shell(f"input swipe {b[0] + (b[3] - b[1]) // 2} {(b[1] + b[3]) // 2} {b[2] - 10} {(b[1] + b[3]) // 2} 600")
+            time.sleep(2)
+            shot(f"{name}: prove you're awake ({kind})")
+            for p in cut_off():
+                problems.append(f"{name}, challenge {kind}: {p}")
+            if "RingService" not in shell(f"dumpsys activity services {PKG}"):
+                problems.append(f"{name}: sliding to stop stopped the alarm without the {kind} challenge")
+        else:
+            problems.append(f"{name}: no Slide to stop on the ringing screen")
+        shell(f"{CHECK} --es do stop")
+        time.sleep(1)
+    shell(f"{CHECK} --es do challenge --es kind off")
+    # the nightstand
+    shell(f"{CHECK} --es do nightstand")
+    time.sleep(3)
+    shot(f"{name}: nightstand")
+    shell("input keyevent KEYCODE_BACK")
+    time.sleep(1)
+    # the interval timer, running
+    shell(f"{CHECK} --es do intervals")
+    open_tab("timer")
+    w, h = screen_size()
+    for i in range(2):
+        shell(f"input swipe {w // 2} {int(h * 0.8)} {w // 2} {int(h * 0.25)} 300")
+        time.sleep(1)
+    shot(f"{name}: interval timer running")
+    shell(f"{CHECK} --es do intervals_stop")
+    # adding a saved timer
+    plus = find("Add a saved timer")
+    if plus is not None:
+        tap(plus)
+        time.sleep(1.5)
+        shot(f"{name}: add a saved timer")
+        shell("input keyevent KEYCODE_BACK")
+        time.sleep(1)
+    else:
+        problems.append(f"{name}: no + Add for saved timers")
+    # the stopwatch, stopped, with Save in the middle row
+    open_tab("stopwatch")
+    shot(f"{name}: stopwatch")
+    # doubled saved timers made one
+    adb("logcat", "-c")
+    shell(f"{CHECK} --es do doubles")
+    time.sleep(2)
+    log = adb("logcat", "-d", "-s", "PlentyCheck")
+    if "doubles after=1" in log:
+        note("- doubled saved timers: made one")
+    else:
+        problems.append(f"{name}: doubled saved timers weren't made one ({log.strip()[-200:]})")
+    # the read-out's words
+    adb("logcat", "-c")
+    shell(f"{CHECK} --es do readout_words")
+    time.sleep(6)
+    words = [l.split("readout: ", 1)[1] for l in adb("logcat", "-d", "-s", "PlentyCheck").splitlines() if "readout: " in l]
+    note("- morning read-out:\n" + "\n".join(f"  > {w}" for w in words))
+    if not words:
+        problems.append(f"{name}: the morning read-out had nothing to say")
 
 
 def setup(size=None, density=None, font=1.0, rotation=0, dark=False, true_black=True):

@@ -41,6 +41,28 @@ class ClockStore private constructor(private val app: Context?, private val file
         val setAt: Long = System.currentTimeMillis(),
         /** Skip the next ring only (until this time). */
         val skipUntil: Long = 0,
+        /** [STANDARD], or [WAKE]: a wake-up alarm, with a sleep goal, a bedtime reminder and the morning extras. */
+        val type: String = STANDARD,
+        /** Wake-up alarms: the sleep wanted, in minutes (bedtime is this long before the alarm). */
+        val sleepMinutes: Int = 480,
+        /** Wake-up alarms: a reminder before bedtime, the nights before it rings. */
+        val bedtime: Boolean = true,
+        /** A one-off alarm on a set date ("2026-12-19"), or "" for the next time it comes round. */
+        val date: String = "",
+        /** The alarm group it's in ("" none): a group turned off turns all its alarms off. */
+        val group: String = "",
+        /** Prove you're awake to stop it: [DEFAULT] (Settings), "off", "type" or "shake". */
+        val challenge: String = DEFAULT,
+        /** "Are you awake?" a few minutes after stopping: [DEFAULT], "off" or "on". */
+        val awake: String = DEFAULT,
+        /** Morning read-out after stopping: [DEFAULT] (on for wake-up alarms if it's on in Settings), "off" or "on". */
+        val readout: String = DEFAULT,
+        /** Don't ring on public holidays (the holidays calendar in Settings). */
+        val holidays: Boolean = false,
+        /** Home Assistant's wake-up lights before it rings (if they're set up in Settings). */
+        val lights: Boolean = true,
+        /** The vibration pattern: "" for Settings', or one of [Vibes]. */
+        val pattern: String = "",
         override val rev: Long = 0,
         override val dirty: Boolean = true,
         override val deleted: Boolean = false,
@@ -52,6 +74,13 @@ class ClockStore private constructor(private val app: Context?, private val file
         override val id: String = UUID.randomUUID().toString(),
         val label: String = "",
         val seconds: Int = 300,
+        /** Where it sits among the saved timers (0 first; same order: shortest first). */
+        val order: Int = 0,
+        /** Starts again by itself each time it rings (until stopped). */
+        val repeat: Boolean = false,
+        /** Its own sound ("" the timer sound in Settings). */
+        val sound: String = "",
+        val soundName: String = "",
         override val rev: Long = 0,
         override val dirty: Boolean = true,
         override val deleted: Boolean = false,
@@ -71,6 +100,51 @@ class ClockStore private constructor(private val app: Context?, private val file
         override fun copyMeta(rev: Long, dirty: Boolean, deleted: Boolean) = copy(rev = rev, dirty = dirty, deleted = deleted)
     }
 
+    /** A set of alarms turned on and off together ("Work week", "Night shift"). */
+    data class Group(
+        override val id: String = UUID.randomUUID().toString(),
+        val name: String,
+        val on: Boolean = true,
+        val order: Int = 0,
+        override val rev: Long = 0,
+        override val dirty: Boolean = true,
+        override val deleted: Boolean = false,
+    ) : Item() {
+        override fun copyMeta(rev: Long, dirty: Boolean, deleted: Boolean) = copy(rev = rev, dirty = dirty, deleted = deleted)
+    }
+
+    /** A stopwatch time saved with its laps ("Morning run"). [laps]: the time at each lap, from the start, in ms. */
+    data class SavedTime(
+        override val id: String = UUID.randomUUID().toString(),
+        val name: String,
+        val total: Long,
+        val laps: List<Long> = emptyList(),
+        val at: Long = System.currentTimeMillis(),
+        override val rev: Long = 0,
+        override val dirty: Boolean = true,
+        override val deleted: Boolean = false,
+    ) : Item() {
+        override fun copyMeta(rev: Long, dirty: Boolean, deleted: Boolean) = copy(rev = rev, dirty = dirty, deleted = deleted)
+    }
+
+    /**
+     * Clock's settings, so your other phones and a new phone get them too. One per person: each phone keeps one, and
+     * the newest one seen (from any of your phones) is the one used ([ClockSettingsSync]).
+     */
+    data class Settings(
+        override val id: String = UUID.randomUUID().toString(),
+        val values: JSONObject = JSONObject(),
+        val changed: Long = 0,
+        override val rev: Long = 0,
+        override val dirty: Boolean = true,
+        override val deleted: Boolean = false,
+    ) : Item() {
+        override fun copyMeta(rev: Long, dirty: Boolean, deleted: Boolean) = copy(rev = rev, dirty = dirty, deleted = deleted)
+        override fun equals(other: Any?) = other is Settings && other.id == id && other.changed == changed && other.values.toString() == values.toString() &&
+            other.rev == rev && other.dirty == dirty && other.deleted == deleted
+        override fun hashCode() = id.hashCode()
+    }
+
     init {
         load()
     }
@@ -81,7 +155,24 @@ class ClockStore private constructor(private val app: Context?, private val file
         .sortedWith(compareBy({ it.hour }, { it.minute }))
 
     fun presets(): List<TimerPreset> = synchronized(this) { items.values.filterIsInstance<TimerPreset>().filterNot { it.deleted } }
-        .sortedBy { it.seconds }
+        .sortedWith(compareBy({ it.order }, { it.seconds }, { it.label }))
+
+    fun groups(): List<Group> = synchronized(this) { items.values.filterIsInstance<Group>().filterNot { it.deleted } }
+        .sortedWith(compareBy({ it.order }, { it.name.lowercase() }))
+
+    fun group(id: String) = synchronized(this) { items[id] as? Group }?.takeIf { !it.deleted }
+
+    fun savedTimes(): List<SavedTime> = synchronized(this) { items.values.filterIsInstance<SavedTime>().filterNot { it.deleted } }
+        .sortedByDescending { it.at }
+
+    /** Every settings record here: this phone's, and the latest seen from your other phones (see [Settings]). */
+    fun settingsRecords(): List<Settings> = synchronized(this) { items.values.filterIsInstance<Settings>().filterNot { it.deleted } }
+
+    /** Forgets a settings record here without sending anything (another phone's, older than one seen since). */
+    fun forgetLocally(id: String) {
+        synchronized(this) { items.remove(id) }
+        save(notify = false)
+    }
 
     fun cities(): List<City> = synchronized(this) { items.values.filterIsInstance<City>().filterNot { it.deleted } }
         .sortedWith(compareBy({ it.order }, { it.name }))
@@ -104,9 +195,12 @@ class ClockStore private constructor(private val app: Context?, private val file
                 is Alarm -> (old.label.ifBlank { app.getString(R.string.clk_alarm) }) to "%d:%02d".format(old.hour, old.minute)
                 is TimerPreset -> (old.label.ifBlank { app.getString(R.string.clk_timer) }) to "${old.seconds / 60} min"
                 is City -> old.name to app.getString(R.string.clk_world)
+                is Group -> old.name to app.getString(R.string.clk_group)
+                is SavedTime -> old.name to Stopwatch.format(old.total)
+                is Settings -> null to null
             }
-            try {
-                org.plentysoftware.bin.PlentyBin.put(app, BIN, title, detail, itemJson(old, meta = false).toString())
+            if (title != null) try {
+                org.plentysoftware.bin.PlentyBin.put(app, BIN, title, detail.orEmpty(), itemJson(old, meta = false).toString())
             } catch (_: Exception) {
             }
         }
@@ -142,6 +236,11 @@ class ClockStore private constructor(private val app: Context?, private val file
             }
             if (item == null) return@synchronized
             var incoming = item.copyMeta(rev = rev, dirty = false, deleted = false)
+            if (incoming is Settings) {
+                // the newest settings win: kept (and used) if they're newer than this phone's, otherwise just noted
+                items[id] = incoming
+                return@synchronized
+            }
             if (here == null) {
                 unsentTwin(incoming)?.let { twin ->
                     items.remove(twin.id)
@@ -220,7 +319,45 @@ class ClockStore private constructor(private val app: Context?, private val file
         a is Alarm && b is Alarm -> a.hour == b.hour && a.minute == b.minute && a.days == b.days && a.label.trim() == b.label.trim()
         a is TimerPreset && b is TimerPreset -> a.seconds == b.seconds && a.label.trim() == b.label.trim()
         a is City && b is City -> a.zone == b.zone
+        a is Group && b is Group -> a.name.trim().equals(b.name.trim(), ignoreCase = true)
+        a is SavedTime && b is SavedTime -> a.name == b.name && a.total == b.total && a.at == b.at
         else -> false
+    }
+
+    /**
+     * Copies of the same thing made one: saved timers of the same length and name, cities in the same time zone,
+     * groups of the same name, and alarms that are the same in every way. Doubles came from older versions (a new
+     * install's starting timers sent before the ones already on the server were seen) and from moving to the new
+     * app IDs. The copy kept is the one the server knew first; the others are deleted (not put in the recycle bin:
+     * nothing is lost). Alarms in a group that's removed move to the group kept. Returns how many were removed.
+     */
+    fun removeDoubles(): Int {
+        var n = 0
+        synchronized(this) {
+            val live = items.values.filterNot { it.deleted }
+            fun keyOf(i: Item): String? = when (i) {
+                is TimerPreset -> "t|${i.seconds}|${i.label.trim().lowercase()}"
+                is City -> "c|${i.zone}"
+                is Group -> "g|${i.name.trim().lowercase()}"
+                is Alarm -> "a|" + data(i.copy(setAt = 0, skipUntil = 0)).toString()
+                else -> null
+            }
+            val groupMoves = HashMap<String, String>()
+            live.groupBy { keyOf(it) }.filterKeys { it != null }.values.filter { it.size > 1 }.forEach { same ->
+                // the one the server has had longest (sent, lowest rev), else the first made
+                val keep = same.sortedWith(compareBy<Item>({ if (it.rev == 0L) 1 else 0 }, { if (it.rev == 0L) Long.MAX_VALUE else it.rev }, { it.id })).first()
+                same.filter { it.id != keep.id }.forEach { gone ->
+                    if (gone is Group) groupMoves[gone.id] = keep.id
+                    if (gone.rev == 0L) items.remove(gone.id) else items[gone.id] = gone.copyMeta(dirty = true, deleted = true)
+                    n++
+                }
+            }
+            if (groupMoves.isNotEmpty()) items.values.filterIsInstance<Alarm>().filter { it.group in groupMoves }.forEach { a ->
+                items[a.id] = a.copy(group = groupMoves.getValue(a.group), dirty = true)
+            }
+        }
+        if (n > 0) save()
+        return n
     }
 
     private fun sameData(a: Item, b: Item) = data(a).toString() == data(b).toString()
@@ -229,6 +366,9 @@ class ClockStore private constructor(private val app: Context?, private val file
         is Alarm -> item.copy(id = id)
         is TimerPreset -> item.copy(id = id)
         is City -> item.copy(id = id)
+        is Group -> item.copy(id = id)
+        is SavedTime -> item.copy(id = id)
+        is Settings -> item.copy(id = id)
     }
 
     /** After leaving a server: everything here is sent again next time. */
@@ -288,7 +428,7 @@ class ClockStore private constructor(private val app: Context?, private val file
 
     /** A new phone starts with a few timers and its own city. */
     private fun seed() {
-        listOf(60 to "", 300 to "", 600 to "", 420 to "Eggs").forEach { (s, l) -> TimerPreset(label = l, seconds = s).let { items[it.id] = it } }
+        listOf(60 to "", 300 to "", 420 to "Eggs", 600 to "").forEachIndexed { i, (s, l) -> TimerPreset(label = l, seconds = s, order = i).let { items[it.id] = it } }
         save(notify = false)
     }
 
@@ -339,6 +479,9 @@ class ClockStore private constructor(private val app: Context?, private val file
 
     companion object {
         const val BIN = "clock"
+        const val STANDARD = "standard"
+        const val WAKE = "wake"
+        const val DEFAULT = "default"
 
         /** The longest label kept (an alarm's, a timer's or a city's name). */
         const val MAX_LABEL = 100
@@ -360,6 +503,13 @@ class ClockStore private constructor(private val app: Context?, private val file
             instance ?: context.applicationContext.let { ClockStore(it, File(it.filesDir, "clock.json")) }.also { instance = it }
         }
 
+        /** A date like 2026-12-19. */
+        fun okDate(d: String) = try {
+            d.isNotEmpty() && java.time.LocalDate.parse(d) != null
+        } catch (_: Exception) {
+            false
+        }
+
         /** A store on its own file, with no recycle bin (the unit tests). */
         internal fun onFile(file: File) = ClockStore(null, file)
 
@@ -368,8 +518,15 @@ class ClockStore private constructor(private val app: Context?, private val file
                 .put("days", JSONArray(item.days.sorted())).put("label", item.label).put("on", item.on)
                 .put("sound", item.sound).put("soundName", item.soundName).put("vibrate", item.vibrate).put("snooze", item.snooze)
                 .put("setAt", item.setAt).put("skipUntil", item.skipUntil)
+                .put("type", item.type).put("sleepMinutes", item.sleepMinutes).put("bedtime", item.bedtime).put("date", item.date)
+                .put("group", item.group).put("challenge", item.challenge).put("awake", item.awake).put("readout", item.readout)
+                .put("holidays", item.holidays).put("lights", item.lights).put("pattern", item.pattern)
             is TimerPreset -> JSONObject().put("kind", "timer").put("label", item.label).put("seconds", item.seconds)
+                .put("order", item.order).put("repeat", item.repeat).put("sound", item.sound).put("soundName", item.soundName)
             is City -> JSONObject().put("kind", "city").put("zone", item.zone).put("name", item.name).put("order", item.order)
+            is Group -> JSONObject().put("kind", "group").put("name", item.name).put("on", item.on).put("order", item.order)
+            is SavedTime -> JSONObject().put("kind", "laps").put("name", item.name).put("total", item.total).put("laps", JSONArray(item.laps)).put("at", item.at)
+            is Settings -> JSONObject().put("kind", "settings").put("values", JSONObject(item.values.toString())).put("changed", item.changed)
         }
 
         fun itemJson(item: Item, meta: Boolean = true): JSONObject = data(item).put("id", item.id).also {
@@ -391,10 +548,37 @@ class ClockStore private constructor(private val app: Context?, private val file
                         label = o.optString("label").take(MAX_LABEL), on = o.optBoolean("on", true), sound = safeSound(o.optString("sound")),
                         soundName = o.optString("soundName").take(MAX_LABEL), vibrate = o.optBoolean("vibrate", true), snooze = o.optInt("snooze"),
                         setAt = o.optLong("setAt", System.currentTimeMillis()), skipUntil = o.optLong("skipUntil"),
+                        type = o.optString("type", STANDARD).takeIf { it == WAKE } ?: STANDARD,
+                        sleepMinutes = o.optInt("sleepMinutes", 480).coerceIn(60, 16 * 60),
+                        bedtime = o.optBoolean("bedtime", true),
+                        date = o.optString("date").takeIf { okDate(it) } ?: "",
+                        group = o.optString("group").take(MAX_LABEL),
+                        challenge = o.optString("challenge", DEFAULT).takeIf { it in setOf(DEFAULT, "off", "type", "shake") } ?: DEFAULT,
+                        awake = o.optString("awake", DEFAULT).takeIf { it in setOf(DEFAULT, "off", "on") } ?: DEFAULT,
+                        readout = o.optString("readout", DEFAULT).takeIf { it in setOf(DEFAULT, "off", "on") } ?: DEFAULT,
+                        holidays = o.optBoolean("holidays", false),
+                        lights = o.optBoolean("lights", true),
+                        pattern = o.optString("pattern").takeIf { it.isEmpty() || it in Vibes.ALL } ?: "",
                         rev = rev, dirty = dirty, deleted = deleted,
                     )
                 }
-                "timer" -> TimerPreset(id = id, label = o.optString("label").take(MAX_LABEL), seconds = o.optInt("seconds", 300).coerceIn(1, 100 * 3600), rev = rev, dirty = dirty, deleted = deleted)
+                "timer" -> TimerPreset(
+                    id = id, label = o.optString("label").take(MAX_LABEL), seconds = o.optInt("seconds", 300).coerceIn(1, 100 * 3600),
+                    order = o.optInt("order"), repeat = o.optBoolean("repeat"), sound = safeSound(o.optString("sound")).takeUnless { WakeMusic.isMusic(it) } ?: "",
+                    soundName = o.optString("soundName").take(MAX_LABEL), rev = rev, dirty = dirty, deleted = deleted,
+                )
+                "group" -> o.optString("name").trim().take(MAX_LABEL).takeIf { it.isNotEmpty() }?.let { name ->
+                    Group(id = id, name = name, on = o.optBoolean("on", true), order = o.optInt("order"), rev = rev, dirty = dirty, deleted = deleted)
+                }
+                "laps" -> {
+                    val l = o.optJSONArray("laps")
+                    SavedTime(
+                        id = id, name = o.optString("name").take(MAX_LABEL), total = o.optLong("total").coerceAtLeast(0),
+                        laps = if (l == null) emptyList() else (0 until minOf(l.length(), 1000)).map { l.optLong(it) }.filter { it >= 0 },
+                        at = o.optLong("at", System.currentTimeMillis()), rev = rev, dirty = dirty, deleted = deleted,
+                    )
+                }
+                "settings" -> Settings(id = id, values = o.optJSONObject("values") ?: JSONObject(), changed = o.optLong("changed"), rev = rev, dirty = dirty, deleted = deleted)
                 "city" -> {
                     val zone = o.optString("zone")
                     // a time zone this phone knows, or it's left out (a bad one would stop World from drawing)
@@ -462,4 +646,114 @@ class ClockPrefs(context: Context) {
     var tab: String
         get() = p.getString("tab", "alarms") ?: "alarms"
         set(v) = p.edit().putString("tab", v).apply()
+
+    private fun str(k: String, d: String) = p.getString(k, d) ?: d
+    private fun setStr(k: String, v: String) = p.edit().putString(k, v).apply()
+    private fun bool(k: String, d: Boolean) = p.getBoolean(k, d)
+    private fun setBool(k: String, v: Boolean) = p.edit().putBoolean(k, v).apply()
+    private fun int(k: String, d: Int) = p.getInt(k, d)
+    private fun setInt(k: String, v: Int) = p.edit().putInt(k, v).apply()
+
+    // ---------------------------------------------------------------- ringing
+
+    /** Stopping an alarm: "swipe" (slide to stop; tap to snooze) or "tap". */
+    var stopBy: String get() = str("stop_by", "swipe"); set(v) = setStr("stop_by", v)
+
+    /** Bigger words and buttons on the ringing screen. */
+    var bigRinging: Boolean get() = bool("big_ringing", false); set(v) = setBool("big_ringing", v)
+
+    /** Turning the phone face down while it rings: "off", "snooze" or "stop". */
+    var flip: String get() = str("flip", "off"); set(v) = setStr("flip", v)
+
+    /** Shaking the phone while it rings: "off" or "snooze". */
+    var shake: String get() = str("shake", "off"); set(v) = setStr("shake", v)
+
+    /** The vibration pattern alarms use unless they have their own (see [Vibes]). */
+    var pattern: String get() = str("pattern", Vibes.PULSE).takeIf { it in Vibes.ALL } ?: Vibes.PULSE; set(v) = setStr("pattern", v)
+
+    /** The most snoozes for one ring (0: as many as you like). */
+    var snoozeLimit: Int get() = int("snooze_limit", 0); set(v) = setInt("snooze_limit", v)
+
+    /** Each snooze a little shorter than the one before. */
+    var snoozeShorter: Boolean get() = bool("snooze_shorter", false); set(v) = setBool("snooze_shorter", v)
+
+    // ---------------------------------------------------------------- waking up
+
+    /** Prove you're awake to stop an alarm: "off", "type" (type a word) or "shake". */
+    var challenge: String get() = str("challenge", "off"); set(v) = setStr("challenge", v)
+
+    /** How many shakes the shake challenge wants. */
+    var shakes: Int get() = int("shakes", 30); set(v) = setInt("shakes", v)
+
+    /** "Are you awake?" a few minutes after an alarm is stopped. */
+    var awakeCheck: Boolean get() = bool("awake_check", false); set(v) = setBool("awake_check", v)
+    var awakeMinutes: Int get() = int("awake_minutes", 3); set(v) = setInt("awake_minutes", v)
+
+    /** The morning read-out after a wake-up alarm is stopped. */
+    var readout: Boolean get() = bool("readout", false); set(v) = setBool("readout", v)
+    var readoutDate: Boolean get() = bool("readout_date", true); set(v) = setBool("readout_date", v)
+    var readoutWeather: Boolean get() = bool("readout_weather", true); set(v) = setBool("readout_weather", v)
+    var readoutEvents: Boolean get() = bool("readout_events", true); set(v) = setBool("readout_events", v)
+    var readoutTodos: Boolean get() = bool("readout_todos", true); set(v) = setBool("readout_todos", v)
+    var readoutQuote: Boolean get() = bool("readout_quote", false); set(v) = setBool("readout_quote", v)
+    var readoutAlarms: Boolean get() = bool("readout_alarms", true); set(v) = setBool("readout_alarms", v)
+    /** The voice's name ("" the best one on the phone). */
+    var readoutVoice: String get() = str("readout_voice", ""); set(v) = setStr("readout_voice", v)
+    /** Speaking speed, percent (100 normal). */
+    var readoutSpeed: Int get() = int("readout_speed", 95); set(v) = setInt("readout_speed", v)
+    /** The name it greets you by ("" none). */
+    var readoutName: String get() = str("readout_name", ""); set(v) = setStr("readout_name", v)
+
+    /** Where the weather is for: a place found by name (Open-Meteo), or "" to use Plenty Weather's. */
+    var weatherPlace: String get() = str("weather_place", ""); set(v) = setStr("weather_place", v)
+    var weatherLat: String get() = str("weather_lat", ""); set(v) = setStr("weather_lat", v)
+    var weatherLon: String get() = str("weather_lon", ""); set(v) = setStr("weather_lon", v)
+
+    /** Wake-up alarms: the bedtime reminder this many minutes before bedtime (0: at bedtime). */
+    var bedtimeLead: Int get() = int("bedtime_lead", 30); set(v) = setInt("bedtime_lead", v)
+
+    // ---------------------------------------------------------------- before it rings
+
+    /** A notice this many minutes before an alarm, to turn it off early (0: none). */
+    var upcoming: Int get() = int("upcoming", 120); set(v) = setInt("upcoming", v)
+
+    /** The calendar holding public holidays (its id; -1 none), and its name. */
+    var holidaysCalendar: Long get() = p.getLong("holidays_calendar", -1); set(v) = p.edit().putLong("holidays_calendar", v).apply()
+    var holidaysName: String get() = str("holidays_name", ""); set(v) = setStr("holidays_name", v)
+
+    /** All alarms paused until this day ("2027-01-02"; "" not paused). They ring again from that day. */
+    var pausedUntil: String get() = str("paused_until", ""); set(v) = setStr("paused_until", v)
+
+    // ---------------------------------------------------------------- timers, stopwatch, bedside
+
+    /** The screen stays on while Clock is open with a timer or the stopwatch running. */
+    var keepScreenOn: Boolean get() = bool("keep_screen_on", false); set(v) = setBool("keep_screen_on", v)
+
+    var intervalWork: Int get() = int("interval_work", 40); set(v) = setInt("interval_work", v)
+    var intervalRest: Int get() = int("interval_rest", 20); set(v) = setInt("interval_rest", v)
+    var intervalRounds: Int get() = int("interval_rounds", 8); set(v) = setInt("interval_rounds", v)
+
+    /** Nightstand: red numbers (kinder on the eyes at night), and how bright (percent). */
+    var nightRed: Boolean get() = bool("night_red", true); set(v) = setBool("night_red", v)
+    var nightBright: Int get() = int("night_bright", 30); set(v) = setInt("night_bright", v)
+    var nightSeconds: Boolean get() = bool("night_seconds", false); set(v) = setBool("night_seconds", v)
+
+    // ---------------------------------------------------------------- Home Assistant
+
+    /** "off", "server" (through Plenty Connect) or "direct" (an address and token on this phone). */
+    var ha: String get() = str("ha", "off"); set(v) = setStr("ha", v)
+    var haUrl: String get() = str("ha_address", ""); set(v) = setStr("ha_address", v)
+    /** Wake-up lights: entity ids (lights, scenes, scripts), comma-separated. */
+    var haLights: String get() = str("ha_lights", ""); set(v) = setStr("ha_lights", v)
+    var haLead: Int get() = int("ha_lead", 15); set(v) = setInt("ha_lead", v)
+    /** Tell Home Assistant when alarms ring, snooze and stop (events it can run automations from). */
+    var haEvents: Boolean get() = bool("ha_events", true); set(v) = setBool("ha_events", v)
+
+    fun all(): Map<String, *> = p.all
+    fun raw() = p
+
+    companion object {
+        /** Settings that stay on this phone: never sent to your other phones (see ClockSettingsSync). */
+        val THIS_PHONE = setOf("tab", "ha_address", "alarm_sound", "alarm_sound_name", "timer_sound", "timer_sound_name", "holidays_calendar", "holidays_name")
+    }
 }

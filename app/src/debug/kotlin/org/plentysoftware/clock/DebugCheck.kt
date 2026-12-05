@@ -25,7 +25,29 @@ class DebugCheck : BroadcastReceiver() {
             }
             // a real timer of two seconds
             "ring_timer" -> Timers.start(context, 2, intent.getStringExtra("label") ?: "Pasta")
-            "stop" -> Ringing.stop(context)
+            "stop" -> Ringing.stop(context, force = true)
+            // prove you're awake: "type", "shake" or "off" for every alarm
+            "challenge" -> ClockPrefs(context).challenge = intent.getStringExtra("kind") ?: "off"
+            "nightstand" -> context.startActivity(Intent(context, NightstandActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            "intervals" -> Intervals.start(context)
+            "intervals_stop" -> Intervals.stop(context)
+            // the read-out's words, in the log (no voice on the emulator)
+            "readout_words" -> Thread {
+                try {
+                    Readout.words(context).forEach { android.util.Log.i("PlentyCheck", "readout: $it") }
+                } catch (e: Exception) {
+                    android.util.Log.w("PlentyCheck", "readout: $e")
+                }
+            }.start()
+            // a saved timer twice (as older versions left them): removeDoubles makes them one
+            "doubles" -> {
+                val store = ClockStore.get(context)
+                store.put(ClockStore.TimerPreset(label = "", seconds = 60))
+                store.put(ClockStore.TimerPreset(label = "", seconds = 60))
+                android.util.Log.i("PlentyCheck", "doubles before=${store.presets().count { it.seconds == 60 && it.label.isEmpty() }}")
+                store.removeDoubles()
+                android.util.Log.i("PlentyCheck", "doubles after=${store.presets().count { it.seconds == 60 && it.label.isEmpty() }}")
+            }
             // something on every tab, with long names and big numbers
             "seed" -> {
                 val store = ClockStore.get(context)
@@ -39,6 +61,13 @@ class DebugCheck : BroadcastReceiver() {
                     Timers.start(context, 5400, "Roast lamb for Sunday lunch with the whole family")
                     Stopwatch.start(context)
                     Stopwatch.lap(context)
+                    // a group, a wake-up alarm in it, and a saved stopwatch time
+                    val work = ClockStore.Group(name = "Work week", order = 0)
+                    store.put(work)
+                    store.put(ClockStore.Group(name = "Night shift", on = false, order = 1))
+                    store.put(ClockStore.Alarm(hour = 5, minute = 45, days = setOf(1, 2, 3, 4, 5), label = "Up for work", type = ClockStore.WAKE, sleepMinutes = 450, group = work.id, holidays = true))
+                    store.put(ClockStore.SavedTime(name = "Morning run along the Strand", total = 1_834_560, laps = listOf(402_100, 811_900, 1_230_400, 1_834_560)))
+                    store.put(ClockStore.TimerPreset(label = "Tablets", seconds = 4 * 3600, repeat = true, order = 9))
                 }
             }
             // a one-off alarm a few minutes from now (the locked-restart check)

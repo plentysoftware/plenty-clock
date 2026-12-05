@@ -16,12 +16,32 @@
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED" />
+    <!-- the morning read-out, read aloud -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+
+    <!-- Today's weather and to-dos from Plenty Weather and Plenty To Do, for the morning read-out. Only apps signed
+         with the Plenty Apps key can hold this, so nothing else can read what they share. -->
+    <permission
+        android:name="org.plentysoftware.permission.SHARE_TODAY"
+        android:description="@string/clk_ro_part_weather_info"
+        android:label="@string/clk_readout"
+        android:protectionLevel="signature" />
+    <uses-permission android:name="org.plentysoftware.permission.SHARE_TODAY" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" tools:node="remove" />
     <uses-permission android:name="android.permission.USE_FINGERPRINT" tools:node="remove" />
 
     <!-- Plenty Music, to wake up to it -->
     <queries>
         <package android:name="org.plentysoftware.music" />
+        <!-- the morning read-out: today's weather and to-dos, if they share them -->
+        <package android:name="org.plentysoftware.weather" />
+        <package android:name="org.plentysoftware.todo" />
+        <provider android:authorities="org.plentysoftware.weather.today" />
+        <provider android:authorities="org.plentysoftware.todo.today" />
+        <!-- choosing a voice -->
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
     </queries>
 
     <application
@@ -107,6 +127,86 @@
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
                 <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
             </intent-filter>
+        </receiver>
+
+        <!-- Are you awake? (over the lock screen) -->
+        <activity
+            android:name=".AwakeActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleInstance"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:taskAffinity="org.plentysoftware.clock.ringing" />
+
+        <!-- Nightstand: a big dim clock for the bedside -->
+        <activity
+            android:name=".NightstandActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:screenOrientation="unspecified"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen" />
+
+        <!-- the same clock as the phone's screen saver -->
+        <service
+            android:name=".NightstandDream"
+            android:exported="true"
+            android:label="@string/app_launcher_name"
+            android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.dreams.DreamService" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </service>
+
+        <!-- upcoming, bedtime, wake-up lights, are you awake -->
+        <receiver
+            android:name=".ExtrasReceiver"
+            android:exported="false" />
+
+        <service
+            android:name=".ReadoutService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
+        <service
+            android:name=".IntervalService"
+            android:exported="false"
+            android:foregroundServiceType="systemExempted" />
+
+        <service
+            android:name=".NextAlarmTile"
+            android:exported="true"
+            android:icon="@drawable/clk_ic_alarm"
+            android:label="@string/clk_tile_next"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <receiver
+            android:name=".ClockWidget"
+            android:exported="true"
+            android:label="@string/clk_widget_clock">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/clk_widget_clock_info" />
+        </receiver>
+
+        <receiver
+            android:name=".WorldWidget"
+            android:exported="true"
+            android:label="@string/clk_widget_world">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/clk_widget_world_info" />
         </receiver>
 
         <provider
