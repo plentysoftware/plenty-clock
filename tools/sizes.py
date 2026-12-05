@@ -56,6 +56,20 @@ def shot(name):
 
 
 def dump():
+    root = _dump_once()
+    # the emulator's own "<app> isn't responding" dialog (its launcher, not Clock): Wait, and look again
+    for n in nodes(root):
+        if "isn't responding" in label(n):
+            note(f"- (closed the emulator's \"{label(n)}\" dialog)")
+            for w in nodes(root):
+                if label(w) == "Wait":
+                    tap(w)
+                    break
+            return _dump_once()
+    return root
+
+
+def _dump_once():
     shell("uiautomator dump /sdcard/ui.xml >/dev/null 2>&1", timeout=60)
     x = adb("exec-out", "cat", "/sdcard/ui.xml")
     try:
@@ -389,13 +403,13 @@ def locked_restart():
     else:
         # the screen's contents can't be read while locked (uiautomator), so Stop is tapped where it is: the
         # bottom button, across the middle
-        stop = find("Stop")
-        if stop is not None:
-            tap(stop)
-        else:
-            w, h = screen_size()
-            shell(f"input tap {w // 2} {int(h * 0.90)}")
-            time.sleep(1.5)
+        # Stop is "Slide to stop" now: a slide along the bottom, left to right
+        w, h = screen_size()
+        for y in (0.90, 0.87, 0.93):
+            shell(f"input swipe {int(w * 0.14)} {int(h * y)} {int(w * 0.92)} {int(h * y)} 700")
+            time.sleep(2)
+            if "RingService" not in shell(f"dumpsys activity services {PKG}"):
+                break
         time.sleep(3)
         if "RingService" in shell(f"dumpsys activity services {PKG}"):
             problems.append(f"{name}: still ringing after tapping Stop")

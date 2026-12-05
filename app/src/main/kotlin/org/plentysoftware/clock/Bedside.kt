@@ -144,7 +144,13 @@ class NextAlarmTile : TileService() {
  * clocks keep themselves up to date; the next alarm and the cities are written again whenever alarms change.
  */
 object ClockWidgets {
+    /** What the widgets and tile last showed: they're only redrawn when it changes (not on every alarm change). */
+    @Volatile private var shown: String? = null
+
     fun update(c: Context) {
+        val now = try { nextText(c) + "|" + (if (Locked.unlocked(c)) ClockStore.get(c).cities().take(3).joinToString { it.zone + it.name } else "") } catch (_: Exception) { "" }
+        if (now == shown) return
+        shown = now
         try {
             val m = AppWidgetManager.getInstance(c)
             ClockWidget.draw(c, m, m.getAppWidgetIds(ComponentName(c, ClockWidget::class.java)))
@@ -217,8 +223,14 @@ class WorldWidget : AppWidgetProvider() {
 object Shortcuts {
     const val ACTION = "org.plentysoftware.clock.SHORTCUT"
 
+    /** The saved timers the shortcuts last had: Android's shortcuts are only set again when they change. */
+    @Volatile private var shown: String? = null
+
     fun update(c: Context) {
         if (!Locked.unlocked(c)) return
+        val sig = ClockStore.get(c).presets().take(2).joinToString { "${it.seconds}/${it.label}" }
+        if (sig == shown) return
+        shown = sig
         try {
             val sm = c.getSystemService(ShortcutManager::class.java) ?: return
             fun fixed(id: String, label: Int, icon: Int, what: String, rank: Int) = ShortcutInfo.Builder(c, id)
