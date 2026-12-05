@@ -675,7 +675,7 @@ class MainActivity : ClockBaseActivity() {
         val options = ArrayList<Pair<String, () -> Unit>>()
         if (snoozed) options.add(getString(R.string.clk_cancel_snooze) to { Snooze.cancel(this, a.id); draw() })
         if (a.on && a.days.isNotEmpty() && !skipping) options.add(getString(R.string.clk_skip_next) to {
-            Alarms.nextAt(a, System.currentTimeMillis())?.let { store.put(a.copy(skipUntil = it)) }
+            Alarms.nextAt(a, System.currentTimeMillis(), rules = Alarms.rules(this))?.let { store.put(a.copy(skipUntil = it)) }
             Unit
         })
         if (skipping) options.add(getString(R.string.clk_dont_skip) to { store.put(a.copy(skipUntil = 0)) })
