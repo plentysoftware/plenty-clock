@@ -137,7 +137,7 @@
     <string name="clk_holidays_calendar_info">Alarms set to skip public holidays don\'t ring on the all-day days in this calendar. Plenty Calendar\'s holidays work, or any holidays calendar on the phone.</string>
     <string name="clk_holidays_pick">Choose the calendar with your public holidays.</string>
     <string name="clk_holidays_none_found">No calendars found. Turn on holidays in Plenty Calendar (or add a holidays calendar), then come back.</string>
-    <string name="clk_paused">Paused</string>
+    <string name="clk_pause_row">Paused</string>
     <string name="clk_paused_info">Pause all alarms from the options on the Alarms tab. Tap here to turn them back on.</string>
     <string name="clk_not_paused">Not paused</string>
 

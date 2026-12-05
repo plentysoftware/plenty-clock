@@ -232,7 +232,7 @@ class ClockSettingsActivity : ClockBaseActivity() {
                             askCalendar.launch(android.Manifest.permission.READ_CALENDAR)
                         }
                     },
-                    SettingsRow.Action(s(R.string.clk_paused), s(R.string.clk_paused_info), value = {
+                    SettingsRow.Action(s(R.string.clk_pause_row), s(R.string.clk_paused_info), value = {
                         prefs.pausedUntil.ifBlank { null }?.let { s(R.string.clk_until) + " " + it } ?: s(R.string.clk_not_paused)
                     }) {
                         if (prefs.pausedUntil.isNotBlank()) {
