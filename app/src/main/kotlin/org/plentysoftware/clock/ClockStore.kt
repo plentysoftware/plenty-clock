@@ -389,7 +389,8 @@ class ClockStore private constructor(private val app: Context?, private val file
 
     fun toJson(includeMeta: Boolean = true): JSONObject {
         val arr = JSONArray()
-        synchronized(this) { items.values.filter { includeMeta || !it.deleted }.forEach { arr.put(itemJson(it, includeMeta)) } }
+        // a backup (no meta) leaves out the settings records: the backup carries the settings themselves
+        synchronized(this) { items.values.filter { includeMeta || (!it.deleted && it !is Settings) }.forEach { arr.put(itemJson(it, includeMeta)) } }
         return JSONObject().put("app", "clock").put("v", 1).put("items", arr)
     }
 
@@ -399,6 +400,7 @@ class ClockStore private constructor(private val app: Context?, private val file
         synchronized(this) {
             for (i in 0 until arr.length()) {
                 val it = (try { fromJson(arr.getJSONObject(i)) } catch (_: Exception) { null }) ?: continue
+                if (it is Settings) continue
                 // already here (the same id, or the same thing: a backup brought in on top of a new install's timers)
                 if (it.deleted || items.containsKey(it.id) || items.values.any { o -> !o.deleted && sameThing(o, it) }) continue
                 items[it.id] = it.copyMeta(rev = 0, dirty = true)
