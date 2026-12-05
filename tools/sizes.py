@@ -245,6 +245,9 @@ def extras(name):
     # prove you're awake: slide to stop, then the word to type
     for kind in ("type", "shake"):
         shell(f"{CHECK} --es do challenge --es kind {kind}")
+        # asleep first, as for an alarm in the night (awake, Android shows a notification instead of the screen)
+        shell("input keyevent KEYCODE_SLEEP")
+        time.sleep(1.5)
         shell(f"{CHECK} --es do ring_alarm")
         time.sleep(9)
         root = dump()
@@ -261,6 +264,9 @@ def extras(name):
         else:
             problems.append(f"{name}: no Slide to stop on the ringing screen")
         shell(f"{CHECK} --es do stop")
+        time.sleep(1)
+        shell("input keyevent KEYCODE_WAKEUP")
+        shell("wm dismiss-keyguard")
         time.sleep(1)
     shell(f"{CHECK} --es do challenge --es kind off")
     # the nightstand
@@ -279,7 +285,7 @@ def extras(name):
     shot(f"{name}: interval timer running")
     shell(f"{CHECK} --es do intervals_stop")
     # adding a saved timer
-    plus = find("Add a saved timer")
+    plus = find("+ Add")
     if plus is not None:
         tap(plus)
         time.sleep(1.5)
