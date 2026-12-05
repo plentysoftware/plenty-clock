@@ -47,13 +47,19 @@ Plenty Clock has your alarms, timers, stopwatch and world clocks in one simple a
 
 ## What it does
 
-- **Alarms**: Repeat on the days you pick, a label, your own sound, snooze, and a gentle rise in volume.
+- **Wake-up and standard alarms**: A wake-up alarm has a colourful sleep wheel (green for 7 to 9 hours, yellow a bit under, red well under), bedtimes between sleep cycles and a bedtime reminder. A standard alarm is for everything else.
+- **Alarms your way**: Repeat on the days you pick, or ring on a set date. Your own sound or wake-up music from Plenty Music, getting louder slowly, five vibration patterns, snooze length, a snooze limit and snoozes that get shorter.
+- **Groups and pausing**: Put alarms in groups ("Work week", "Night shift") and turn a whole group on or off. Pause every alarm until a day you pick, skip public holidays, or turn off just the next ring from the "upcoming alarm" notice.
+- **Prove you're awake**: Type a word (or shake the phone) before an alarm stops, slide to stop so a sleepy tap can't, and "Are you awake?" a few minutes later.
+- **Morning read-out**: After a wake-up alarm, a good morning read aloud: the date, the weather, today's calendar and to-dos, your next alarm and a thought for the day.
+- **Home Assistant**: Lights that come on slowly before you wake, and alarm events for your own automations, through Plenty Connect or straight to Home Assistant.
 - **Next up**: Your next alarm at the top of the screen, a note if an alarm was missed, and (if you turn it on) your next calendar event.
 - **Rings after a restart**: Alarms ring even if the phone restarted overnight and hasn't been unlocked yet.
-- **Timers**: As many as you like at once, with presets like eggs or the washing machine.
-- **Stopwatch**: With laps, still running when you close the app.
-- **World clocks**: Other cities with how far ahead or behind they are.
-- **Plenty Connect**: Alarms, timers and cities saved to your household server, and back on a new phone straight away.
+- **Timers**: As many as you like at once, named, repeating if you like, and saved timers you can add, change and reorder. Plus an interval timer for workouts.
+- **Stopwatch**: Laps with the fastest and slowest marked, still running when you close the app. Save laps and time with a name, then share them or save them as a file.
+- **World clocks**: Other cities with how far ahead or behind they are, and Compare times: slide to any time and see it everywhere.
+- **Bedside**: A big, dim nightstand clock (also the phone's screen saver), two home-screen widgets, a quick settings tile and app-icon shortcuts.
+- **Plenty Connect**: Alarms, groups, timers, saved times, cities and Clock's settings saved to your household server, and back on a new phone straight away.
 - **Plenty Connect**: sync and back up with your household's own server, over an encrypted link. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
 - **Move your data**: back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.
 - **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.
@@ -92,7 +98,7 @@ Yes. Plenty Clock uses Android's own alarm clock, so alarms ring on silent, in D
 <details>
 <summary><b>My alarm was late or didn't show on the lock screen</b></summary>
 
-In **Settings**, under making sure alarms ring, allow **exact alarms** (rings at exactly the right time), **full-screen** alarms (Snooze and Stop over the lock screen) and unrestricted battery use. Some phone brands need the battery step: see [dontkillmyapp.com](https://dontkillmyapp.com/).
+In **Settings**, **Permissions**, allow **exact alarms** (rings at exactly the right time), **full-screen** alarms (Snooze and Stop over the lock screen) and unrestricted battery use. Some phone brands need the battery step: see [dontkillmyapp.com](https://dontkillmyapp.com/).
 
 </details>
 
@@ -118,9 +124,44 @@ Yes, timers and the stopwatch keep running. Saved timers (like eggs or the washi
 </details>
 
 <details>
+<summary><b>What's the difference between a wake-up alarm and a standard alarm?</b></summary>
+
+A wake-up alarm is for getting up. It has a sleep wheel: drag the moon to your bedtime and the sun to when you want to wake, and the colour shows how much sleep that gives you (green for 7 to 9 hours, as Australia's Sleep Health Foundation recommends for adults). It can remind you when it's time for bed, and it's the one the morning read-out follows. A standard alarm is a plain alarm for anything else.
+
+</details>
+
+<details>
+<summary><b>How do I stop myself turning alarms off in my sleep?</b></summary>
+
+Turn on **Prove you're awake** in **Settings**, **Waking up**: before an alarm stops you type a simple word shown on the screen (or shake the phone). **Are you awake?** asks you to tap a few minutes later, and rings again if you don't. In **Settings**, **Ringing**, **Slide to stop** (on by default) means a sleepy tap can only snooze.
+
+</details>
+
+<details>
+<summary><b>Can my lights come on before my alarm?</b></summary>
+
+Yes, with Home Assistant: in **Settings**, **Home Assistant**, connect through Plenty Connect (or straight to Home Assistant with an access token), choose your lights and how early they start. Clock also sends a `plenty_clock_alarm` event each time an alarm rings, snoozes or stops, for your own automations.
+
+</details>
+
+<details>
+<summary><b>How do I pause alarms for the holidays?</b></summary>
+
+On the **Alarms** tab, tap the options button at the top and choose **Pause all alarms**, then the day they should start again. For public holidays, choose a holidays calendar in **Settings**, **Alarms**, and turn on **Skip public holidays** for the alarms that should.
+
+</details>
+
+<details>
+<summary><b>Where does the morning read-out's weather come from?</b></summary>
+
+From Plenty Weather on the same phone once it shares its forecast, otherwise from [Open-Meteo](https://open-meteo.com) (free, no account) for the place you choose. Open-Meteo only sees that place. The voice is your phone's own text-to-speech: choose a natural one in **Settings**, **Waking up**, **Morning read-out**.
+
+</details>
+
+<details>
 <summary><b>Will my alarms be on my new phone?</b></summary>
 
-With Plenty Connect, your alarms, saved timers and world clocks come back on a new phone straight away. Without it, use **Move your data** (see above).
+With Plenty Connect, your alarms, groups, saved timers, saved stopwatch times, world clocks and Clock's settings come back on a new phone straight away. Without it, use **Move your data** (see above).
 
 </details>
 
