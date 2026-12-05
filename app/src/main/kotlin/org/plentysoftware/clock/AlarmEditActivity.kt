@@ -287,7 +287,8 @@ class AlarmEditActivity : ClockBaseActivity() {
             summary.setTextColor(zoneColour)
             words.text = Sleep.words(this, sleep)
         }
-        val wheelSize = minOf(dp(280), resources.displayMetrics.widthPixels - sidePadding() * 2 - dp(32))
+        // never taller than about half the screen (sideways, a short phone)
+        val wheelSize = minOf(dp(280), resources.displayMetrics.widthPixels - sidePadding() * 2 - dp(32), (resources.displayMetrics.heightPixels * 0.5).toInt())
         val bed0 = Math.floorMod(wakeAt - alarm.sleepMinutes, 1440)
         val wheel = SleepWheel(this, PlentyTheme.mix(card, ink, 0.1f), ink, muted, PlentyTheme.mix(card, page, 0.2f), bed0, wakeAt) { bed, w ->
             val sleep = Math.floorMod(w - bed, 1440).let { if (it == 0) 1440 else it }
