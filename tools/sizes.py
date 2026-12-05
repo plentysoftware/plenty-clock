@@ -284,7 +284,11 @@ def extras(name):
         time.sleep(1)
     shot(f"{name}: interval timer running")
     shell(f"{CHECK} --es do intervals_stop")
-    # adding a saved timer
+    # adding a saved timer (from the top of the Timer tab again)
+    open_tab("timer")
+    for i in range(2):
+        shell(f"input swipe {w // 2} {int(h * 0.7)} {w // 2} {int(h * 0.45)} 300")
+        time.sleep(1)
     plus = find("+ Add")
     if plus is not None:
         tap(plus)

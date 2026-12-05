@@ -85,6 +85,8 @@ object Challenge {
                 isSingleLine = true
                 inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
                 imeOptions = EditorInfo.IME_ACTION_DONE
+                // the no-suggestions input type picks a typewriter font: back to the usual one
+                typeface = Typeface.DEFAULT
                 background = android.graphics.drawable.GradientDrawable().apply { setColor(PlentyTheme.mix(bar, on, 0.12f)); cornerRadius = look.corner(a) / 2 }
                 setPadding(dp(16), dp(12), dp(16), dp(12))
                 minHeight = dp(60)
