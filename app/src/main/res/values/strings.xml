@@ -129,7 +129,7 @@
     <string name="clk_alarms_desc">How alarms sound and vibrate, snoozing, public holidays and pausing.</string>
     <string name="clk_when_it_rings">When it rings</string>
     <string name="clk_sound_info">For alarms without a sound of their own.</string>
-    <string name="clk_phone_sound">The phone\'s alarm sound</string>
+    <string name="clk_phone_sound">Phone\'s sound</string>
     <string name="clk_louder">Get louder slowly</string>
     <string name="clk_louder_info">Starts quietly and reaches full volume in about a minute.</string>
     <string name="clk_silence_after">Stop ringing after</string>
