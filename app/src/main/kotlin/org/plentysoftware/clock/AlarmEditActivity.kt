@@ -270,6 +270,8 @@ class AlarmEditActivity : ClockBaseActivity() {
         val scroll = ScrollView(this).apply { tag = "scroll"; addView(col) }
         root.addView(scroll, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         setContentView(root)
+        // a new top bar each time it's drawn: it needs the status bar's height again (or its title sits under it)
+        androidx.core.view.ViewCompat.requestApplyInsets(root)
         top.colour()
         scroll.post { scroll.scrollTo(0, keep) }
     }
