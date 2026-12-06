@@ -1,15 +1,18 @@
 # screens-sideways: success
 
-- commit: 21d2904fc6af80173b6ed52cb2b94733be6bb4e3
+- commit: c6831bac7e5badd01c3fdf818fc43da552bd03f5
 - ref: main
-- run: https://github.com/plentysoftware/plenty-clock/actions/runs/47599580911
-- time: 2026-12-06T03:23:27Z
+- run: https://github.com/plentysoftware/plenty-clock/actions/runs/47682343255
+- time: 2026-12-06T20:45:25Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+w: file:///home/runner/work/plenty-clock/plenty-clock/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:426:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+
+> Task :plenty-apps:commons:compileDebugJavaWithJavac
 > Task :plenty-apps:commons:compressDebugJavaRes
 > Task :plenty-apps:commons:bundleLibCompileToJarDebug
 > Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
@@ -42,12 +45,12 @@ w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/pl
 > Task :app:compressFossDebugJavaRes
 > Task :app:mergeFossDebugJavaResource
 > Task :app:dexBuilderFossDebug
-> Task :app:mergeProjectDexFossDebug
 > Task :app:mergeLibDexFossDebug
+> Task :app:mergeProjectDexFossDebug
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796526212144.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796581581872.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-clock/plenty-clock/build/reports/problems/problems-report.html
 
@@ -57,75 +60,72 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 1s
+BUILD SUCCESSFUL in 2m 34s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-/home/runner/work/plenty-clock/plenty-clock/.screens/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-/home/runner/work/plenty-clock/plenty-clock/.screens/plenty-apps/tools/screens.py:396: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
-  tap(find(name) or n)          # change it back
-Screen: sideways, 2400x1080
+Screen: sideways, 2400x1080, text 1x
 
 ## light
 
-- Settings > Plenty Connect: opened a new screen or dialog
-- Settings > Plenty Connect > Scan the QR code: opened a new screen or dialog
-- Settings > Plenty Connect > About Scan the QR code: opened a new screen or dialog
-- Settings > Plenty Connect > Paste a join link: opened a new screen or dialog
-- Settings > Other ways to sync: opened a new screen or dialog
-- Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen or dialog
-- Settings > Other ways to sync > About Sync with your other phone: opened a new screen or dialog
-- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen or dialog
-- Settings > Other ways to sync > About Sync through a folder: opened a new screen or dialog
-- Settings > Your data: opened a new screen or dialog
-- Settings > Your data > Choose what to export: opened a new screen or dialog
-- Settings > Your data > About Choose what to export: opened a new screen or dialog
+- Settings > Plenty Connect: opened a new screen
+- Settings > Plenty Connect > Scan the QR code: opened a dialog
+- Settings > Plenty Connect > About Scan the QR code: opened a dialog
+- Settings > Plenty Connect > Paste a join link: opened a dialog
+- Settings > Other ways to sync: opened a new screen
+- Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen
+- Settings > Other ways to sync > About Sync with your other phone: opened a dialog
+- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen
+- Settings > Other ways to sync > About Sync through a folder: opened a dialog
+- Settings > Your data: opened a new screen
+- Settings > Your data > Choose what to export: opened a dialog
+- Settings > Your data > About Choose what to export: opened a dialog
 - Settings > Your data > Choose what to import: opened another app (com.google.android.apps.nexuslauncher)
-- Settings > Your data > About Choose what to import: opened a new screen or dialog
-- Settings > Your data > Move to a new phone: opened a new screen or dialog
-- Settings > Your data > About Move to a new phone: opened a new screen or dialog
-- Settings > Your data > What's stored: opened a new screen or dialog
-- Settings > Your data > About What's stored: opened a new screen or dialog
-- Settings > Recycle bin: opened a new screen or dialog
-- Settings > Alarms: opened a new screen or dialog
+- Settings > Your data > About Choose what to import: opened a dialog
+- Settings > Your data > Move to a new phone: opened a new screen
+- Settings > Your data > About Move to a new phone: opened a dialog
+- Settings > Your data > What's stored: opened a dialog
+- Settings > Your data > About What's stored: opened a dialog
+- Settings > Recycle bin: opened a new screen
+- Settings > Alarms: opened a new screen
 - Settings > Alarms > Sound, Phone's sound: opened another app (com.google.android.soundpicker)
-- Settings > Alarms > About Sound: opened a new screen or dialog
+- Settings > Alarms > About Sound: opened a dialog
 - Settings > Alarms > Get louder slowly: changed something on the page
-- Settings > Alarms > About Get louder slowly: opened a new screen or dialog
-- Settings > Alarms > Vibration pattern, Pulse: opened a new screen or dialog
-- Settings > Alarms > About Vibration pattern: opened a new screen or dialog
-- Settings > Alarms > Stop ringing after, 10 min: opened a new screen or dialog
-- Settings > Alarms > About Stop ringing after: opened a new screen or dialog
-- Settings > Alarms > Snooze for, 10 min: opened a new screen or dialog
-- Settings > Alarms > Snooze limit, No limit: opened a new screen or dialog
-- Settings > Alarms > About Snooze limit: opened a new screen or dialog
+- Settings > Alarms > About Get louder slowly: opened a dialog
+- Settings > Alarms > Vibration pattern, Pulse: opened a dialog
+- Settings > Alarms > About Vibration pattern: opened a dialog
+- Settings > Alarms > Stop ringing after, 10 min: opened a dialog
+- Settings > Alarms > About Stop ringing after: opened a dialog
+- Settings > Alarms > Snooze for, 10 min: opened a dialog
+- Settings > Alarms > Snooze limit, No limit: opened a dialog
+- Settings > Alarms > About Snooze limit: opened a dialog
 - Settings > Alarms > Shorter each time: changed something on the page
-- Settings > Alarms > About Shorter each time: opened a new screen or dialog
-- Settings > Alarms > Holidays calendar, None: opened a new screen or dialog
-- Settings > Alarms > About Holidays calendar: opened a new screen or dialog
-- Settings > Alarms > Paused, Not paused: opened a new screen or dialog
+- Settings > Alarms > About Shorter each time: opened a dialog
+- Settings > Alarms > Holidays calendar, None: opened a dialog
+- Settings > Alarms > About Holidays calendar: opened a dialog
+- Settings > Alarms > Paused, Not paused: opened a new screen
 
 ## dark (true black)
 
-- Settings > Plenty Connect: opened a new screen or dialog
-- Settings > Other ways to sync: opened a new screen or dialog
-- Settings > Your data: opened a new screen or dialog
-- Settings > Recycle bin: opened a new screen or dialog
-- Settings > Alarms: opened a new screen or dialog
-- Settings > Ringing: opened a new screen or dialog
-- Settings > Waking up: opened a new screen or dialog
-- Settings > Timer and stopwatch: opened a new screen or dialog
-- Settings > World: opened a new screen or dialog
-- Settings > Nightstand: opened a new screen or dialog
-- Settings > Home Assistant: opened a new screen or dialog
-- Settings > Notifications: opened a new screen or dialog
-- Settings > Permissions: opened a new screen or dialog
-- Settings > Make it yours: opened a new screen or dialog
-- Settings > Accessibility: opened a new screen or dialog
-- Settings > Language and region: opened a new screen or dialog
-- Settings > Format: opened a new screen or dialog
-- Settings > Privacy and security: opened a new screen or dialog
+- Settings > Plenty Connect: opened a new screen
+- Settings > Other ways to sync: opened a new screen
+- Settings > Your data: opened a new screen
+- Settings > Recycle bin: opened a new screen
+- Settings > Alarms: opened a new screen
+- Settings > Ringing: opened a new screen
+- Settings > Waking up: opened a new screen
+- Settings > Timer and stopwatch: opened a new screen
+- Settings > World: opened a new screen
+- Settings > Nightstand: opened a new screen
+- Settings > Home Assistant: opened a new screen
+- Settings > Notifications: opened a new screen
+- Settings > Permissions: opened a new screen
+- Settings > Make it yours: opened a new screen
+- Settings > Accessibility: opened a new screen
+- Settings > Language and region: opened a new screen
+- Settings > Format: opened a new screen
+- Settings > Privacy and security: opened a new screen
 - Settings > Help: opened another app (com.android.chrome)
+- Settings > About: opened a new screen
 
 ## The icon on the home screen
 
