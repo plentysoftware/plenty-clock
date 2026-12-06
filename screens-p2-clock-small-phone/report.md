@@ -136,7 +136,7 @@ Settings > Alarms
 
 - Settings > Alarms: opened a new screen or dialog
 
-- Settings > Alarms > Sound, The phone's alarm sound: opened another app (com.google.android.soundpicker)
+- Settings > Alarms > Sound, Phone's sound: opened another app (com.google.android.soundpicker)
 
 ![Settings > Alarms > About Sound](shots/030-settings-alarms-about-sound.png)  
 Settings > Alarms > About Sound
@@ -153,17 +153,17 @@ Settings > Alarms > About Get louder slowly
 
 - Settings > Alarms > About Get louder slowly: opened a new screen or dialog
 
-- Settings > Alarms > Vibration pattern, Pulse: opened another app (com.google.android.apps.nexuslauncher)
+![Settings > Alarms > Vibration pattern, Pulse](shots/033-settings-alarms-vibration-pattern-pulse.png)  
+Settings > Alarms > Vibration pattern, Pulse
 
-![Settings > Alarms > About Vibration pattern](shots/033-settings-alarms-about-vibration-pattern.png)  
+- Settings > Alarms > Vibration pattern, Pulse: opened a new screen or dialog
+
+![Settings > Alarms > About Vibration pattern](shots/034-settings-alarms-about-vibration-pattern.png)  
 Settings > Alarms > About Vibration pattern
 
 - Settings > Alarms > About Vibration pattern: opened a new screen or dialog
 
-![Settings > Alarms > Stop ringing after, 10 min](shots/034-settings-alarms-stop-ringing-after-10-min.png)  
-Settings > Alarms > Stop ringing after, 10 min
-
-- Settings > Alarms > Stop ringing after, 10 min: opened a new screen or dialog
+- Settings > Alarms > Stop ringing after, 10 min: opened another app (com.google.android.apps.nexuslauncher)
 
 ![Settings > Alarms > About Stop ringing after](shots/035-settings-alarms-about-stop-ringing-after.png)  
 Settings > Alarms > About Stop ringing after
@@ -334,7 +334,7 @@ Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen or dialog
 
-- Settings > Help: opened another app (com.android.chrome)
+- Settings > Help: opened in the browser (already open)
 
 ![Settings > About](shots/072-settings-about.png)  
 Settings > About
