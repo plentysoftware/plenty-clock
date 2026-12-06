@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/plentysoftware/plenty-clock/releases"><img alt="Testing version" src="https://img.shields.io/github/v/release/plentysoftware/plenty-clock?include_prereleases&label=testing&color=ffcd00"></a>
+  <a href="https://github.com/plentysoftware/plenty-clock/releases"><img alt="Beta version" src="https://img.shields.io/github/v/release/plentysoftware/plenty-clock?include_prereleases&label=beta&color=ffcd00"></a>
   <img alt="Android 8.0 or newer" src="https://img.shields.io/badge/Android-8.0%2B-0B6E4F">
   <img alt="Licence: GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-0F1F3A">
   <img alt="No account, no ads, no tracking" src="https://img.shields.io/badge/no%20account%20·%20no%20ads%20·%20no%20tracking-grey">
@@ -43,7 +43,7 @@
 
 Plenty Clock has your alarms, timers, stopwatch and world clocks in one simple app, and can keep them on your own Plenty Connect server so a new phone has them straight away.
 
-> **Testing.** Plenty Clock is in testing (versions 0.x; the badge above shows the newest). It works, but expect rough edges, and back up anything important. Releases marked "(testing)" may not have been tried on a phone yet.
+> **Beta.** Plenty Clock is in beta (versions 0.x; the badge above shows the newest). It works, but expect rough edges, and back up anything important. Releases marked "(beta)" may not have been tried on a phone yet.
 
 ## What it does
 
@@ -52,15 +52,16 @@ Plenty Clock has your alarms, timers, stopwatch and world clocks in one simple a
 - **Groups and pausing**: Put alarms in groups ("Work week", "Night shift") and turn a whole group on or off. Pause every alarm until a day you pick, skip public holidays, or turn off just the next ring from the "upcoming alarm" notice.
 - **Prove you're awake**: Type a word (or shake the phone) before an alarm stops, slide to stop so a sleepy tap can't, and "Are you awake?" a few minutes later.
 - **Morning read-out**: After a wake-up alarm, a good morning read aloud: the date, the weather, today's calendar and to-dos, your next alarm and a thought for the day.
-- **Home Assistant**: Lights that come on slowly before you wake, and alarm events for your own automations, through Plenty Connect or straight to Home Assistant.
+- **Home Assistant**: An alarm can start a scene as it rings ("Wake up"), lights can come on slowly before you wake, and alarm events can run your own automations, through Plenty Connect or straight to Home Assistant.
 - **Next up**: Your next alarm at the top of the screen, a note if an alarm was missed, and (if you turn it on) your next calendar event.
 - **Rings after a restart**: Alarms ring even if the phone restarted overnight and hasn't been unlocked yet.
 - **Timers**: As many as you like at once, named, repeating if you like, and saved timers you can add, change and reorder. Plus an interval timer for workouts.
 - **Stopwatch**: Laps with the fastest and slowest marked, still running when you close the app. Save laps and time with a name, then share them or save them as a file.
 - **World clocks**: Other cities with how far ahead or behind they are, and Compare times: slide to any time and see it everywhere.
 - **Bedside**: A big, dim nightstand clock (also the phone's screen saver), two home-screen widgets, a quick settings tile and app-icon shortcuts.
-- **Plenty Connect**: Alarms, groups, timers, saved times, cities and Clock's settings saved to your household server, and back on a new phone straight away.
-- **Plenty Connect**: sync and back up with your household's own server, over an encrypted link. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
+- **Plenty Connect**: Alarms, groups, timers, saved times, cities and Clock's settings saved to your household server, and back on a new phone straight away. Sync and back up with your household's own server, over an encrypted link. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
+- **Sync with your other phone**: no server needed. Pair two phones once with a QR code, and your alarms, timers, world clocks and settings stay the same on both, encrypted, over your Wi-Fi (or through a folder you pick).
+- **Share with someone**: give an alarm or a world clock to someone else's phone with a QR code (hold it in the list, then Share with someone).
 - **Move your data**: back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.
 - **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.
 - **Privacy and security**: App lock (fingerprint, PIN or pattern) and Hide from screenshots.
@@ -98,7 +99,7 @@ Yes. Plenty Clock uses Android's own alarm clock, so alarms ring on silent, in D
 <details>
 <summary><b>My alarm was late or didn't show on the lock screen</b></summary>
 
-In **Settings**, **Permissions**, allow **exact alarms** (rings at exactly the right time), **full-screen** alarms (Snooze and Stop over the lock screen) and unrestricted battery use. Some phone brands need the battery step: see [dontkillmyapp.com](https://dontkillmyapp.com/).
+In **Settings › Permissions**, allow **exact alarms** (rings at exactly the right time), **full-screen** alarms (Snooze and Stop over the lock screen) and unrestricted battery use. Some phone brands need the battery step: see [dontkillmyapp.com](https://dontkillmyapp.com/).
 
 </details>
 
@@ -141,6 +142,20 @@ Turn on **Prove you're awake** in **Settings**, **Waking up**: before an alarm s
 <summary><b>Can my lights come on before my alarm?</b></summary>
 
 Yes, with Home Assistant: in **Settings**, **Home Assistant**, connect through Plenty Connect (or straight to Home Assistant with an access token), choose your lights and how early they start. Clock also sends a `plenty_clock_alarm` event each time an alarm rings, snoozes or stops, for your own automations.
+
+</details>
+
+<details>
+<summary><b>Can an alarm start a Home Assistant scene?</b></summary>
+
+Yes. Open the alarm and choose **Start a Home Assistant scene**, then pick one, like "Wake up" or "Bedtime": it starts as the alarm rings. Through Plenty Connect, the list shows what an admin has ticked on the server's **Home Assistant** page (scenes, lights, scripts and switches), and only for people an admin has given Home Assistant. Nothing in the list? Ask an admin to tick some in **Plenty Connect › Home Assistant**. This needs Plenty Connect 0.20.0 or newer. Without a server, connect straight to Home Assistant with its address and an access token instead.
+
+</details>
+
+<details>
+<summary><b>Can my alarms be the same on two phones without a server?</b></summary>
+
+Yes. In **Settings › Plenty Connect › Other ways to sync**, choose **Sync with your other phone** on both phones and scan the code one shows with the other. Your alarms, timers, world clocks and Clock's settings stay the same on both whenever they're on the same Wi-Fi, encrypted from phone to phone. The last change wins, and something deleted on one phone goes to the other's recycle bin. **Sync through a folder** does the same through a folder both phones can see (a USB stick, Syncthing, a cloud folder), locked with a password.
 
 </details>
 
@@ -200,9 +215,9 @@ If you installed from the [Plenty F-Droid repo](https://apps.plentysoftware.org/
 </details>
 
 <details>
-<summary><b>Why is it called "testing"?</b></summary>
+<summary><b>Why is it called "beta"?</b></summary>
 
-Versions starting with 0 (like 0.9.0) are testing releases: they work, and people use them every day, but expect the odd rough edge and keep a backup of anything important. Version 1.0 means the app is finished and checked on real phones.
+Versions starting with 0 (like 0.20.0) are beta releases: they work, and people use them every day, but expect the odd rough edge and keep a backup of anything important. Version 1.0 means the app is finished and checked on real phones.
 
 </details>
 
@@ -322,14 +337,14 @@ Open **Settings › Privacy and security › App lock** and choose fingerprint o
 <details>
 <summary><b>Every app's settings are in the same order</b></summary>
 
-On purpose: **Search settings**, then the app's own settings, **Make it yours** (colours, dark mode, text size), **Notifications**, **Plenty Connect**, **Backups and moving**, **Privacy and security**, and **Help and About**.
+On purpose: **Plenty Connect** (and other ways to sync), **Your data**, **Backups** and the **Recycle bin**, then the app's own settings, **Notifications**, **Permissions**, **Make it yours**, **Accessibility**, **Language and region**, **Format**, **Privacy and security**, and **Help**, **Send feedback** and **About**.
 
 </details>
 
 <details>
 <summary><b>Can I copy my look and settings to another app or phone?</b></summary>
 
-Yes: **Settings › Backups and moving › Save my settings to a file**, then bring the file in on the other phone. It holds settings only (colours, layout, accessibility), never your data or anything secret. **Reset settings** puts every setting back without touching your data or app lock.
+Yes: **Settings › Your data › Choose what to export**, tick **Settings**, then bring the file in on the other phone with **Choose what to import**. It holds settings only (colours, layout, accessibility), never your data or anything secret. **Reset settings** puts every setting back without touching your data or app lock.
 
 </details>
 
@@ -381,7 +396,9 @@ And the libraries in every Plenty app (Android Jetpack, Material Components, Gli
 
 ## Privacy
 
-No ads, no account, no analytics, no tracking. Your data stays on your phone, and on your own Plenty Connect server if you join one.
+No ads, no account, no analytics, no tracking. Your data stays on your phone, and on your own Plenty Connect server if you join one (or your other phone, if you pair them).
+
+Clock only goes online for what you turn on: the morning read-out's weather from [Open-Meteo](https://open-meteo.com) (it sees only the place you chose, or nothing when Plenty Weather shares its forecast), Home Assistant (through your Plenty Connect server, or straight to your own Home Assistant; plain http only on your home network), and your Plenty Connect server.
 
 ## Part of Plenty Apps
 

@@ -48,9 +48,33 @@ object Readout {
     const val NOTE = 7400
     const val ACTION_STOP = "org.plentysoftware.clock.READOUT_STOP"
 
-    /** Plenty Weather's and Plenty To Do's "today" (only Plenty apps, signed with the same key, may read them). */
-    val WEATHER_URI: Uri get() = Uri.parse("content://org.plentysoftware.weather.today/today")
-    val TODO_URI: Uri get() = Uri.parse("content://org.plentysoftware.todo.today/due")
+    /**
+     * Plenty Weather's and Plenty To Do's "today": read-only providers guarded by the signature permission
+     * org.plentysoftware.permission.SHARE_TODAY (only Plenty apps, signed with the same key, may read them). A test
+     * build of Clock reads the test builds' first (".debug"), then the released apps'.
+     */
+    const val WEATHER_TODAY = "org.plentysoftware.weather.today"
+    const val TODO_TODAY = "org.plentysoftware.todo.today"
+    val WEATHER_URI: Uri get() = Uri.parse("content://$WEATHER_TODAY/today")
+    val TODO_URI: Uri get() = Uri.parse("content://$TODO_TODAY/due")
+
+    /** The providers to try, in order: the debug ones first in a debug build. */
+    fun todayUris(authority: String, path: String): List<Uri> {
+        val app = authority.removeSuffix(".today")
+        val names = if (BuildConfig.DEBUG) listOf("$app.debug.today", authority) else listOf(authority)
+        return names.map { Uri.parse("content://$it/$path") }
+    }
+
+    /** The first of [uris] that answers (an app that isn't installed, or doesn't share yet, is skipped). */
+    private fun <T> firstAnswer(c: Context, uris: List<Uri>, read: (android.database.Cursor) -> T?): T? {
+        for (uri in uris) {
+            try {
+                c.contentResolver.query(uri, null, null, null, null)?.use { cur -> return read(cur) }
+            } catch (_: Exception) {
+            }
+        }
+        return null
+    }
 
     fun wanted(c: Context, a: ClockStore.Alarm) = when (a.readout) {
         "on" -> true
@@ -104,7 +128,7 @@ object Readout {
 
     /** "6:30", "6 o'clock", in the phone's 12- or 24-hour style. */
     fun spokenTime(c: Context, hour: Int, minute: Int): String {
-        if (android.text.format.DateFormat.is24HourFormat(c)) return "%d:%02d".format(hour, minute)
+        if (ClockFormat.is24(c)) return "%d:%02d".format(hour, minute)
         val h = if (hour % 12 == 0) 12 else hour % 12
         val ap = if (hour < 12) "a.m." else "p.m."
         return if (minute == 0) "$h $ap" else "%d:%02d %s".format(h, minute, ap)
@@ -136,26 +160,34 @@ object Readout {
         return try { fromPlentyWeather(c) ?: fromOpenMeteo(c) } catch (_: Exception) { null }
     }
 
-    /** Plenty Weather's today, if it's on this phone and shares it (columns: place, temp, high, low, rain, summary). */
-    private fun fromPlentyWeather(c: Context): String? {
-        try {
-            c.contentResolver.query(WEATHER_URI, null, null, null, null)?.use { cur ->
-                if (!cur.moveToFirst()) return null
-                fun s(col: String) = cur.getColumnIndex(col).takeIf { it >= 0 }?.let { cur.getString(it) }
-                fun n(col: String) = s(col)?.toDoubleOrNull()?.let { Math.round(it).toInt() }
-                return weatherSentence(c, s("place").orEmpty(), n("temp"), n("high"), n("low"), n("rain"), s("summary").orEmpty())
-            }
-        } catch (_: Exception) {
+    /**
+     * Plenty Weather's today, if it's on this phone and shares it: one row for its first place, from the forecast it
+     * last fetched (columns place, temp, high, low, rain, summary, unit "C"/"F", updated (ms), and maybe warning). A
+     * forecast older than a day is left for Open-Meteo instead. Its temperatures are already in your units.
+     */
+    private fun fromPlentyWeather(c: Context): String? = firstAnswer(c, todayUris(WEATHER_TODAY, "today")) { cur ->
+        if (!cur.moveToFirst()) return@firstAnswer null
+        fun s(col: String) = cur.getColumnIndex(col).takeIf { it >= 0 }?.let { try { cur.getString(it) } catch (_: Exception) { null } }
+        fun n(col: String) = s(col)?.toDoubleOrNull()?.takeIf { !it.isNaN() }?.let { Math.round(it).toInt() }
+        val updated = s("updated")?.toLongOrNull() ?: 0L
+        if (updated > 0 && System.currentTimeMillis() - updated > 24 * 3600_000L) return@firstAnswer null
+        val sentence = weatherSentence(c, s("place").orEmpty().take(80), n("temp"), n("high"), n("low"), n("rain")?.coerceIn(0, 100), s("summary").orEmpty().take(80))
+        val warning = s("warning")?.trim()?.take(200)?.takeIf { it.isNotEmpty() }
+        when {
+            sentence == null -> null
+            warning != null -> c.getString(R.string.clk_ro_warning, warning) + " " + sentence
+            else -> sentence
         }
-        return null
     }
 
     private fun fromOpenMeteo(c: Context): String? {
         val p = ClockPrefs(c)
         val lat = p.weatherLat.toDoubleOrNull() ?: return null
         val lon = p.weatherLon.toDoubleOrNull() ?: return null
+        // in your units (Settings › Format), like Plenty Weather's
+        val unit = if (fahrenheit(c)) "&temperature_unit=fahrenheit" else ""
         val url = "https://api.open-meteo.com/v1/forecast?latitude=$lat&longitude=$lon&current=temperature_2m,weather_code" +
-            "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1"
+            "&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1$unit"
         val o = JSONObject(get(url))
         val cur = o.optJSONObject("current")
         val d = o.optJSONObject("daily")
@@ -165,6 +197,12 @@ object Readout {
             first("temperature_2m_max"), first("temperature_2m_min"), first("precipitation_probability_max"),
             cur?.optInt("weather_code", -1)?.let { code(c, it) }.orEmpty(),
         )
+    }
+
+    private fun fahrenheit(c: Context) = try {
+        Locked.unlocked(c) && org.plentysoftware.theme.PlentyRegion.fahrenheit(c)
+    } catch (_: Exception) {
+        false
     }
 
     private fun weatherSentence(c: Context, place: String, temp: Int?, high: Int?, low: Int?, rain: Int?, summary: String): String? {
@@ -256,18 +294,26 @@ object Readout {
         return "$head " + join(c, list) + "."
     }
 
-    private fun todos(c: Context): String? {
-        try {
-            c.contentResolver.query(TODO_URI, null, null, null, null)?.use { cur ->
-                val col = cur.getColumnIndex("title").takeIf { it >= 0 } ?: return null
-                val titles = ArrayList<String>()
-                while (cur.moveToNext() && titles.size < 50) cur.getString(col)?.trim()?.takeIf { it.isNotEmpty() }?.let { titles.add(it.take(100)) }
-                return if (titles.isEmpty()) c.getString(R.string.clk_ro_no_todos)
-                else c.resources.getQuantityString(R.plurals.clk_ro_todos, titles.size, titles.size) + " " + join(c, titles.take(5)) + "."
-            }
-        } catch (_: Exception) {
+    /**
+     * Plenty To Do's to-dos that are due today or overdue and not done, soonest first (columns title, list, due (ms),
+     * has_time 1 or 0). One with a time today says it: "at 9 a.m., call the bank".
+     */
+    private fun todos(c: Context): String? = firstAnswer(c, todayUris(TODO_TODAY, "due")) { cur ->
+        val col = cur.getColumnIndex("title").takeIf { it >= 0 } ?: return@firstAnswer null
+        val dueCol = cur.getColumnIndex("due")
+        val timeCol = cur.getColumnIndex("has_time")
+        val zone = ZoneId.systemDefault()
+        val today = java.time.LocalDate.now(zone)
+        val titles = ArrayList<String>()
+        while (cur.moveToNext() && titles.size < 50) {
+            val title = (try { cur.getString(col) } catch (_: Exception) { null })?.trim()?.takeIf { it.isNotEmpty() }?.take(100) ?: continue
+            val due = if (dueCol >= 0) try { cur.getLong(dueCol) } catch (_: Exception) { 0L } else 0L
+            val timed = timeCol >= 0 && (try { cur.getInt(timeCol) } catch (_: Exception) { 0 }) == 1
+            val at = Instant.ofEpochMilli(due).atZone(zone)
+            titles.add(if (timed && due > 0 && at.toLocalDate() == today) c.getString(R.string.clk_ro_at, spokenTime(c, at.hour, at.minute), title) else title)
         }
-        return null
+        if (titles.isEmpty()) c.getString(R.string.clk_ro_no_todos)
+        else c.resources.getQuantityString(R.plurals.clk_ro_todos, titles.size, titles.size) + " " + join(c, titles.take(5)) + "."
     }
 
     private fun join(c: Context, list: List<String>) = when (list.size) {

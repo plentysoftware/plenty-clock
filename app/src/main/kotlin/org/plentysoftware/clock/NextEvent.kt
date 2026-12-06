@@ -89,7 +89,7 @@ object NextEvent {
 
     /** "9:30 am" like the rest of Clock (or "09:30" on a 24-hour phone). */
     private fun timeOfDay(c: Context, t: java.time.ZonedDateTime): String {
-        if (DateFormat.is24HourFormat(c)) return "%d:%02d".format(t.hour, t.minute)
+        if (ClockFormat.is24(c)) return "%d:%02d".format(t.hour, t.minute)
         val h = if (t.hour % 12 == 0) 12 else t.hour % 12
         return "%d:%02d %s".format(h, t.minute, c.getString(if (t.hour < 12) R.string.clk_am else R.string.clk_pm))
     }

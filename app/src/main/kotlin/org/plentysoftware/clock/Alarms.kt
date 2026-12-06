@@ -183,7 +183,7 @@ object Alarms {
         nm.createNotificationChannel(NotificationChannel(MISSED_CHANNEL, c.getString(R.string.clk_channel_missed), NotificationManager.IMPORTANCE_DEFAULT))
         val open = PendingIntent.getActivity(c, 3, Intent(c, MainActivity::class.java).putExtra(MainActivity.EXTRA_TAB, MainActivity.ALARMS), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val name = a.label.ifBlank { c.getString(R.string.clk_alarm) }
-        val time = android.text.format.DateFormat.getTimeFormat(c).format(java.util.Date(at))
+        val time = ClockFormat.time(c, java.util.Date(at))
         val n = NotificationCompat.Builder(c, MISSED_CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(c.getString(R.string.clk_missed_title))
@@ -219,6 +219,7 @@ object Alarms {
         if (after != a) store.put(after)
         Reminders.clearUpcoming(context, id)
         HomeAssistant.alarmEvent(context, "rang", a)
+        HomeAssistant.alarmScene(context, a)
         schedule(context)
     }
 

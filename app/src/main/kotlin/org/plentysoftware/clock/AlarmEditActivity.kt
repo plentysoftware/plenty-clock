@@ -10,7 +10,6 @@ import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.text.format.DateFormat
 import android.view.Gravity
 import android.view.ViewGroup
 import android.widget.EditText
@@ -27,7 +26,6 @@ import org.plentysoftware.ui.ask
 import org.plentysoftware.ui.choose
 import org.plentysoftware.ui.PlentyTopBar
 import org.plentysoftware.ui.PlentyUi
-import org.plentysoftware.ui.showPlenty
 import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.setNavigationBarAppearance
@@ -136,7 +134,9 @@ class AlarmEditActivity : ClockBaseActivity() {
                 background = ripple(bg, 22)
                 minHeight = dp(48)
                 isClickable = true
-                contentDescription = getString(name) + if (on) ", " + getString(R.string.clk_on) else ""
+                contentDescription = getString(name)
+                // read out as "selected" by screen readers
+                isSelected = on
                 setOnClickListener { alarm = alarm.copy(type = t); draw() }
             }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         }
@@ -170,7 +170,7 @@ class AlarmEditActivity : ClockBaseActivity() {
         // the days
         col.addView(label(getString(R.string.clk_repeat)))
         val days = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        for (d in 1..7) {
+        for (d in ClockFormat.weekDays(this)) {
             val on = d in alarm.days
             days.addView(TextView(this).apply {
                 text = DayOfWeek.of(d).getDisplayName(TextStyle.SHORT, Locale.getDefault()).take(2)
@@ -181,12 +181,13 @@ class AlarmEditActivity : ClockBaseActivity() {
                 setTextColor(if (on) PlentyTheme.onColor(bg) else ink)
                 background = ripple(bg, 22)
                 isClickable = true
-                contentDescription = DayOfWeek.of(d).getDisplayName(TextStyle.FULL, Locale.getDefault()) + if (on) ", " + getString(R.string.clk_on) else ""
+                contentDescription = DayOfWeek.of(d).getDisplayName(TextStyle.FULL, Locale.getDefault())
+                isSelected = on
                 setOnClickListener {
                     alarm = alarm.copy(days = if (on) alarm.days - d else alarm.days + d, date = "")
                     draw()
                 }
-            }, LinearLayout.LayoutParams(0, dp(46), 1f).apply { if (d > 1) marginStart = dp(6) })
+            }, LinearLayout.LayoutParams(0, dp(48), 1f).apply { if (days.childCount > 0) marginStart = dp(6) })
         }
         col.addView(days)
         val quick = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
@@ -205,7 +206,7 @@ class AlarmEditActivity : ClockBaseActivity() {
                 val bg = if (on) soft else page
                 setTextColor(PlentyTheme.readableAccent(accent, bg, true))
                 background = ripple(bg, 16)
-                minHeight = dp(40)
+                minHeight = dp(48)
                 setPadding(dp(12), 0, dp(12), 0)
                 isClickable = true
                 setOnClickListener { alarm = alarm.copy(days = set, date = ""); draw() }
@@ -235,6 +236,10 @@ class AlarmEditActivity : ClockBaseActivity() {
             chooseDefault(getString(R.string.clk_readout), getString(R.string.clk_readout_alarm_info), alarm.readout, if (prefs.readout && wake) "on" else "off", ::onOffName) { alarm = alarm.copy(readout = it); draw() }
         })
         if (HomeAssistant.lightsReady(this)) wakeBox.addView(toggle(getString(R.string.clk_wake_lights), alarm.lights, getString(R.string.clk_wake_lights_info, prefs.haLead)) { alarm = alarm.copy(lights = it); draw() })
+        // a Home Assistant scene as it rings ("Wake up"): offered once Home Assistant is set up or there's a server to ask
+        if (alarm.scene.isNotEmpty() || prefs.ha != "off" || org.plentysoftware.connect.Connect.client(this).isJoined) {
+            wakeBox.addView(row(getString(R.string.clk_ha_scene), alarm.sceneName.ifBlank { alarm.scene }.ifBlank { getString(R.string.clk_none) }) { chooseScene() })
+        }
         col.addView(wakeBox)
 
         // more: groups, holidays, a set date
@@ -314,7 +319,7 @@ class AlarmEditActivity : ClockBaseActivity() {
             setTypeface(typeface, Typeface.BOLD)
             setTextColor(PlentyTheme.readableAccent(accent, soft, true))
             background = ripple(soft, 22)
-            minHeight = dp(44)
+            minHeight = dp(48)
             minWidth = dp(96)
             contentDescription = getString(desc)
             isClickable = true
@@ -334,7 +339,7 @@ class AlarmEditActivity : ClockBaseActivity() {
                 val c = PlentyTheme.readableAccent(Sleep.colour(Sleep.zone(sleep)), card, true)
                 setTextColor(c)
                 background = ripple(PlentyTheme.mix(card, c, 0.14f), 18)
-                minHeight = dp(44)
+                minHeight = dp(48)
                 gravity = Gravity.CENTER
                 setPadding(dp(14), 0, dp(14), 0)
                 isClickable = true
@@ -383,35 +388,86 @@ class AlarmEditActivity : ClockBaseActivity() {
     private fun chooseDefault(title: String, info: String?, current: String, settings: String, name: (String) -> String, set: (String) -> Unit) {
         val options = listOf(ClockStore.DEFAULT, "on", "off")
         PlentyDialogs.choose(this, title, info, options.map { o ->
-            PlentyChoice((if (o == current) "✓ " else "") + if (o == ClockStore.DEFAULT) getString(R.string.clk_settings_default, name(settings)) else name(o)) { set(o) }
-        })
+            PlentyChoice(if (o == ClockStore.DEFAULT) getString(R.string.clk_settings_default, name(settings)) else name(o)) { set(o) }
+        }, picked = options.indexOf(current))
     }
 
     private fun chooseChallenge() {
         val options = listOf(ClockStore.DEFAULT, "type", "shake", "off")
         PlentyDialogs.choose(this, getString(R.string.clk_challenge), getString(R.string.clk_challenge_info), options.map { o ->
             val name = if (o == ClockStore.DEFAULT) getString(R.string.clk_settings_default, challengeName(prefs.challenge)) else challengeName(o)
-            PlentyChoice((if (o == alarm.challenge) "✓ " else "") + name, if (o == "type") getString(R.string.clk_recommended) else null) { alarm = alarm.copy(challenge = o); draw() }
-        })
+            PlentyChoice(name, if (o == "type") getString(R.string.clk_recommended) else null) { alarm = alarm.copy(challenge = o); draw() }
+        }, picked = options.indexOf(alarm.challenge))
     }
 
     private fun choosePattern() {
         val options = listOf("") + Vibes.ALL
         PlentyDialogs.choose(this, getString(R.string.clk_vibration_pattern), null, options.map { o ->
             val name = if (o.isEmpty()) getString(R.string.clk_settings_default, Vibes.name(this, prefs.pattern)) else Vibes.name(this, o)
-            PlentyChoice((if (o == alarm.pattern) "✓ " else "") + name) {
+            PlentyChoice(name) {
                 alarm = alarm.copy(pattern = o)
                 Vibes.sample(this, o.ifEmpty { prefs.pattern })
                 draw()
             }
-        })
+        }, picked = options.indexOf(alarm.pattern))
+    }
+
+    /**
+     * "Start a Home Assistant scene": the scenes (and lights, scripts, switches) an admin ticked in Plenty Connect, by
+     * name, or the ones on your own Home Assistant when Clock connects to it directly. None ticked yet: it says who
+     * can tick them. Connecting directly (your own address and token) is always there at the end.
+     */
+    private fun chooseScene() {
+        val joined = org.plentysoftware.connect.Connect.client(this).isJoined
+        val way = when {
+            prefs.ha != "off" -> prefs.ha
+            joined -> "server"
+            else -> null
+        }
+        val direct = PlentyChoice(getString(R.string.clk_ha_scene_direct), getString(R.string.clk_ha_scene_direct_info)) {
+            org.plentysoftware.settings.PlentySettingsScreen.open(this, ClockSettingsActivity::class.java, ClockSettingsActivity.HA)
+        }
+        val none = PlentyChoice(getString(R.string.clk_none)) { alarm = alarm.copy(scene = "", sceneName = ""); draw() }
+        if (way == null) {
+            PlentyDialogs.choose(this, getString(R.string.clk_ha_scene), getString(R.string.clk_ha_scene_none_set_up), listOf(none, direct), picked = if (alarm.scene.isEmpty()) 0 else -1)
+            return
+        }
+        toast(R.string.clk_ha_testing)
+        org.fossify.commons.helpers.ensureBackgroundThread {
+            val result = try { Result.success(HomeAssistant.entities(applicationContext, way)) } catch (e: Exception) { Result.failure(e) }
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                val list = result.getOrNull()
+                when {
+                    list == null -> PlentyDialogs.choose(this, getString(R.string.clk_ha_scene), result.exceptionOrNull()?.message ?: getString(R.string.clk_ha_failed),
+                        listOf(none, direct), picked = if (alarm.scene.isEmpty()) 0 else -1)
+                    list.isEmpty() -> PlentyDialogs.choose(this, getString(R.string.clk_ha_scene),
+                        getString(if (way == "server") R.string.clk_ha_ask_admin else R.string.clk_ha_none_found),
+                        listOf(none) + if (way == "server") listOf(direct) else emptyList(), picked = if (alarm.scene.isEmpty()) 0 else -1)
+                    else -> {
+                        // scenes first (what an admin is asked to set up), then lights, scripts and switches
+                        val sorted = list.sortedWith(compareBy({ if (it.domain == "scene") 0 else 1 }, { HomeAssistant.DOMAINS.indexOf(it.domain) }, { it.name.lowercase() }))
+                        val choices = listOf(none) + sorted.map { e ->
+                            PlentyChoice(e.name, HomeAssistant.kindName(this, e.domain)) {
+                                alarm = alarm.copy(scene = e.id, sceneName = e.name.take(ClockStore.MAX_LABEL))
+                                // Home Assistant was off here: it's on now, through Plenty Connect (how the list came)
+                                if (prefs.ha == "off") prefs.ha = way
+                                draw()
+                            }
+                        } + if (way == "server") listOf(direct) else emptyList()
+                        val at = if (alarm.scene.isEmpty()) 0 else sorted.indexOfFirst { it.id == alarm.scene }.let { if (it < 0) -1 else it + 1 }
+                        PlentyDialogs.choose(this, getString(R.string.clk_ha_scene), getString(R.string.clk_ha_scene_info), choices, picked = at)
+                    }
+                }
+            }
+        }
     }
 
     private fun chooseGroup() {
         val groups = store.groups()
         val choices = ArrayList<PlentyChoice>()
-        choices.add(PlentyChoice((if (alarm.group.isEmpty()) "✓ " else "") + getString(R.string.clk_none)) { alarm = alarm.copy(group = ""); draw() })
-        groups.forEach { g -> choices.add(PlentyChoice((if (alarm.group == g.id) "✓ " else "") + g.name, if (!g.on) getString(R.string.clk_group_is_off) else null) { alarm = alarm.copy(group = g.id); draw() }) }
+        choices.add(PlentyChoice(getString(R.string.clk_none)) { alarm = alarm.copy(group = ""); draw() })
+        groups.forEach { g -> choices.add(PlentyChoice(g.name, if (!g.on) getString(R.string.clk_group_is_off) else null) { alarm = alarm.copy(group = g.id); draw() }) }
         choices.add(PlentyChoice(getString(R.string.clk_new_group)) {
             org.plentysoftware.ui.PlentyDialogs.ask(this, getString(R.string.clk_new_group), getString(R.string.clk_group_hint)) { name ->
                 val n = name.trim().take(40)
@@ -422,7 +478,8 @@ class AlarmEditActivity : ClockBaseActivity() {
                 }
             }
         })
-        PlentyDialogs.choose(this, getString(R.string.clk_group), getString(R.string.clk_group_info), choices)
+        PlentyDialogs.choose(this, getString(R.string.clk_group), getString(R.string.clk_group_info), choices,
+            picked = if (alarm.group.isEmpty()) 0 else groups.indexOfFirst { it.id == alarm.group }.let { if (it < 0) -1 else it + 1 })
     }
 
     private fun pickDate() {
@@ -458,7 +515,7 @@ class AlarmEditActivity : ClockBaseActivity() {
         val picker = android.app.TimePickerDialog(this, getTimePickerDialogTheme(), { _, h, m ->
             alarm = alarm.copy(hour = h, minute = m)
             draw()
-        }, alarm.hour, alarm.minute, DateFormat.is24HourFormat(this))
+        }, alarm.hour, alarm.minute, ClockFormat.is24(this))
         picker.show()
         val accent = PlentyTheme.textAccent(this)
         listOf(android.content.DialogInterface.BUTTON_POSITIVE, android.content.DialogInterface.BUTTON_NEGATIVE).forEach {
@@ -467,11 +524,29 @@ class AlarmEditActivity : ClockBaseActivity() {
     }
 
     private fun askLabel() {
-        val field = EditText(this).apply { setText(alarm.label); setSingleLine(); hint = getString(R.string.clk_label_hint); setTextColor(ink); setHintTextColor(muted) }
+        val field = EditText(this).apply {
+            setText(alarm.label)
+            setSingleLine()
+            hint = getString(R.string.clk_label_hint)
+            contentDescription = getString(R.string.clk_label)
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+            imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_DONE
+            minHeight = dp(52)
+            filters = arrayOf(android.text.InputFilter.LengthFilter(60))
+            setTextColor(ink)
+            PlentyUi.readableHint(this)
+        }
         val box = android.widget.FrameLayout(this).apply { setPadding(dp(20), dp(8), dp(20), 0); addView(field) }
-        AlertDialog.Builder(this).setTitle(R.string.clk_label).setView(box)
-            .setPositiveButton(R.string.clk_save) { _, _ -> alarm = alarm.copy(label = field.text.toString().trim().take(60)); draw() }
-            .setNegativeButton(android.R.string.cancel, null).showPlenty(this)
+        var dialog: AlertDialog? = null
+        val save = { alarm = alarm.copy(label = field.text.toString().trim().take(60)); draw() }
+        field.setOnEditorActionListener { _, action, _ ->
+            if (action == android.view.inputmethod.EditorInfo.IME_ACTION_DONE) { save(); dialog?.dismiss(); true } else false
+        }
+        dialog = org.plentysoftware.ui.PlentyAlertBuilder(this).setTitle(R.string.clk_label).setView(box)
+            .setPositiveButton(R.string.clk_save) { _, _ -> save() }
+            .setNegativeButton(android.R.string.cancel, null).show()
+        field.requestFocus()
+        dialog?.window?.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE or android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
     }
 
     private fun chooseSound() {
@@ -500,10 +575,9 @@ class AlarmEditActivity : ClockBaseActivity() {
 
     private fun chooseSnooze() {
         val options = listOf(0) + listOf(5, 10, 15, 20, 30)
-        val names = options.map { if (it == 0) getString(R.string.clk_snooze_default, prefs.snoozeMinutes) else getString(R.string.clk_min, it) }
-        AlertDialog.Builder(this).setTitle(R.string.clk_snooze_length)
-            .setSingleChoiceItems(names.toTypedArray(), options.indexOf(alarm.snooze).coerceAtLeast(0)) { d, i -> alarm = alarm.copy(snooze = options[i]); d.dismiss(); draw() }
-            .showPlenty(this)
+        PlentyDialogs.choose(this, getString(R.string.clk_snooze_length), null, options.map { o ->
+            PlentyChoice(if (o == 0) getString(R.string.clk_snooze_default, prefs.snoozeMinutes) else getString(R.string.clk_min, o)) { alarm = alarm.copy(snooze = o); draw() }
+        }, picked = options.indexOf(alarm.snooze).coerceAtLeast(0))
     }
 
     private fun save() {

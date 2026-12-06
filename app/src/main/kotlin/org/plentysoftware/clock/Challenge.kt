@@ -79,7 +79,9 @@ object Challenge {
             val field = EditText(a).apply {
                 hint = a.getString(R.string.clk_challenge_hint)
                 setTextColor(PlentyTheme.onColor(PlentyTheme.mix(bar, on, 0.12f)))
-                setHintTextColor(PlentyTheme.mix(on, bar, 0.45f))
+                // hint words that read at 4.5:1 on the field's own colour
+                setHintTextColor(PlentyTheme.readableHint(PlentyTheme.onColor(PlentyTheme.mix(bar, on, 0.12f)), PlentyTheme.mix(bar, on, 0.12f)))
+                contentDescription = a.getString(R.string.clk_challenge_hint)
                 textSize = if (big) 26f else 22f
                 gravity = Gravity.CENTER
                 isSingleLine = true

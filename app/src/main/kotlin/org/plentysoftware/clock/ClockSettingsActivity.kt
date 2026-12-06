@@ -8,13 +8,14 @@ import android.os.Build
 import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContracts
 import org.plentysoftware.settings.ConnectPage
+import org.plentysoftware.settings.PlentyPermissions
 import org.plentysoftware.settings.PlentySettingsScreen
 import org.plentysoftware.settings.SettingsPage
 import org.plentysoftware.settings.SettingsRow
 import org.plentysoftware.settings.SettingsSection
 import org.plentysoftware.settings.SharedPages
+import org.fossify.commons.extensions.getProperTextColor
 import org.fossify.commons.extensions.toast
-import org.plentysoftware.ui.showPlenty
 import org.plentysoftware.ui.choose
 import org.plentysoftware.ui.ask
 
@@ -86,8 +87,6 @@ class ClockSettingsActivity : ClockBaseActivity() {
         WORLD -> world()
         BEDSIDE -> bedside()
         HA -> homeAssistant()
-        PERMISSIONS -> permissions()
-        ABOUT -> about()
         ConnectPage.ID -> ConnectPage.page(
             activity = this,
             kinds = listOf(ClockSync.ALARMS to s(R.string.clk_sync_kind)),
@@ -114,17 +113,29 @@ class ClockSettingsActivity : ClockBaseActivity() {
             appSections = listOf(
                 SettingsSection(
                     s(R.string.clk_section_clock), listOf(
-                        SettingsRow.Page(s(R.string.clk_alarms), R.drawable.clk_ic_alarm, ALARMS, summary = { getString(R.string.clk_snooze_short, prefs.snoozeMinutes) }),
+                        SettingsRow.Page(s(R.string.clk_alarms), R.drawable.clk_ic_alarm, ALARMS),
                         SettingsRow.Page(s(R.string.clk_ringing), R.drawable.clk_ic_bell, RINGING),
                         SettingsRow.Page(s(R.string.clk_section_waking), R.drawable.clk_ic_sun, WAKING),
                         SettingsRow.Page(s(R.string.clk_timer_and_stopwatch), R.drawable.clk_ic_timer, TIMERS),
                         SettingsRow.Page(s(R.string.clk_world), R.drawable.clk_ic_world, WORLD),
-                        SettingsRow.Page(s(R.string.clk_bedside), R.drawable.clk_ic_moon, BEDSIDE),
-                        SettingsRow.Page(s(R.string.clk_home_assistant), R.drawable.clk_ic_home, HA, summary = { haSummary() }),
-                        // until Permissions is its own section in every Plenty app (on the Plenty Connect list)
-                        SettingsRow.Page(s(R.string.clk_permissions), R.drawable.clk_ic_shield, PERMISSIONS, summary = { permissionsSummary() }),
+                        SettingsRow.Page(s(R.string.clk_nightstand), R.drawable.clk_ic_moon, BEDSIDE),
+                        SettingsRow.Page(s(R.string.clk_home_assistant), R.drawable.clk_ic_home, HA),
                     )
                 ),
+            ),
+            // what makes alarms ring properly first, then calendar access (only for the extras that use it)
+            permissions = listOf(
+                PlentyPermissions.notifications(this),
+                PlentyPermissions.fullScreen(this),
+                PlentyPermissions.exactAlarms(this),
+                PlentyPermissions.battery(this),
+                PlentyPermissions.runtime(this, PlentyPermissions.CALENDAR, listOf(android.Manifest.permission.READ_CALENDAR), s(R.string.clk_perm_calendar), s(R.string.clk_perm_calendar_info)),
+            ),
+            permissionRows = listOf(SettingsRow.Note(s(R.string.clk_perm_note))),
+            about = SharedPages.AboutInfo(
+                sourceUrl = REPO,
+                whatsNewUrl = "$REPO/releases",
+                credits = listOf(s(R.string.clk_credit_open_meteo) + " (CC BY 4.0)" to "https://open-meteo.com", s(R.string.clk_credits_sounds) to null),
             ),
             notificationRows = listOf(
                 SettingsRow.Choice(
@@ -138,55 +149,9 @@ class ClockSettingsActivity : ClockBaseActivity() {
                     get = { prefs.bedtimeLead }, set = { prefs.bedtimeLead = it; Alarms.schedule(this) },
                 ),
             ),
-            helpUrl = "$REPO#readme",
-            aboutPage = ABOUT,
+            helpUrl = "$REPO#help",
         )
     }
-
-    private fun allowedText(ok: Boolean) = s(if (ok) R.string.clk_allowed else R.string.clk_not_allowed)
-
-    private fun fullScreenOk() = Build.VERSION.SDK_INT < 34 || getSystemService(android.app.NotificationManager::class.java).canUseFullScreenIntent()
-    private fun exactOk() = Build.VERSION.SDK_INT < 31 || getSystemService(android.app.AlarmManager::class.java).canScheduleExactAlarms()
-    private fun notificationsOk() = Build.VERSION.SDK_INT < 33 || checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) == android.content.pm.PackageManager.PERMISSION_GRANTED
-    private fun batteryOk() = getSystemService(android.os.PowerManager::class.java)?.isIgnoringBatteryOptimizations(packageName) == true
-
-    private fun permissionsSummary(): String {
-        val missing = listOf(notificationsOk(), fullScreenOk(), exactOk()).count { !it }
-        return if (missing == 0) s(R.string.clk_all_allowed) else resources.getQuantityString(R.plurals.clk_need_allowing, missing, missing)
-    }
-
-    /**
-     * Permissions: what Android lets Clock do, each with whether it's allowed and a tap to change it. The first three
-     * are what make alarms ring properly; calendar access is only for the extras that use it.
-     */
-    private fun permissions() = SettingsPage(
-        PERMISSIONS, s(R.string.clk_permissions), R.drawable.clk_ic_shield, s(R.string.clk_permissions_desc), listOf(
-            SettingsSection(
-                s(R.string.clk_make_sure), listOf(
-                    SettingsRow.Action(s(R.string.clk_perm_notifications), s(R.string.clk_perm_notifications_info), value = { allowedText(notificationsOk()) }) { a ->
-                        open(a, Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, packageName))
-                    },
-                    SettingsRow.Action(s(R.string.clk_full_screen), s(R.string.clk_full_screen_info), value = { allowedText(fullScreenOk()) }) { a ->
-                        if (Build.VERSION.SDK_INT >= 34) open(a, Intent(android.provider.Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, Uri.parse("package:$packageName")))
-                    },
-                    SettingsRow.Action(s(R.string.clk_exact_alarms), s(R.string.clk_exact_alarms_info), value = { allowedText(exactOk()) }) { a ->
-                        if (Build.VERSION.SDK_INT >= 31) open(a, Intent(android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:$packageName")))
-                    },
-                    SettingsRow.Action(s(R.string.clk_battery), s(R.string.clk_battery_info), value = { s(if (batteryOk()) R.string.clk_unrestricted else R.string.clk_optimised) }) { a ->
-                        open(a, Intent(android.provider.Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
-                    },
-                )
-            ),
-            SettingsSection(
-                s(R.string.clk_for_extras), listOf(
-                    SettingsRow.Action(s(R.string.clk_perm_calendar), s(R.string.clk_perm_calendar_info), value = { allowedText(NextEvent.allowed(this)) }) { a ->
-                        open(a, Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
-                    },
-                    SettingsRow.Note(s(R.string.clk_perm_note)),
-                )
-            ),
-        )
-    )
 
     private fun alarms() = SettingsPage(
         ALARMS, s(R.string.clk_alarms), R.drawable.clk_ic_alarm, s(R.string.clk_alarms_desc), listOf(
@@ -270,13 +235,14 @@ class ClockSettingsActivity : ClockBaseActivity() {
             prefs.holidaysName = ""
             afterHolidays()
         }) + cals.map { c ->
-            org.plentysoftware.ui.PlentyChoice((if (c.id == prefs.holidaysCalendar) "✓ " else "") + c.name, c.account.ifBlank { null }) {
+            org.plentysoftware.ui.PlentyChoice(c.name, c.account.ifBlank { null }) {
                 prefs.holidaysCalendar = c.id
                 prefs.holidaysName = c.name
                 afterHolidays()
             }
         }
-        org.plentysoftware.ui.PlentyDialogs.choose(this, s(R.string.clk_holidays_calendar), if (cals.isEmpty()) s(R.string.clk_holidays_none_found) else s(R.string.clk_holidays_pick), choices)
+        val at = if (prefs.holidaysCalendar < 0) 0 else cals.indexOfFirst { it.id == prefs.holidaysCalendar }.let { if (it < 0) -1 else it + 1 }
+        org.plentysoftware.ui.PlentyDialogs.choose(this, s(R.string.clk_holidays_calendar), if (cals.isEmpty()) s(R.string.clk_holidays_none_found) else s(R.string.clk_holidays_pick), choices, picked = at)
     }
 
     private fun afterHolidays() {
@@ -458,23 +424,19 @@ class ClockSettingsActivity : ClockBaseActivity() {
                     screen.draw()
                 }) + voices.take(40).map { v ->
                     val quality = s(if (v.quality >= android.speech.tts.Voice.QUALITY_VERY_HIGH) R.string.clk_voice_natural else if (v.quality >= android.speech.tts.Voice.QUALITY_HIGH) R.string.clk_voice_good else R.string.clk_voice_basic)
-                    org.plentysoftware.ui.PlentyChoice((if (v.name == prefs.readoutVoice) "✓ " else "") + v.name, quality + " · " + v.locale.displayCountry + if (v.isNetworkConnectionRequired) " · " + s(R.string.clk_voice_online) else "") {
+                    org.plentysoftware.ui.PlentyChoice(v.name, quality + " · " + v.locale.displayCountry + if (v.isNetworkConnectionRequired) " · " + s(R.string.clk_voice_online) else "") {
                         prefs.readoutVoice = v.name
                         screen.draw()
                         try { startService(Intent(this, ReadoutService::class.java).putExtra("sample", true)) } catch (_: Exception) {}
                     }
                 }
-                org.plentysoftware.ui.PlentyDialogs.choose(this, s(R.string.clk_readout_voice), if (voices.isEmpty()) s(R.string.clk_voice_none) else s(R.string.clk_readout_voice_info), choices)
+                val shown = voices.take(40)
+                val at = if (prefs.readoutVoice.isEmpty()) 0 else shown.indexOfFirst { it.name == prefs.readoutVoice }.let { if (it < 0) -1 else it + 1 }
+                org.plentysoftware.ui.PlentyDialogs.choose(this, s(R.string.clk_readout_voice), if (voices.isEmpty()) s(R.string.clk_voice_none) else s(R.string.clk_readout_voice_info), choices, picked = at)
                 t.shutdown()
             }
         }
     }
-
-    private fun haSummary() = s(when (prefs.ha) {
-        "server" -> R.string.clk_ha_via_server
-        "direct" -> R.string.clk_ha_direct
-        else -> R.string.clk_off
-    })
 
     private fun homeAssistant() = SettingsPage(
         HA, s(R.string.clk_home_assistant), R.drawable.clk_ic_home, s(R.string.clk_ha_desc), listOf(
@@ -486,8 +448,14 @@ class ClockSettingsActivity : ClockBaseActivity() {
                         get = { prefs.ha }, set = { prefs.ha = it; Alarms.schedule(this) },
                     ),
                     SettingsRow.Action(s(R.string.clk_ha_address), s(R.string.clk_ha_address_info), value = { prefs.haUrl.ifBlank { s(R.string.clk_none) } }, visible = { prefs.ha == "direct" }) {
-                        org.plentysoftware.ui.PlentyDialogs.ask(this, s(R.string.clk_ha_address), "http://homeassistant.local:8123", prefs.haUrl) { v ->
-                            prefs.haUrl = v.trim().trimEnd('/')
+                        askAddress(prefs.haUrl) { v ->
+                            val url = v.trim().trimEnd('/')
+                            // https anywhere; plain http only to an address on your own network (checked again before each use)
+                            if (!org.plentysoftware.PlentyNet.safeToUse(url)) {
+                                toast(if (url.startsWith("http://") || url.startsWith("https://")) R.string.clk_ha_not_local else R.string.clk_ha_bad_address)
+                                return@askAddress
+                            }
+                            prefs.haUrl = url
                             screen.draw()
                         }
                     },
@@ -504,6 +472,11 @@ class ClockSettingsActivity : ClockBaseActivity() {
                             runOnUiThread { if (!isDestroyed) org.plentysoftware.ui.PlentyDialogs.show(this, s(R.string.clk_ha_test), problem ?: s(R.string.clk_ha_works), s(android.R.string.ok), {}) }
                         }
                     },
+                )
+            ),
+            SettingsSection(
+                s(R.string.clk_ha_scenes), listOf(
+                    SettingsRow.Note(s(R.string.clk_ha_scenes_note)),
                 )
             ),
             SettingsSection(
@@ -526,6 +499,42 @@ class ClockSettingsActivity : ClockBaseActivity() {
         )
     )
 
+    /** Home Assistant's address: a web address keyboard (no capitals, ".com" and "/" to hand), Done to save. */
+    private fun askAddress(current: String, done: (String) -> Unit) {
+        val dp = { v: Int -> org.plentysoftware.ui.PlentyUi.dp(this, v) }
+        val field = android.widget.EditText(this).apply {
+            hint = "http://homeassistant.local:8123"
+            contentDescription = s(R.string.clk_ha_address)
+            setText(current)
+            setSelection(current.length)
+            isSingleLine = true
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_URI
+            imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_DONE
+            minHeight = dp(52)
+            setTextColor(this@ClockSettingsActivity.getProperTextColor())
+            org.plentysoftware.ui.PlentyUi.readableHint(this)
+        }
+        val box = android.widget.LinearLayout(this).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            setPadding(dp(24), dp(4), dp(24), 0)
+            addView(field)
+            addView(org.plentysoftware.ui.PlentyUi.text(this@ClockSettingsActivity, s(R.string.clk_ha_address_note), 0.85f,
+                org.plentysoftware.theme.PlentyTheme.readableHint(field.currentTextColor, org.plentysoftware.ui.PlentyUi.cardColor(this@ClockSettingsActivity))).apply {
+                setPadding(0, dp(8), 0, 0)
+            })
+        }
+        var dialog: androidx.appcompat.app.AlertDialog? = null
+        val save = { field.text.toString().trim().takeIf { it.isNotEmpty() }?.let(done) }
+        field.setOnEditorActionListener { _, action, _ ->
+            if (action == android.view.inputmethod.EditorInfo.IME_ACTION_DONE) { save(); dialog?.dismiss(); true } else false
+        }
+        dialog = org.plentysoftware.ui.PlentyAlertBuilder(this).setTitle(s(R.string.clk_ha_address)).setView(box)
+            .setPositiveButton(R.string.clk_save) { _, _ -> save() }
+            .setNegativeButton(android.R.string.cancel, null).show()
+        field.requestFocus()
+        dialog?.window?.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE or android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
+    }
+
     private fun lightsSummary(): String {
         val n = prefs.haLights.split(',').count { it.isNotBlank() }
         return if (n == 0) s(R.string.clk_none) else resources.getQuantityString(R.plurals.clk_things, n, n)
@@ -542,18 +551,23 @@ class ClockSettingsActivity : ClockBaseActivity() {
                     org.plentysoftware.ui.PlentyDialogs.show(this, s(R.string.clk_wake_lights), result.exceptionOrNull()?.message ?: s(R.string.clk_ha_failed), s(android.R.string.ok), {})
                     return@runOnUiThread
                 }
+                if (list.isEmpty()) {
+                    org.plentysoftware.ui.PlentyDialogs.show(this, s(R.string.clk_wake_lights),
+                        s(if (prefs.ha == "server") R.string.clk_ha_ask_admin else R.string.clk_ha_none_found), s(android.R.string.ok), {})
+                    return@runOnUiThread
+                }
                 val chosen = prefs.haLights.split(',').map { it.trim() }.filter { it.isNotEmpty() }.toMutableSet()
-                val names = list.map { it.name + "  (" + it.domain + ")" }.toTypedArray()
+                val names = list.map { it.name + " · " + HomeAssistant.kindName(this, it.domain) }.toTypedArray()
                 val checked = list.map { it.id in chosen }.toBooleanArray()
-                androidx.appcompat.app.AlertDialog.Builder(this).setTitle(s(R.string.clk_wake_lights_which))
+                org.plentysoftware.ui.PlentyAlertBuilder(this).setTitle(s(R.string.clk_wake_lights_which))
                     .setMultiChoiceItems(names, checked) { _, i, on -> if (on) chosen.add(list[i].id) else chosen.remove(list[i].id) }
                     .setPositiveButton(R.string.clk_save) { _, _ ->
-                        prefs.haLights = chosen.joinToString(",")
+                        prefs.haLights = chosen.take(20).joinToString(",")
                         Alarms.schedule(this)
                         screen.draw()
                     }
                     .setNegativeButton(android.R.string.cancel, null)
-                    .showPlenty(this)
+                    .show()
             }
         }
     }
@@ -584,7 +598,7 @@ class ClockSettingsActivity : ClockBaseActivity() {
     )
 
     private fun bedside() = SettingsPage(
-        BEDSIDE, s(R.string.clk_bedside), R.drawable.clk_ic_moon, s(R.string.clk_bedside_desc), listOf(
+        BEDSIDE, s(R.string.clk_nightstand), R.drawable.clk_ic_moon, s(R.string.clk_nightstand_desc), listOf(
             SettingsSection(
                 s(R.string.clk_nightstand), listOf(
                     SettingsRow.Action(s(R.string.clk_nightstand_open), s(R.string.clk_nightstand_info), icon = R.drawable.clk_ic_moon) { a ->
@@ -602,9 +616,6 @@ class ClockSettingsActivity : ClockBaseActivity() {
                     },
                 )
             ),
-            SettingsSection(
-                s(R.string.clk_widgets_and_tiles), listOf(SettingsRow.Note(s(R.string.clk_widgets_note))),
-            ),
         )
     )
 
@@ -620,27 +631,6 @@ class ClockSettingsActivity : ClockBaseActivity() {
             toast(R.string.clk_no_sound_picker)
         }
     }
-
-    private fun about() = SettingsPage(
-        ABOUT, s(R.string.clk_about), org.fossify.commons.R.drawable.plenty_ic_about, s(R.string.clk_about_desc), listOf(
-            SettingsSection(
-                null, listOf(
-                    SettingsRow.Action(s(R.string.clk_version), value = { BuildConfig.VERSION_NAME + " (" + s(R.string.clk_testing) + ")" }) {},
-                    SettingsRow.Action(s(R.string.clk_whats_new), value = { "v" + BuildConfig.VERSION_NAME }) { open(it, "$REPO/releases/tag/v${BuildConfig.VERSION_NAME}") },
-                    SettingsRow.Action(s(R.string.clk_licence), value = { "GPL-3.0" }) { open(it, "$REPO/blob/main/LICENSE") },
-                    SettingsRow.Action(s(R.string.clk_source), value = { REPO.removePrefix("https://") }) { open(it, REPO) },
-                    SettingsRow.Action(s(R.string.clk_made_by), value = { "Plenty Software" }) { open(it, "https://apps.plentysoftware.org") },
-                )
-            ),
-            SettingsSection(
-                s(R.string.clk_credits), listOf(
-                    SettingsRow.Note(s(R.string.clk_credits_text)),
-                    SettingsRow.Action(s(R.string.clk_credit_open_meteo), value = { "CC BY 4.0" }) { open(it, "https://open-meteo.com") },
-                )
-            ),
-            SettingsSection(s(R.string.clk_privacy_title), listOf(SettingsRow.Note(s(R.string.clk_privacy)))),
-        )
-    )
 
     private fun open(activity: Activity, url: String) = open(activity, Intent(Intent.ACTION_VIEW, Uri.parse(url)))
 
@@ -660,8 +650,6 @@ class ClockSettingsActivity : ClockBaseActivity() {
         const val WORLD = "world"
         const val BEDSIDE = "bedside"
         const val HA = "home_assistant"
-        const val PERMISSIONS = "permissions"
-        const val ABOUT = "about"
         private const val REPO = "https://github.com/plentysoftware/plenty-clock"
     }
 }

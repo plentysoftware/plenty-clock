@@ -124,7 +124,7 @@ class SleepWheel(
         p.textAlign = Paint.Align.CENTER
         p.textSize = stroke * 0.42f
         p.color = muted
-        val is24 = android.text.format.DateFormat.is24HourFormat(context)
+        val is24 = ClockFormat.is24(context)
         for (h in listOf(0, 3, 6, 9, 12, 15, 18, 21)) {
             val a = angle(h * 60)
             val rr = r - stroke * 1.15f

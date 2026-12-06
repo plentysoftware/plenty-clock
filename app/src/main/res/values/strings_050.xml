@@ -12,7 +12,7 @@
     <string name="clk_options">Options</string>
     <string name="clk_recommended">Recommended</string>
     <string name="clk_settings_default">Settings (%s)</string>
-    <string name="clk_testing">testing</string>
+    <string name="clk_testing">beta</string>
     <string name="clk_until">Until</string>
     <string name="clk_saved">Saved</string>
     <string name="clk_couldnt_save">Couldn\'t save the file</string>

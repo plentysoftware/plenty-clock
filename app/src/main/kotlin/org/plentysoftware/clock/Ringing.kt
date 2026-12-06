@@ -24,7 +24,6 @@ import android.os.Looper
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
-import android.text.format.DateFormat
 import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
@@ -259,7 +258,7 @@ class RingService : Service() {
         val b = NotificationCompat.Builder(this, Ringing.CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(Ringing.title(this, kind, id))
-            .setContentText(if (kind == Ringing.ALARM) DateFormat.getTimeFormat(this).format(Date()) else getString(R.string.clk_timer_done))
+            .setContentText(if (kind == Ringing.ALARM) ClockFormat.time(this, Date()) else getString(R.string.clk_timer_done))
             .setCategory(if (kind == Ringing.ALARM) NotificationCompat.CATEGORY_ALARM else NotificationCompat.CATEGORY_ALARM)
             .setPriority(NotificationCompat.PRIORITY_MAX)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
@@ -486,7 +485,7 @@ object RingScreen {
             setTypeface(typeface, Typeface.BOLD)
         })
         words.addView(TextView(a).apply {
-            text = DateFormat.getTimeFormat(a).format(Date())
+            text = ClockFormat.time(a, Date())
             setTextColor(on)
             typeface = Typeface.create("sans-serif-light", Typeface.NORMAL)
             gravity = Gravity.CENTER
