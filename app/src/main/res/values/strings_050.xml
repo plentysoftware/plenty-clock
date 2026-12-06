@@ -117,8 +117,8 @@
     <string name="clk_ringing_desc">The ringing screen, and snoozing or stopping without looking.</string>
     <string name="clk_ringing_screen">The ringing screen</string>
     <string name="clk_stop_by">Stopping an alarm</string>
-    <string name="clk_stop_by_info">Slide to stop means a sleepy tap can\'t turn an alarm off by mistake (tap Snooze instead). Tap to stop is quicker.</string>
-    <string name="clk_stop_by_swipe">Slide to stop (recommended)</string>
+    <string name="clk_stop_by_info">Slide to stop (recommended) means a sleepy tap can\'t turn an alarm off by mistake (tap Snooze instead). Tap to stop is quicker.</string>
+    <string name="clk_stop_by_swipe">Slide to stop</string>
     <string name="clk_stop_by_tap">Tap to stop</string>
     <string name="clk_big_ringing">Big words and buttons</string>
     <string name="clk_big_ringing_info">Larger text and buttons on the ringing screen, easy to see without glasses.</string>
@@ -262,7 +262,7 @@
 
     <!-- Home Assistant -->
     <string name="clk_home_assistant">Home Assistant</string>
-    <string name="clk_ha_desc">Lights that come on slowly before you wake, and alarm events for your own automations.</string>
+    <string name="clk_ha_desc">Scenes when alarms ring, lights that come on slowly before you wake, and alarm events for your own automations.</string>
     <string name="clk_ha_connection">Connection</string>
     <string name="clk_ha_how">Connect through</string>
     <string name="clk_ha_how_info">Through Plenty Connect uses the Home Assistant your household server already has (nothing to set up here). Directly is for phones without a server: Home Assistant\'s address and a long-lived access token, kept sealed on this phone only.</string>

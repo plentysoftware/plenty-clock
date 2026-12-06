@@ -157,7 +157,7 @@ class ClockSettingsActivity : ClockBaseActivity() {
         ALARMS, s(R.string.clk_alarms), R.drawable.clk_ic_alarm, s(R.string.clk_alarms_desc), listOf(
             SettingsSection(
                 s(R.string.clk_when_it_rings), listOf(
-                    SettingsRow.Action(s(R.string.clk_sound), s(R.string.clk_sound_info), value = { prefs.alarmSoundName.ifBlank { s(R.string.clk_phone_sound) } }, icon = R.drawable.clk_ic_volume) {
+                    SettingsRow.Action(s(R.string.clk_sound), s(R.string.clk_sound_info), value = { prefs.alarmSoundName.ifBlank { s(R.string.clk_phone_sound) } }) {
                         picking = "alarm"
                         pick(RingtoneManager.TYPE_ALARM, prefs.alarmSound)
                     },
@@ -576,7 +576,7 @@ class ClockSettingsActivity : ClockBaseActivity() {
         TIMERS, s(R.string.clk_timer_and_stopwatch), R.drawable.clk_ic_timer, s(R.string.clk_timers_desc), listOf(
             SettingsSection(
                 null, listOf(
-                    SettingsRow.Action(s(R.string.clk_timer_sound), null, value = { prefs.timerSoundName.ifBlank { s(R.string.clk_phone_sound) } }, icon = R.drawable.clk_ic_volume) {
+                    SettingsRow.Action(s(R.string.clk_timer_sound), null, value = { prefs.timerSoundName.ifBlank { s(R.string.clk_phone_sound) } }) {
                         picking = "timer"
                         pick(RingtoneManager.TYPE_ALARM, prefs.timerSound)
                     },
