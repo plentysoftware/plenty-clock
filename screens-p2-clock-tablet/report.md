@@ -139,7 +139,7 @@ Settings > Alarms
 
 - Settings > Alarms: opened a new screen or dialog
 
-- Settings > Alarms > Sound, The phone's alarm sound: opened another app (com.google.android.soundpicker)
+- Settings > Alarms > Sound, Phone's sound: opened another app (com.google.android.soundpicker)
 
 ![Settings > Alarms > About Sound](shots/031-settings-alarms-about-sound.png)  
 Settings > Alarms > About Sound
