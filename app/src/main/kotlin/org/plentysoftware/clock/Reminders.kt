@@ -116,7 +116,7 @@ object Reminders {
     fun upcoming(c: Context, id: String, at: Long) {
         val a = ClockStore.get(c).alarm(id) ?: return
         channels(c)
-        val time = android.text.format.DateFormat.getTimeFormat(c).format(Date(at))
+        val time = ClockFormat.time(c, Date(at))
         val name = a.label.ifBlank { c.getString(R.string.clk_alarm) }
         val dismiss = PendingIntent.getBroadcast(
             c, (ACTION_DISMISS + id).hashCode(),
@@ -150,13 +150,12 @@ object Reminders {
     fun bedtime(c: Context, id: String, at: Long) {
         val a = ClockStore.get(c).alarm(id) ?: return
         channels(c)
-        val f = android.text.format.DateFormat.getTimeFormat(c)
         val bed = at - a.sleepMinutes * 60_000L
         val n = NotificationCompat.Builder(c, CHANNEL_BEDTIME)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(c.getString(R.string.clk_bedtime_title, f.format(Date(bed))))
-            .setContentText(c.getString(R.string.clk_bedtime_text, Sleep.hoursText(c, a.sleepMinutes), f.format(Date(at))))
-            .setStyle(NotificationCompat.BigTextStyle().bigText(c.getString(R.string.clk_bedtime_text, Sleep.hoursText(c, a.sleepMinutes), f.format(Date(at)))))
+            .setContentTitle(c.getString(R.string.clk_bedtime_title, ClockFormat.time(c, bed)))
+            .setContentText(c.getString(R.string.clk_bedtime_text, Sleep.hoursText(c, a.sleepMinutes), ClockFormat.time(c, at)))
+            .setStyle(NotificationCompat.BigTextStyle().bigText(c.getString(R.string.clk_bedtime_text, Sleep.hoursText(c, a.sleepMinutes), ClockFormat.time(c, at))))
             .setContentIntent(PendingIntent.getActivity(c, 6, Intent(c, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE))
             .setAutoCancel(true)
             .setTimeoutAfter(maxOf(60_000L, bed - System.currentTimeMillis() + 3600_000L))

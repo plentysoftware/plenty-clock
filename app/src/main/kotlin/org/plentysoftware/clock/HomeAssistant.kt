@@ -29,7 +29,11 @@ import javax.crypto.spec.GCMParameterSpec
  * address and token for the household), or, with no server, an address and a long-lived access token kept on this
  * phone (sealed with Android's key store, never in a settings file or sent anywhere else).
  *
+ * Through Plenty Connect (server 0.20.0, "ha-control" in its hello), Clock can only use the lights, scenes, scripts and
+ * switches an admin has ticked on the server's Home Assistant page, and only if the admin lets you use Home Assistant.
+ *
  * What Clock does with it:
+ * - A scene when an alarm rings: each alarm can start one ticked scene (or light, script, switch), like "Wake up".
  * - Wake-up lights: chosen lights come on slowly (or scenes and scripts run) a few minutes before an alarm.
  * - Events: each alarm that rings, snoozes or stops is sent to Home Assistant as a "plenty_clock_alarm" event, for
  *   your own automations (blinds up, the coffee machine on, the heater off).
@@ -45,6 +49,14 @@ object HomeAssistant {
 
     class Problem(message: String) : Exception(message)
 
+    /** What each kind of thing is called, for lists ("Scene", "Light"). */
+    fun kindName(c: Context, domain: String) = c.getString(when (domain) {
+        "scene" -> R.string.clk_ha_kind_scene
+        "light" -> R.string.clk_ha_kind_light
+        "script" -> R.string.clk_ha_kind_script
+        else -> R.string.clk_ha_kind_switch
+    })
+
     fun mode(c: Context) = ClockPrefs(c).ha
 
     /** Set up enough to use: joined to a server (mode "server"), or an address and token here (mode "direct"). */
@@ -59,33 +71,59 @@ object HomeAssistant {
     // ---------------------------------------------------------------- what can be turned on
 
     /** Lights, scenes, scripts and switches, by name. Over the network: not on the screen's thread. */
-    fun entities(c: Context): List<Entity> {
+    fun entities(c: Context, way: String = mode(c)): List<Entity> {
         val out = ArrayList<Entity>()
-        if (mode(c) == "server") {
+        if (way == "server") {
+            if (!Connect.client(c).isJoined) throw Problem(c.getString(R.string.clk_ha_no_server))
+            if (!serverHasIt(c)) throw Problem(c.getString(R.string.clk_ha_server_old))
             val r = server(c, "GET", "/api/v1/ha/entities?domains=" + DOMAINS.joinToString(","), null)
             r.jsonObject["entities"]?.jsonArray?.forEach { e ->
                 val o = e.jsonObject
-                val id = o["entity"]?.jsonPrimitive?.contentOrNull ?: return@forEach
-                out.add(Entity(id, o["name"]?.jsonPrimitive?.contentOrNull ?: id))
+                val id = o["entity"]?.jsonPrimitive?.contentOrNull?.takeIf { it.isNotEmpty() && ClockStore.okEntity(it) } ?: return@forEach
+                out.add(Entity(id, (o["name"]?.jsonPrimitive?.contentOrNull ?: id).take(ClockStore.MAX_LABEL)))
             }
         } else {
             val arr = JSONArray(direct(c, "GET", "/api/states", null))
             for (i in 0 until arr.length()) {
                 val o = arr.optJSONObject(i) ?: continue
                 val id = o.optString("entity_id")
-                if (id.substringBefore('.') !in DOMAINS) continue
+                if (id.substringBefore('.') !in DOMAINS || !ClockStore.okEntity(id)) continue
                 out.add(Entity(id, o.optJSONObject("attributes")?.optString("friendly_name")?.ifBlank { null } ?: id))
             }
         }
         return out.sortedWith(compareBy({ DOMAINS.indexOf(it.domain) }, { it.name.lowercase() }))
     }
 
-    /** Checks the connection: null if it works, or what's wrong. */
+    /**
+     * Checks the connection: null if it works, or what's wrong. Through Plenty Connect it also says when nothing has
+     * been ticked yet, as that's what an admin needs to do next.
+     */
     fun test(c: Context): String? = try {
-        entities(c)
-        null
+        // asked by hand: ask the server again too (it may have been updated since)
+        Token.prefs(c).edit().remove("features_at").apply()
+        val found = entities(c)
+        if (found.isEmpty() && mode(c) == "server") c.getString(R.string.clk_ha_none_ticked) else null
     } catch (e: Exception) {
         e.message ?: e.javaClass.simpleName
+    }
+
+    /**
+     * Whether this phone's Plenty Connect server has Home Assistant for apps (0.20.0 and later say "ha-control" in
+     * their hello's features; older ones don't, and answer 404). Asked at most every few hours. Not on the screen's thread.
+     */
+    fun serverHasIt(c: Context): Boolean {
+        val p = Token.prefs(c)
+        val at = p.getLong("features_at", 0)
+        if (System.currentTimeMillis() - at in 0 until 6 * 3600_000L) return p.getBoolean("ha_control", false)
+        val has = try {
+            val hello = Connect.client(c).hello()
+            (hello["features"] as? kotlinx.serialization.json.JsonArray)?.any { it.jsonPrimitive.contentOrNull == "ha-control" } == true
+        } catch (_: Exception) {
+            // offline: what it said last time (or, never asked, try it and let a 404 say)
+            return p.getBoolean("ha_control", at == 0L)
+        }
+        p.edit().putLong("features_at", System.currentTimeMillis()).putBoolean("ha_control", has).apply()
+        return has
     }
 
     // ---------------------------------------------------------------- doing things
@@ -107,6 +145,26 @@ object HomeAssistant {
         }
     }
 
+    /**
+     * The alarm's own scene (or light, script, switch), started as it rings. Away from the screen; a problem is let go
+     * (the alarm itself rings whatever happens).
+     */
+    fun alarmScene(c: Context, a: ClockStore.Alarm) {
+        val id = a.scene.takeIf { it.isNotEmpty() && ClockStore.okEntity(it) } ?: return
+        if (!ready(c)) return
+        val app = c.applicationContext
+        Thread {
+            try {
+                val domain = id.substringBefore('.')
+                val data = JSONObject().put("entity_id", id)
+                // a light: full brightness, quickly (wake-up lights fade in before the alarm instead)
+                if (domain == "light") data.put("brightness_pct", 100).put("transition", 2)
+                service(app, domain, "turn_on", data)
+            } catch (_: Exception) {
+            }
+        }.start()
+    }
+
     /** Tells Home Assistant an alarm [what] ("rang", "snoozed", "stopped"), if events are on. Away from the screen. */
     fun alarmEvent(c: Context, what: String, a: ClockStore.Alarm) {
         if (!ClockPrefs(c).haEvents || !ready(c)) return
@@ -116,7 +174,7 @@ object HomeAssistant {
                 val data = JSONObject()
                     .put("event", what)
                     .put("alarm_id", a.id)
-                    .put("label", a.label)
+                    .put("label", a.label.take(ClockStore.MAX_LABEL))
                     .put("time", "%02d:%02d".format(a.hour, a.minute))
                     .put("wake_up", a.type == ClockStore.WAKE)
                     .put("device", Build.MODEL)
@@ -153,16 +211,31 @@ object HomeAssistant {
         try {
             return client.call(method, path, body)
         } catch (e: ConnectClient.ConnectException) {
-            // an older server: it doesn't know these yet
-            if (e.status == 404) throw Problem(c.getString(R.string.clk_ha_server_old))
-            throw Problem(e.message ?: c.getString(R.string.clk_ha_failed))
+            throw Problem(serverProblem(c, e.status, e.code) ?: e.message ?: c.getString(R.string.clk_ha_failed))
+        } catch (e: Problem) {
+            throw e
+        } catch (e: Exception) {
+            throw Problem(c.getString(R.string.clk_ha_server_unreachable))
         }
+    }
+
+    /** What the server's answer means, in plain words (null: its own message says it best). */
+    fun serverProblem(c: Context, status: Int, code: String?): String? = when {
+        // an older server: it doesn't know these yet
+        status == 404 -> c.getString(R.string.clk_ha_server_old)
+        code == "ha-off" -> c.getString(R.string.clk_ha_off)
+        code == "ha-access" -> c.getString(R.string.clk_ha_no_access)
+        code == "not-allowed" -> c.getString(R.string.clk_ha_not_allowed)
+        status == 429 || code == "slow" -> c.getString(R.string.clk_ha_slow)
+        else -> null
     }
 
     private fun direct(c: Context, method: String, path: String, body: String?): String {
         val base = ClockPrefs(c).haUrl.trim().trimEnd('/')
         val token = Token.get(c) ?: throw Problem(c.getString(R.string.clk_ha_no_token))
         if (!base.startsWith("http://") && !base.startsWith("https://")) throw Problem(c.getString(R.string.clk_ha_bad_address))
+        // plain http only to your own network: the token would otherwise cross the internet unencrypted
+        if (!org.plentysoftware.PlentyNet.safeToConnect(base + path)) throw Problem(c.getString(R.string.clk_ha_not_local))
         val conn = (URL(base + path).openConnection() as HttpURLConnection).apply {
             requestMethod = method
             connectTimeout = 10_000
@@ -203,7 +276,7 @@ object HomeAssistant {
     /** The long-lived access token for "direct": sealed with a key only this app on this phone can use. */
     object Token {
         private const val ALIAS = "plenty_clock_ha"
-        private fun prefs(c: Context) = c.applicationContext.getSharedPreferences("plenty_clock_ha", Context.MODE_PRIVATE)
+        internal fun prefs(c: Context) = c.applicationContext.getSharedPreferences("plenty_clock_ha", Context.MODE_PRIVATE)
 
         private fun key(): SecretKey {
             val ks = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }

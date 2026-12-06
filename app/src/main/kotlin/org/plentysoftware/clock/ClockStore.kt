@@ -63,6 +63,10 @@ class ClockStore private constructor(private val app: Context?, private val file
         val lights: Boolean = true,
         /** The vibration pattern: "" for Settings', or one of [Vibes]. */
         val pattern: String = "",
+        /** A Home Assistant scene (or light, script, switch) started when it rings: its entity id, "" for none. */
+        val scene: String = "",
+        /** That scene's name, as Home Assistant calls it ("Wake up"). */
+        val sceneName: String = "",
         override val rev: Long = 0,
         override val dirty: Boolean = true,
         override val deleted: Boolean = false,
@@ -505,6 +509,9 @@ class ClockStore private constructor(private val app: Context?, private val file
             instance ?: context.applicationContext.let { ClockStore(it, File(it.filesDir, "clock.json")) }.also { instance = it }
         }
 
+        /** A Home Assistant light, scene, script or switch ("scene.wake_up"), or "" for none. */
+        fun okEntity(e: String) = e.isEmpty() || Regex("^(light|scene|script|switch)\\.[a-z0-9_]{1,200}$").matches(e)
+
         /** A date like 2026-12-19. */
         fun okDate(d: String) = try {
             d.isNotEmpty() && java.time.LocalDate.parse(d) != null
@@ -523,6 +530,7 @@ class ClockStore private constructor(private val app: Context?, private val file
                 .put("type", item.type).put("sleepMinutes", item.sleepMinutes).put("bedtime", item.bedtime).put("date", item.date)
                 .put("group", item.group).put("challenge", item.challenge).put("awake", item.awake).put("readout", item.readout)
                 .put("holidays", item.holidays).put("lights", item.lights).put("pattern", item.pattern)
+                .put("scene", item.scene).put("sceneName", item.sceneName)
             is TimerPreset -> JSONObject().put("kind", "timer").put("label", item.label).put("seconds", item.seconds)
                 .put("order", item.order).put("repeat", item.repeat).put("sound", item.sound).put("soundName", item.soundName)
             is City -> JSONObject().put("kind", "city").put("zone", item.zone).put("name", item.name).put("order", item.order)
@@ -561,6 +569,8 @@ class ClockStore private constructor(private val app: Context?, private val file
                         holidays = o.optBoolean("holidays", false),
                         lights = o.optBoolean("lights", true),
                         pattern = o.optString("pattern").takeIf { it.isEmpty() || it in Vibes.ALL } ?: "",
+                        scene = o.optString("scene").takeIf { okEntity(it) } ?: "",
+                        sceneName = if (okEntity(o.optString("scene"))) o.optString("sceneName").take(MAX_LABEL) else "",
                         rev = rev, dirty = dirty, deleted = deleted,
                     )
                 }
@@ -757,5 +767,60 @@ class ClockPrefs(context: Context) {
     companion object {
         /** Settings that stay on this phone: never sent to your other phones (see ClockSettingsSync). */
         val THIS_PHONE = setOf("tab", "ha_address", "alarm_sound", "alarm_sound_name", "timer_sound", "timer_sound_name", "holidays_calendar", "holidays_name")
+
+        /** Clock's whole-number settings and the values they may have (settings from another phone or a file are kept in these). */
+        val INTS: Map<String, IntRange> = mapOf(
+            "snooze" to 1..60, "silence_after" to 0..60, "snooze_limit" to 0..10, "shakes" to 5..200, "awake_minutes" to 1..30,
+            "readout_speed" to 50..200, "bedtime_lead" to 0..120, "upcoming" to 0..1440, "interval_work" to 5..3600,
+            "interval_rest" to 0..3600, "interval_rounds" to 1..99, "night_bright" to 1..100, "ha_lead" to 1..120,
+        )
+
+        /** Clock's on/off settings. */
+        val BOOLS = setOf(
+            "louder", "next_event", "seconds", "home_city", "big_ringing", "snooze_shorter", "awake_check", "readout", "readout_date",
+            "readout_weather", "readout_events", "readout_todos", "readout_quote", "readout_alarms", "keep_screen_on", "night_red",
+            "night_seconds", "ha_events",
+        )
+
+        private fun plain(max: Int) = { v: String -> v.length <= max && v.none { it.code < 0x20 } }
+        private fun number(range: ClosedFloatingPointRange<Double>) = { v: String -> v.isEmpty() || v.toDoubleOrNull()?.let { it in range } == true }
+
+        /**
+         * Clock's text settings and the values each may have: only these are taken from another phone, a settings file
+         * or a backup ([org.plentysoftware.settings.PlentySettingsRules.appTextRules] too), so nothing odd can be put in.
+         */
+        val TEXTS: Map<String, (String) -> Boolean> = mapOf(
+            "volume_buttons" to { v -> v in setOf("snooze", "stop", "volume") },
+            "stop_by" to { v -> v in setOf("swipe", "tap") },
+            "flip" to { v -> v in setOf("off", "snooze", "stop") },
+            "shake" to { v -> v in setOf("off", "snooze") },
+            "pattern" to { v -> v in Vibes.ALL },
+            "challenge" to { v -> v in setOf("off", "type", "shake") },
+            "ha" to { v -> v in setOf("off", "server", "direct") },
+            "tab" to { v -> v in setOf("alarms", "world", "timer", "stopwatch") },
+            "paused_until" to { v -> v.isEmpty() || ClockStore.okDate(v) },
+            "weather_lat" to number(-90.0..90.0),
+            "weather_lon" to number(-180.0..180.0),
+            "ha_lights" to { v -> v.split(',').filter { it.isNotBlank() }.let { l -> l.size <= 20 && l.all { ClockStore.okEntity(it.trim()) } } },
+            "readout_voice" to plain(200),
+            "readout_name" to plain(40),
+            "weather_place" to plain(200),
+            "alarm_sound" to { v -> ClockStore.safeSound(v) == v },
+            "timer_sound" to { v -> ClockStore.safeSound(v) == v && !WakeMusic.isMusic(v) },
+            "alarm_sound_name" to plain(ClockStore.MAX_LABEL),
+            "timer_sound_name" to plain(ClockStore.MAX_LABEL),
+            "holidays_name" to plain(200),
+        )
+
+        /**
+         * A setting from somewhere else (another phone, a file), as Clock can use it: a known key with the right kind of
+         * value, in range; null for anything else.
+         */
+        fun accept(key: String, value: Any?): Any? = when {
+            key in BOOLS -> value as? Boolean
+            key in INTS -> (value as? Number)?.toLong()?.let { n -> INTS.getValue(key).let { r -> n.coerceIn(r.first.toLong(), r.last.toLong()).toInt() } }
+            key in TEXTS -> (value as? String)?.takeIf { v -> try { TEXTS.getValue(key)(v) } catch (_: Exception) { false } }
+            else -> null
+        }
     }
 }

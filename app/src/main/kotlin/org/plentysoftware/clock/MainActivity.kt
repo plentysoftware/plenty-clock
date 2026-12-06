@@ -36,7 +36,6 @@ import org.plentysoftware.ui.PlentyChoice
 import org.plentysoftware.ui.choose
 import org.plentysoftware.ui.PlentyTopBar
 import org.plentysoftware.ui.PlentyUi
-import org.plentysoftware.ui.showPlenty
 import org.fossify.commons.activities.BaseSimpleActivity
 import org.fossify.commons.extensions.getProperBackgroundColor
 import org.fossify.commons.extensions.getDatePickerDialogTheme
@@ -87,7 +86,7 @@ abstract class ClockBaseActivity : BaseSimpleActivity() {
 
     /** "5:30" with a small "am", or "17:30" on a 24-hour phone. */
     fun timeText(hour: Int, minute: Int, small: Float = 0.45f): CharSequence {
-        if (DateFormat.is24HourFormat(this)) return "%d:%02d".format(hour, minute)
+        if (ClockFormat.is24(this)) return "%d:%02d".format(hour, minute)
         val h = if (hour % 12 == 0) 12 else hour % 12
         val ap = if (hour < 12) getString(R.string.clk_am) else getString(R.string.clk_pm)
         val s = SpannableString("%d:%02d %s".format(h, minute, ap))
@@ -184,10 +183,11 @@ class MainActivity : ClockBaseActivity() {
                 bottom.select(STOPWATCH)
             }
             "timer" -> {
+                // a shortcut's timer (any app can send this screen an intent: only a sensible length and name are taken)
                 val secs = i.getIntExtra("seconds", 0)
-                if (secs > 0) {
+                if (secs in 1..100 * 3600) {
                     askNotifications()
-                    Timers.start(this, secs, i.getStringExtra("label").orEmpty())
+                    Timers.start(this, secs, i.getStringExtra("label").orEmpty().take(ClockStore.MAX_LABEL))
                 }
                 tab = TIMER
                 bottom.select(TIMER)
@@ -422,9 +422,10 @@ class MainActivity : ClockBaseActivity() {
             val bg = if (selected) accent else card
             setTextColor(if (selected) PlentyTheme.onColor(bg) else ink)
             background = ripple(bg, 20)
-            minHeight = dp(44)
+            minHeight = dp(48)
             setPadding(dp(16), 0, dp(16), 0)
             isClickable = true
+            isSelected = selected
             setOnClickListener { onClick() }
         }
         val lp = { LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginEnd = dp(8) } }
@@ -437,7 +438,8 @@ class MainActivity : ClockBaseActivity() {
                 val bg = if (sel) soft else card
                 background = ripple(bg, 20)
                 setPadding(dp(14), 0, dp(6), 0)
-                minimumHeight = dp(44)
+                minimumHeight = dp(48)
+                isSelected = sel
                 isClickable = true
                 setOnClickListener { shownGroup = if (sel) null else g.id; draw() }
                 setOnLongClickListener { groupMenu(g); true }
@@ -628,7 +630,7 @@ class MainActivity : ClockBaseActivity() {
         if (a.days.isEmpty()) {
             days.addView(PlentyUi.text(this, Alarms.daysText(this, a), 0.85f, muted))
         } else {
-            for (d in 1..7) {
+            for (d in ClockFormat.weekDays(this)) {
                 val inIt = d in a.days
                 days.addView(TextView(this).apply {
                     text = java.time.DayOfWeek.of(d).getDisplayName(java.time.format.TextStyle.NARROW, Locale.getDefault())
@@ -684,17 +686,18 @@ class MainActivity : ClockBaseActivity() {
             val groups = store.groups()
             PlentyDialogs.choose(this, getString(R.string.clk_group), null,
                 listOf(PlentyChoice(getString(R.string.clk_none)) { store.put(a.copy(group = "")) }) +
-                    groups.map { g -> PlentyChoice((if (a.group == g.id) "✓ " else "") + g.name) { store.put(a.copy(group = g.id)) } } +
-                    PlentyChoice(getString(R.string.clk_new_group)) { newGroup { g -> store.put(a.copy(group = g.id)) } })
+                    groups.map { g -> PlentyChoice(g.name) { store.put(a.copy(group = g.id)) } } +
+                    PlentyChoice(getString(R.string.clk_new_group)) { newGroup { g -> store.put(a.copy(group = g.id)) } },
+                picked = if (a.group.isEmpty()) 0 else groups.indexOfFirst { it.id == a.group }.let { if (it < 0) -1 else it + 1 })
             Unit
         })
-        options.add(getString(R.string.clk_delete) to {
-            Snooze.cancel(this, a.id)
-            store.delete(a.id)
-        })
-        AlertDialog.Builder(this).setTitle(a.label.ifBlank { timeText(a.hour, a.minute, 1f).toString() })
-            .setItems(options.map { it.first }.toTypedArray()) { _, i -> options[i].second() }
-            .showPlenty(this)
+        options.add(getString(R.string.clk_share_with_someone) to { ClockShare.send(this, listOf(a)) })
+        PlentyDialogs.choose(this, a.label.ifBlank { timeText(a.hour, a.minute, 1f).toString() }, null,
+            options.map { (name, run) -> PlentyChoice(name) { run() } } +
+                PlentyChoice(getString(R.string.clk_delete), danger = true) {
+                    Snooze.cancel(this, a.id)
+                    store.delete(a.id)
+                })
     }
 
     private fun notice(words: String, onClick: () -> Unit) = cardBox().apply {
@@ -828,8 +831,9 @@ class MainActivity : ClockBaseActivity() {
         val options = ArrayList<Pair<String, () -> Unit>>()
         if (i > 0) options.add(getString(R.string.clk_move_up) to { reorder(list, i, i - 1) })
         if (i < list.size - 1) options.add(getString(R.string.clk_move_down) to { reorder(list, i, i + 1) })
-        options.add(getString(R.string.clk_remove) to { store.delete(c.id) })
-        AlertDialog.Builder(this).setTitle(c.name).setItems(options.map { it.first }.toTypedArray()) { _, k -> options[k].second() }.showPlenty(this)
+        options.add(getString(R.string.clk_share_with_someone) to { ClockShare.send(this, listOf(c)) })
+        PlentyDialogs.choose(this, c.name, null, options.map { (name, run) -> PlentyChoice(name) { run() } } +
+            PlentyChoice(getString(R.string.clk_remove), danger = true) { store.delete(c.id) })
     }
 
     private fun reorder(list: List<ClockStore.City>, from: Int, to: Int) {
@@ -844,9 +848,13 @@ class MainActivity : ClockBaseActivity() {
         val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(20), dp(8), dp(20), 0) }
         val field = EditText(this).apply {
             hint = getString(R.string.clk_search_cities)
+            contentDescription = getString(R.string.clk_search_cities)
             setSingleLine()
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_CAP_WORDS
+            imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH
+            minHeight = dp(52)
             setTextColor(ink)
-            setHintTextColor(muted)
+            PlentyUi.readableHint(this)
         }
         box.addView(field)
         val listBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
@@ -877,7 +885,10 @@ class MainActivity : ClockBaseActivity() {
             override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
             override fun afterTextChanged(s: Editable?) = fill(s?.toString().orEmpty())
         })
-        dialog = AlertDialog.Builder(this).setTitle(getString(R.string.clk_add_city)).setView(box).setNegativeButton(android.R.string.cancel, null).showPlenty(this)
+        // the search box stays above the keyboard; the list gets shorter instead
+        box.getChildAt(1).layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, minOf(dp(340), resources.displayMetrics.heightPixels / 3))
+        dialog = org.plentysoftware.ui.PlentyAlertBuilder(this).setTitle(getString(R.string.clk_add_city)).setView(box).setNegativeButton(android.R.string.cancel, null).show()
+        dialog?.window?.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
     }
 
     // ---- Timer
@@ -1003,7 +1014,7 @@ class MainActivity : ClockBaseActivity() {
                 setTextColor(PlentyTheme.readableAccent(accent, card, true))
                 background = ripple(card, 20)
                 gravity = Gravity.CENTER
-                minHeight = dp(44)
+                minHeight = dp(48)
                 setPadding(dp(16), 0, dp(16), 0)
                 isClickable = true
                 contentDescription = getString(R.string.clk_start_timer, text)
@@ -1018,7 +1029,7 @@ class MainActivity : ClockBaseActivity() {
             setTextColor(PlentyTheme.onColor(accent))
             background = ripple(accent, 20)
             gravity = Gravity.CENTER
-            minHeight = dp(44)
+            minHeight = dp(48)
             setPadding(dp(18), 0, dp(18), 0)
             isClickable = true
             contentDescription = getString(R.string.clk_add_saved_timer)
@@ -1078,7 +1089,18 @@ class MainActivity : ClockBaseActivity() {
     private fun editPreset(p: ClockStore.TimerPreset?, changed: Boolean = false) {
         var t = p ?: ClockStore.TimerPreset(seconds = 300, order = (store.presets().maxOfOrNull { it.order } ?: -1) + 1)
         val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(20), dp(8), dp(20), 0) }
-        val name = EditText(this).apply { setText(t.label); setSingleLine(); hint = getString(R.string.clk_label_hint); setTextColor(ink); setHintTextColor(muted) }
+        val name = EditText(this).apply {
+            setText(t.label)
+            setSingleLine()
+            hint = getString(R.string.clk_label_hint)
+            contentDescription = getString(R.string.clk_label)
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+            imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_DONE
+            filters = arrayOf(android.text.InputFilter.LengthFilter(60))
+            minHeight = dp(52)
+            setTextColor(ink)
+            PlentyUi.readableHint(this)
+        }
         box.addView(name)
         val pickers = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER }
         fun picker(max: Int, value: Int, unit: String) = android.widget.NumberPicker(this).apply {
@@ -1119,12 +1141,13 @@ class MainActivity : ClockBaseActivity() {
                 .putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, t.sound.ifEmpty { null }?.let { android.net.Uri.parse(it) })
             try { pickPresetSound.launch(i) } catch (_: Exception) { toast(R.string.clk_no_sound_picker) }
         }
-        dialog = AlertDialog.Builder(this).setTitle(getString(if (p == null && !changed) R.string.clk_add_saved_timer else R.string.clk_change_saved_timer)).setView(ScrollView(this).apply { addView(box) })
+        dialog = org.plentysoftware.ui.PlentyAlertBuilder(this).setTitle(getString(if (p == null && !changed) R.string.clk_add_saved_timer else R.string.clk_change_saved_timer)).setView(ScrollView(this).apply { addView(box) })
             .setPositiveButton(R.string.clk_save) { _, _ ->
                 t = current()
                 if (t.seconds <= 0) toast(R.string.clk_type_a_time) else store.put(t)
             }
-            .setNegativeButton(android.R.string.cancel, null).showPlenty(this)
+            .setNegativeButton(android.R.string.cancel, null).show()
+        dialog?.window?.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
     }
 
     /** The interval timer card: work, rest and rounds, then Start; while it runs, where it's up to and Stop. */
@@ -1158,9 +1181,9 @@ class MainActivity : ClockBaseActivity() {
             gravity = Gravity.CENTER_VERTICAL
             minimumHeight = dp(52)
             addView(PlentyUi.text(this@MainActivity, title, 1f), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-            addView(roundButton(R.drawable.clk_ic_minus, getString(R.string.clk_less, title), false, 44) { minus() })
+            addView(roundButton(R.drawable.clk_ic_minus, getString(R.string.clk_less, title), false, 48) { minus() })
             addView(PlentyUi.text(this@MainActivity, value, 1.05f, ink, bold = true).apply { gravity = Gravity.CENTER; minWidth = dp(76) })
-            addView(roundButton(R.drawable.clk_ic_add, getString(R.string.clk_more_of, title), false, 44) { plus() })
+            addView(roundButton(R.drawable.clk_ic_add, getString(R.string.clk_more_of, title), false, 48) { plus() })
         }
         fun secs(v: Int) = if (v % 60 == 0) getString(R.string.clk_min, v / 60) else if (v >= 60) "%d:%02d".format(v / 60, v % 60) else getString(R.string.clk_sec, v)
         fun stepOf(v: Int) = if (v < 60) 5 else 15
@@ -1194,11 +1217,28 @@ class MainActivity : ClockBaseActivity() {
     }
 
     private fun askLabel(title: String, start: String, done: (String) -> Unit) {
-        val field = EditText(this).apply { setText(start); setSingleLine(); hint = getString(R.string.clk_label_hint); setTextColor(ink); setHintTextColor(muted) }
+        val field = EditText(this).apply {
+            setText(start)
+            setSingleLine()
+            hint = getString(R.string.clk_label_hint)
+            contentDescription = title
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+            imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_DONE
+            filters = arrayOf(android.text.InputFilter.LengthFilter(60))
+            minHeight = dp(52)
+            setTextColor(ink)
+            PlentyUi.readableHint(this)
+        }
         val box = FrameLayout(this).apply { setPadding(dp(20), dp(8), dp(20), 0); addView(field) }
-        AlertDialog.Builder(this).setTitle(title).setView(box)
+        var dialog: AlertDialog? = null
+        field.setOnEditorActionListener { _, action, _ ->
+            if (action == android.view.inputmethod.EditorInfo.IME_ACTION_DONE) { done(field.text.toString().trim().take(60)); dialog?.dismiss(); true } else false
+        }
+        dialog = org.plentysoftware.ui.PlentyAlertBuilder(this).setTitle(title).setView(box)
             .setPositiveButton(R.string.clk_save) { _, _ -> done(field.text.toString().trim().take(60)) }
-            .setNegativeButton(android.R.string.cancel, null).showPlenty(this)
+            .setNegativeButton(android.R.string.cancel, null).show()
+        field.requestFocus()
+        dialog?.window?.setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE or android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE)
     }
 
     private fun askNotifications() {

@@ -173,18 +173,19 @@ object ClockSettingsSync {
         return o
     }
 
-    /** Settings from a record: only the kinds and keys Clock knows. */
+    /**
+     * Settings from a record (another phone, a backup): only settings Clock has, each as the kind of value it takes and
+     * a value it can use ([ClockPrefs.accept]); never this phone's own or anything secret.
+     */
     fun apply(c: Context, values: JSONObject) {
         val prefs = ClockPrefs(c)
-        val have = prefs.all()
         val e = prefs.raw().edit()
         values.keys().forEach { k ->
             if (k in ClockPrefs.THIS_PHONE || org.plentysoftware.settings.PlentySettingsFile.isSecret(k)) return@forEach
-            when (val v = values.opt(k)) {
+            when (val v = ClockPrefs.accept(k, values.opt(k))) {
                 is Boolean -> e.putBoolean(k, v)
-                is Int -> if (have[k] is Long) e.putLong(k, v.toLong()) else e.putInt(k, v)
-                is Long -> if (have[k] is Int) e.putInt(k, v.toInt()) else e.putLong(k, v)
-                is String -> e.putString(k, v.take(500))
+                is Int -> e.putInt(k, v)
+                is String -> e.putString(k, v)
             }
         }
         e.apply()
@@ -241,11 +242,19 @@ object ClockData : PlentyDataSource {
         }
         if (o.optJSONArray("items") == null) throw IllegalArgumentException(context.getString(R.string.clk_not_backup))
         val n = ClockStore.get(context).importJson(o)
-        // Clock's own settings, if the file has them (Export settings in Your data doesn't reach them yet)
+        // Clock's own settings, if the file has them (files from before 0.20.0; newer ones carry them as a settings file too)
         o.optJSONObject("settings")?.let { ClockSettingsSync.apply(context, it) }
         Alarms.schedule(context)
         ClockSync.maybeSync(context, force = true)
         return context.getString(R.string.clk_imported, n)
+    }
+
+    /** An alarm or world clock someone shared with you (their Send once code, scanned here). */
+    override fun importText(context: Context, text: String): String? {
+        if (!ClockShare.isShared(text)) return null
+        val n = ClockStore.get(context).importJson(JSONObject(text.trim()))
+        Alarms.schedule(context)
+        return if (n == 0) context.getString(R.string.clk_share_already_here) else context.getString(R.string.clk_imported, n)
     }
 }
 
@@ -272,6 +281,24 @@ class ClockApp : org.fossify.commons.FossifyApp() {
         started = true
         super.onCreate()
         org.plentysoftware.share.PlentyData.app = ClockData
+        // Clock's settings live in device storage (so alarms ring before the first unlock after a restart): settings
+        // files, Move and Export everything carry them too (Locked.prefs is that file, moved there first if need be)
+        org.plentysoftware.settings.PlentySettingsFile.addFile("plenty_clock") { Locked.prefs(it, "plenty_clock") }
+        org.plentysoftware.settings.PlentySettingsRules.appTextRules = ClockPrefs.TEXTS
+        // the shared Permissions page, in Clock's words
+        org.plentysoftware.settings.PlentyPermissions.why = mapOf(
+            org.plentysoftware.settings.PlentyPermissions.NOTIFICATIONS to getString(R.string.clk_perm_notifications_info),
+            org.plentysoftware.settings.PlentyPermissions.FULL_SCREEN to getString(R.string.clk_full_screen_info),
+            org.plentysoftware.settings.PlentyPermissions.EXACT_ALARMS to getString(R.string.clk_exact_alarms_info),
+            org.plentysoftware.settings.PlentyPermissions.BATTERY to getString(R.string.clk_battery_info),
+            org.plentysoftware.settings.PlentyPermissions.CALENDAR to getString(R.string.clk_perm_calendar_info),
+        )
+        // widgets and the quick settings tile: under Make it yours
+        org.plentysoftware.settings.SharedPages.makeItYoursExtras = { c ->
+            listOf(org.plentysoftware.settings.SettingsSection(c.getString(R.string.clk_widgets_and_tiles), listOf(org.plentysoftware.settings.SettingsRow.Note(c.getString(R.string.clk_widgets_note)))))
+        }
+        // your other phone, and a folder (Settings › Plenty Connect › Other ways to sync)
+        org.plentysoftware.sync.PlentySync.register(this, ClockPhoneSync)
         // the recycle bin puts deleted alarms, timers and cities back
         org.plentysoftware.bin.PlentyBin.restorers[ClockStore.BIN] = { c, e ->
             val item = ClockStore.fromJson(org.json.JSONObject(e.data))
@@ -287,6 +314,7 @@ class ClockApp : org.fossify.commons.FossifyApp() {
         ClockStore.get(this).onChange {
             Alarms.schedule(this)
             org.plentysoftware.connect.ConnectSync.soon(this)
+            org.plentysoftware.sync.PlentySync.soon(this)
         }
         // a one-off alarm that rang while locked is off in the list too
         Locked.afterUnlock(this)

@@ -9,6 +9,7 @@
     android:padding="12dp">
 
     <TextClock
+        android:id="@+id/clk_widget_time"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:format12Hour="h:mm"

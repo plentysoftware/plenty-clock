@@ -44,8 +44,10 @@ object Nightstand {
         val root = FrameLayout(c).apply { setBackgroundColor(Color.BLACK) }
         val col = LinearLayout(c).apply { orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER }
         val big = TextClock(c).apply {
-            format12Hour = if (p.nightSeconds) "h:mm:ss" else "h:mm"
-            format24Hour = if (p.nightSeconds) "H:mm:ss" else "H:mm"
+            // 12- or 24-hour as in Settings › Format (TextClock would follow the phone's switch)
+            val f = if (ClockFormat.is24(c)) (if (p.nightSeconds) "H:mm:ss" else "H:mm") else (if (p.nightSeconds) "h:mm:ss" else "h:mm")
+            format12Hour = f
+            format24Hour = f
             setTextColor(ink)
             typeface = Typeface.create("sans-serif-thin", Typeface.NORMAL)
             gravity = Gravity.CENTER
@@ -124,7 +126,7 @@ class NextAlarmTile : TileService() {
         t.label = getString(R.string.clk_tile_next)
         val words = next?.let { (_, at) ->
             val z = Instant.ofEpochMilli(at).atZone(ZoneId.systemDefault())
-            z.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.getDefault()) + " " + android.text.format.DateFormat.getTimeFormat(this).format(java.util.Date(at))
+            z.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.getDefault()) + " " + ClockFormat.time(this, java.util.Date(at))
         } ?: getString(R.string.clk_none)
         if (Build.VERSION.SDK_INT >= 29) t.subtitle = words else t.label = getString(R.string.clk_tile_next) + ": " + words
         t.state = if (next != null) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
@@ -148,7 +150,7 @@ object ClockWidgets {
     @Volatile private var shown: String? = null
 
     fun update(c: Context) {
-        val now = try { nextText(c) + "|" + (if (Locked.unlocked(c)) ClockStore.get(c).cities().take(3).joinToString { it.zone + it.name } else "") } catch (_: Exception) { "" }
+        val now = try { nextText(c) + "|" + ClockFormat.is24(c) + "|" + (if (Locked.unlocked(c)) ClockStore.get(c).cities().take(3).joinToString { it.zone + it.name } else "") } catch (_: Exception) { "" }
         if (now == shown) return
         shown = now
         try {
@@ -164,6 +166,13 @@ object ClockWidgets {
         Shortcuts.update(c)
     }
 
+    /** A widget's clock in 12- or 24-hour time as Settings › Format says (a TextClock alone follows the phone's switch). */
+    fun hours(v: RemoteViews, c: Context, id: Int, twelve: String, twentyFour: String) {
+        val f = if (ClockFormat.is24(c)) twentyFour else twelve
+        v.setCharSequence(id, "setFormat12Hour", f)
+        v.setCharSequence(id, "setFormat24Hour", f)
+    }
+
     fun open(c: Context, tab: String, req: Int): PendingIntent = PendingIntent.getActivity(
         c, req, Intent(c, MainActivity::class.java).putExtra(MainActivity.EXTRA_TAB, tab).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
@@ -171,7 +180,7 @@ object ClockWidgets {
 
     fun nextText(c: Context): String = Alarms.next(c)?.let { (a, at) ->
         val z = Instant.ofEpochMilli(at).atZone(ZoneId.systemDefault())
-        "⏰ " + z.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.getDefault()) + " " + android.text.format.DateFormat.getTimeFormat(c).format(java.util.Date(at)) +
+        "⏰ " + z.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.getDefault()) + " " + ClockFormat.time(c, java.util.Date(at)) +
             if (a.label.isNotBlank()) " · " + a.label else ""
     } ?: c.getString(R.string.clk_no_alarms_on)
 }
@@ -184,6 +193,7 @@ class ClockWidget : AppWidgetProvider() {
             if (ids.isEmpty()) return
             val v = RemoteViews(c.packageName, R.layout.clk_widget_clock)
             v.setTextViewText(R.id.clk_widget_next, ClockWidgets.nextText(c))
+            ClockWidgets.hours(v, c, R.id.clk_widget_time, "h:mm", "H:mm")
             v.setOnClickPendingIntent(R.id.clk_widget_root, ClockWidgets.open(c, MainActivity.ALARMS, 41))
             ids.forEach { m.updateAppWidget(it, v) }
         }
@@ -211,6 +221,7 @@ class WorldWidget : AppWidgetProvider() {
                 if (city != null) {
                     v.setTextViewText(name, city.name)
                     v.setString(time, "setTimeZone", city.zone)
+                    ClockWidgets.hours(v, c, time, "h:mm a", "H:mm")
                 }
             }
             v.setOnClickPendingIntent(R.id.clk_widget_root, ClockWidgets.open(c, MainActivity.WORLD, 42))

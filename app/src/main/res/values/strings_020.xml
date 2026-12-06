@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plenty Clock 0.20.0 (beta) -->
+<resources>
+    <!-- Home Assistant through Plenty Connect -->
+    <string name="clk_ha_kind_scene">Scene</string>
+    <string name="clk_ha_kind_light">Light</string>
+    <string name="clk_ha_kind_script">Script</string>
+    <string name="clk_ha_kind_switch">Switch</string>
+    <string name="clk_ha_none_ticked">It works, but nothing is ticked for apps yet. Ask an admin to tick some in Plenty Connect › Home Assistant.</string>
+    <string name="clk_ha_server_unreachable">Couldn\'t reach your Plenty Connect server. Try again at home, or when you\'re online.</string>
+    <string name="clk_ha_off">Home Assistant isn\'t connected to your Plenty Connect server yet. An admin connects it in Plenty Connect › Home Assistant.</string>
+    <string name="clk_ha_no_access">An admin hasn\'t given you Home Assistant on your Plenty Connect server. Ask them to turn it on for you.</string>
+    <string name="clk_ha_not_allowed">An admin hasn\'t ticked that one for apps. Ask them to tick it in Plenty Connect › Home Assistant.</string>
+    <string name="clk_ha_slow">Lots of Home Assistant requests just now. Try again in a minute.</string>
+    <string name="clk_ha_not_local">Plain http:// only works for an address on your home network. Use your Home Assistant\'s https:// address to reach it from anywhere.</string>
+    <string name="clk_ha_address_note">https:// works anywhere. Plain http:// only works on your home network.</string>
+    <string name="clk_ha_scene">Start a Home Assistant scene</string>
+    <string name="clk_ha_scene_info">It starts as the alarm rings.</string>
+    <string name="clk_ha_scene_direct">Connect to Home Assistant directly</string>
+    <string name="clk_ha_scene_direct_info">Your own Home Assistant\'s address and an access token, kept on this phone</string>
+    <string name="clk_ha_scene_none_set_up">Join a Plenty Connect server that has Home Assistant, or connect to your Home Assistant directly.</string>
+    <string name="clk_ha_ask_admin">Nothing to choose yet. Ask an admin to tick some in Plenty Connect › Home Assistant.</string>
+    <string name="clk_ha_none_found">Home Assistant has no lights, scenes, scripts or switches for Clock to use.</string>
+    <string name="clk_ha_scenes">Scenes when alarms ring</string>
+    <string name="clk_ha_scenes_note">Each alarm can start a scene as it rings, like \"Wake up\": open the alarm and choose Start a Home Assistant scene. Through Plenty Connect you choose from what an admin has ticked in Plenty Connect › Home Assistant.</string>
+
+    <!-- settings -->
+    <string name="clk_nightstand_desc">A big, dim clock for the bedside, which is also the phone\'s screen saver.</string>
+    <string name="clk_credits_sounds">Sounds and voices are your phone\'s own</string>
+
+    <!-- share with someone -->
+    <string name="clk_share_with_someone">Share with someone</string>
+    <string name="clk_share_alarm_words">Alarm: %1$s, %2$s</string>
+    <string name="clk_share_city_words">World clock: %1$s (%2$s)</string>
+    <string name="clk_share_timer_words">Timer: %1$s, %2$d min %3$d s</string>
+    <string name="clk_share_already_here">That\'s already in your Clock.</string>
+
+    <!-- morning read-out -->
+    <string name="clk_ro_warning">Weather warning: %s.</string>
+</resources>

@@ -8,7 +8,6 @@
     <uses-permission android:name="android.permission.READ_CALENDAR" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.VIBRATE" />
-    <uses-permission android:name="android.permission.WAKE_LOCK" />
     <!-- an alarm clock: rings on time (Android grants this to alarm clock apps) -->
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
@@ -20,12 +19,10 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
 
     <!-- Today's weather and to-dos from Plenty Weather and Plenty To Do, for the morning read-out. Only apps signed
-         with the Plenty Apps key can hold this, so nothing else can read what they share. -->
-    <permission
-        android:name="org.plentysoftware.permission.SHARE_TODAY"
-        android:description="@string/clk_ro_part_weather_info"
-        android:label="@string/clk_readout"
-        android:protectionLevel="signature" />
+         with the Plenty Apps key can hold this, so nothing else can read what they share. Declared exactly the same
+         way in Clock, Weather and To Do (the same name and protection level, nothing else), so any of them can be
+         installed first. -->
+    <permission android:name="org.plentysoftware.permission.SHARE_TODAY" android:protectionLevel="signature" />
     <uses-permission android:name="org.plentysoftware.permission.SHARE_TODAY" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" tools:node="remove" />
     <uses-permission android:name="android.permission.USE_FINGERPRINT" tools:node="remove" />
@@ -38,6 +35,11 @@
         <package android:name="org.plentysoftware.todo" />
         <provider android:authorities="org.plentysoftware.weather.today" />
         <provider android:authorities="org.plentysoftware.todo.today" />
+        <!-- the test builds of the same (a debug Clock reads a debug Weather and To Do) -->
+        <package android:name="org.plentysoftware.weather.debug" />
+        <package android:name="org.plentysoftware.todo.debug" />
+        <provider android:authorities="org.plentysoftware.weather.debug.today" />
+        <provider android:authorities="org.plentysoftware.todo.debug.today" />
         <!-- choosing a voice -->
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
@@ -87,14 +89,23 @@
 
         <activity
             android:name=".ClockSettingsActivity"
+            android:exported="false"
+            android:label="@string/clk_settings"
+            android:parentActivityName=".MainActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Android's "app settings" link opens Settings through this alias: from outside, Settings always starts on
+             its main page (PlentySettingsScreen only follows a page asked for by the app itself). -->
+        <activity-alias
+            android:name=".SettingsEntry"
             android:exported="true"
             android:label="@string/clk_settings"
-            android:parentActivityName=".MainActivity">
+            android:targetActivity=".ClockSettingsActivity">
             <intent-filter>
                 <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
-        </activity>
+        </activity-alias>
 
         <!-- Ringing before the phone is unlocked after a restart (see Locked.kt): the receiver, the ringing service and
              this plainer ringing screen are "direct boot aware"; everything else waits for the first unlock. -->
@@ -209,14 +220,5 @@
                 android:resource="@xml/clk_widget_world_info" />
         </receiver>
 
-        <provider
-            android:name="androidx.core.content.FileProvider"
-            android:authorities="${applicationId}.provider"
-            android:exported="false"
-            android:grantUriPermissions="true">
-            <meta-data
-                android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/provider_paths" />
-        </provider>
     </application>
 </manifest>
