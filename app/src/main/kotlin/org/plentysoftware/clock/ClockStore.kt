@@ -605,15 +605,23 @@ class ClockStore private constructor(private val app: Context?, private val file
 /** Plenty Clock's own settings. */
 class ClockPrefs(context: Context) {
     // in device storage: read while the phone is still locked after a restart (see Locked)
-    private val p = Locked.prefs(context, "plenty_clock")
+    private val p = Locked.prefs(context, FILE)
+
+    init {
+        // The vibration pattern was kept as "pattern" before 0.20.1. The shared rules take any name with "pattern" in it
+        // for a lock pattern, so it never went to a new phone, a settings file or your other phones: "vibration" now.
+        if (!p.contains("vibration") && p.contains("pattern")) {
+            p.edit().putString("vibration", p.getString("pattern", null) ?: Vibes.PULSE).remove("pattern").apply()
+        }
+    }
 
     var snoozeMinutes: Int
-        get() = p.getInt("snooze", 10)
+        get() = int("snooze", 10)
         set(v) = p.edit().putInt("snooze", v).apply()
 
     /** Stop ringing after this many minutes (0: never). */
     var silenceAfter: Int
-        get() = p.getInt("silence_after", 10)
+        get() = int("silence_after", 10)
         set(v) = p.edit().putInt("silence_after", v).apply()
 
     var louderSlowly: Boolean
@@ -663,7 +671,8 @@ class ClockPrefs(context: Context) {
     private fun setStr(k: String, v: String) = p.edit().putString(k, v).apply()
     private fun bool(k: String, d: Boolean) = p.getBoolean(k, d)
     private fun setBool(k: String, v: Boolean) = p.edit().putBoolean(k, v).apply()
-    private fun int(k: String, d: Int) = p.getInt(k, d)
+    /** A whole-number setting, kept in its range ([INTS]) whatever a settings file or another phone put there. */
+    private fun int(k: String, d: Int) = p.getInt(k, d).let { v -> INTS[k]?.let { v.coerceIn(it) } ?: v }
     private fun setInt(k: String, v: Int) = p.edit().putInt(k, v).apply()
 
     // ---------------------------------------------------------------- ringing
@@ -681,7 +690,7 @@ class ClockPrefs(context: Context) {
     var shake: String get() = str("shake", "off"); set(v) = setStr("shake", v)
 
     /** The vibration pattern alarms use unless they have their own (see [Vibes]). */
-    var pattern: String get() = str("pattern", Vibes.PULSE).takeIf { it in Vibes.ALL } ?: Vibes.PULSE; set(v) = setStr("pattern", v)
+    var pattern: String get() = str("vibration", Vibes.PULSE).takeIf { it in Vibes.ALL } ?: Vibes.PULSE; set(v) = setStr("vibration", v)
 
     /** The most snoozes for one ring (0: as many as you like). */
     var snoozeLimit: Int get() = int("snooze_limit", 0); set(v) = setInt("snooze_limit", v)
@@ -765,6 +774,36 @@ class ClockPrefs(context: Context) {
     fun raw() = p
 
     companion object {
+        /** Clock's settings file, in device storage (see Locked). */
+        const val FILE = "plenty_clock"
+
+        /**
+         * Every setting in Clock's settings file ("plenty_clock") with its default, the same as the getters above. Given to
+         * [org.plentysoftware.settings.PlentySettingsFile.addFile], so a settings file, Move your data or phone sync gives a
+         * new phone every setting (each as its kind), not only the ones it has already set. ClockPrefsTest checks it
+         * matches the getters and [BOOLS], [INTS] and [TEXTS].
+         */
+        val DEFAULTS: Map<String, Any> = mapOf(
+            // ringing
+            "snooze" to 10, "silence_after" to 10, "louder" to true, "volume_buttons" to "snooze", "stop_by" to "swipe",
+            "big_ringing" to false, "flip" to "off", "shake" to "off", "vibration" to Vibes.PULSE, "snooze_limit" to 0,
+            "snooze_shorter" to false,
+            // sounds (this phone's: see THIS_PHONE)
+            "alarm_sound" to "", "alarm_sound_name" to "", "timer_sound" to "", "timer_sound_name" to "",
+            // waking up
+            "challenge" to "off", "shakes" to 30, "awake_check" to false, "awake_minutes" to 3, "readout" to false,
+            "readout_date" to true, "readout_weather" to true, "readout_events" to true, "readout_todos" to true,
+            "readout_quote" to false, "readout_alarms" to true, "readout_voice" to "", "readout_speed" to 95, "readout_name" to "",
+            "weather_place" to "", "weather_lat" to "", "weather_lon" to "", "bedtime_lead" to 30,
+            // alarms list and before it rings
+            "next_event" to false, "upcoming" to 120, "holidays_calendar" to -1L, "holidays_name" to "", "paused_until" to "",
+            // looks, timers, stopwatch, bedside
+            "seconds" to false, "home_city" to true, "tab" to "alarms", "keep_screen_on" to false, "interval_work" to 40,
+            "interval_rest" to 20, "interval_rounds" to 8, "night_red" to true, "night_bright" to 30, "night_seconds" to false,
+            // Home Assistant (the token is kept apart, sealed, and never leaves the phone)
+            "ha" to "off", "ha_address" to "", "ha_lights" to "", "ha_lead" to 15, "ha_events" to true,
+        )
+
         /** Settings that stay on this phone: never sent to your other phones (see ClockSettingsSync). */
         val THIS_PHONE = setOf("tab", "ha_address", "alarm_sound", "alarm_sound_name", "timer_sound", "timer_sound_name", "holidays_calendar", "holidays_name")
 
@@ -794,7 +833,7 @@ class ClockPrefs(context: Context) {
             "stop_by" to { v -> v in setOf("swipe", "tap") },
             "flip" to { v -> v in setOf("off", "snooze", "stop") },
             "shake" to { v -> v in setOf("off", "snooze") },
-            "pattern" to { v -> v in Vibes.ALL },
+            "vibration" to { v -> v in Vibes.ALL },
             "challenge" to { v -> v in setOf("off", "type", "shake") },
             "ha" to { v -> v in setOf("off", "server", "direct") },
             "tab" to { v -> v in setOf("alarms", "world", "timer", "stopwatch") },

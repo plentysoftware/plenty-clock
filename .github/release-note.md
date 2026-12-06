@@ -1,29 +1,18 @@
-**Beta release.** What's new in Plenty Clock 0.20.0:
+**Beta release.** Plenty Clock 0.20.1 is a fix-up of 0.20.0:
 
-**Home Assistant scenes when you wake**
-- Each alarm can **start a Home Assistant scene** as it rings, like "Wake up" or "Bedtime": open the alarm and choose **Start a Home Assistant scene**.
-- Through Plenty Connect, the list shows the scenes, lights, scripts and switches an admin has ticked on the server's Home Assistant page. Nothing there yet? Clock says to ask an admin to tick some in **Plenty Connect › Home Assistant**.
-- Wake-up lights and alarm events now work through Plenty Connect too. **This needs your Plenty Connect server updated to 0.20.0.** Without a server, you can still connect straight to Home Assistant with its address and an access token (plain http only on your home network).
+**Your settings, everywhere they should go**
+- **Every Clock setting now reaches a new phone**: Move to a new phone, a settings file and your other phones bring all of them, even ones the new phone hasn't changed yet (before, some were left behind).
+- Your **vibration pattern** now travels with your other settings too (it was left out before).
+- Things that belong to this phone stay on it: your alarm and timer sounds, the holidays calendar and the Home Assistant address.
+- Clock's counters and one-time notes no longer go in settings files or to your other phones, so opening Clock isn't a change to sync.
+- Settings from another phone or a file are kept in sensible ranges (a snooze can't become 0 minutes).
 
-**Your other phone and other people**
-- **Sync with your other phone**, no server needed: pair once with a QR code (Settings › Plenty Connect › Other ways to sync) and your alarms, timers, world clocks and Clock's settings stay the same on both phones, encrypted, over your Wi-Fi. Or sync through a folder, locked with a password.
-- **Share with someone**: hold an alarm or a world clock and choose **Share with someone** to give it to someone else's phone with a QR code.
+**Plenty Connect**
+- If your server doesn't keep an alarm, timer or clock (for example, your space on the server is full), the Plenty Connect page now says so in plain words, and it waits on this phone to go again.
+- **Sync now** shows what's happening on the page, and "Encrypted link" is just information now (it did nothing when tapped).
+- Move to a new phone works over your home Wi-Fi, while plain, unencrypted connections to the internet stay blocked.
 
-**Morning read-out**
-- Reads **Plenty Weather's** forecast (with any weather warning) and **Plenty To Do's** to-dos for today once those apps share them, with times for to-dos that have one.
-- Open-Meteo's weather now comes in your temperature units.
-
-**Settings, the same as every Plenty app**
-- Settings are in the new family order: Plenty Connect first, then Your data, Backups and the Recycle bin, Clock's own settings, Notifications, **Permissions** (now its own section, with every permission Clock uses and whether it's allowed), Make it yours (widgets are here now), Accessibility, Language and region, Format, Privacy and security, then Help, Send feedback and About.
-- **Times follow Settings › Format** (12- or 24-hour), and alarm days start on the **first day of the week** you chose there.
-- Your Clock settings now go in settings files, **Move to a new phone** and exports too.
-- **Send feedback** lets you email Plenty Software or report on GitHub.
-- Pickers, menus and dialogs look like the rest of the family, with a tick on the current choice.
-
-**Fixes and safety**
-- Text boxes have easier-to-read hints, the right keyboard and Done key, and stay above the keyboard.
-- A Home Assistant address with plain http:// is only used on your home network, so your access token never crosses the internet unencrypted.
-- Settings from another phone, a file or a backup are checked before they're used.
-- Android's "app settings" link always opens Settings at the start.
-
-If your phone joined Plenty Connect before server 0.2.0, Clock asks you to join again.
+**Looks and fixes**
+- Settings rows wrap instead of being cut off, and names like "Temperature" no longer break in the middle of a word at large text sizes.
+- About shows "Version copied" when you copy the version.
+- On a tablet, the last settings row stays clear of the taskbar.
