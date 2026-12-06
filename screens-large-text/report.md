@@ -42,106 +42,106 @@ light: settings
 ![Settings > Plenty Connect](shots/011-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
-- Settings > Plenty Connect: opened a new screen or dialog
+- Settings > Plenty Connect: opened a new screen
 
 ![Settings > Plenty Connect > Scan the QR code](shots/012-settings-plenty-connect-scan-the-qr-code.png)  
 Settings > Plenty Connect > Scan the QR code
 
-- Settings > Plenty Connect > Scan the QR code: opened a new screen or dialog
+- Settings > Plenty Connect > Scan the QR code: opened a dialog
 
 ![Settings > Plenty Connect > About Scan the QR code](shots/013-settings-plenty-connect-about-scan-the-qr-code.png)  
 Settings > Plenty Connect > About Scan the QR code
 
-- Settings > Plenty Connect > About Scan the QR code: opened a new screen or dialog
+- Settings > Plenty Connect > About Scan the QR code: opened a dialog
 
 ![Settings > Plenty Connect > Paste a join link](shots/014-settings-plenty-connect-paste-a-join-link.png)  
 Settings > Plenty Connect > Paste a join link
 
-- Settings > Plenty Connect > Paste a join link: opened a new screen or dialog
+- Settings > Plenty Connect > Paste a join link: opened a dialog
 
 ![Settings > Other ways to sync](shots/015-settings-other-ways-to-sync.png)  
 Settings > Other ways to sync
 
-- Settings > Other ways to sync: opened a new screen or dialog
+- Settings > Other ways to sync: opened a new screen
 
 ![Settings > Other ways to sync > Sync with your other phone, Off](shots/016-settings-other-ways-to-sync-sync-with-your-other-phone-off.png)  
 Settings > Other ways to sync > Sync with your other phone, Off
 
-- Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen or dialog
+- Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen
 
 ![Settings > Other ways to sync > About Sync with your other phone](shots/017-settings-other-ways-to-sync-about-sync-with-your-other-phone.png)  
 Settings > Other ways to sync > About Sync with your other phone
 
-- Settings > Other ways to sync > About Sync with your other phone: opened a new screen or dialog
+- Settings > Other ways to sync > About Sync with your other phone: opened a dialog
 
 ![Settings > Other ways to sync > Sync through a folder, Off](shots/018-settings-other-ways-to-sync-sync-through-a-folder-off.png)  
 Settings > Other ways to sync > Sync through a folder, Off
 
-- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen or dialog
+- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen
 
 ![Settings > Other ways to sync > About Sync through a folder](shots/019-settings-other-ways-to-sync-about-sync-through-a-folder.png)  
 Settings > Other ways to sync > About Sync through a folder
 
-- Settings > Other ways to sync > About Sync through a folder: opened a new screen or dialog
+- Settings > Other ways to sync > About Sync through a folder: opened a dialog
 
 ![Settings > Your data](shots/020-settings-your-data.png)  
 Settings > Your data
 
-- Settings > Your data: opened a new screen or dialog
+- Settings > Your data: opened a new screen
 
 ![Settings > Your data > Choose what to export](shots/021-settings-your-data-choose-what-to-export.png)  
 Settings > Your data > Choose what to export
 
-- Settings > Your data > Choose what to export: opened a new screen or dialog
+- Settings > Your data > Choose what to export: opened a dialog
 
 ![Settings > Your data > About Choose what to export](shots/022-settings-your-data-about-choose-what-to-export.png)  
 Settings > Your data > About Choose what to export
 
-- Settings > Your data > About Choose what to export: opened a new screen or dialog
+- Settings > Your data > About Choose what to export: opened a dialog
 
 - Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
 
 ![Settings > Your data > About Choose what to import](shots/023-settings-your-data-about-choose-what-to-import.png)  
 Settings > Your data > About Choose what to import
 
-- Settings > Your data > About Choose what to import: opened a new screen or dialog
+- Settings > Your data > About Choose what to import: opened a dialog
 
 ![Settings > Your data > Move to a new phone](shots/024-settings-your-data-move-to-a-new-phone.png)  
 Settings > Your data > Move to a new phone
 
-- Settings > Your data > Move to a new phone: opened a new screen or dialog
+- Settings > Your data > Move to a new phone: opened a new screen
 
 ![Settings > Your data > About Move to a new phone](shots/025-settings-your-data-about-move-to-a-new-phone.png)  
 Settings > Your data > About Move to a new phone
 
-- Settings > Your data > About Move to a new phone: opened a new screen or dialog
+- Settings > Your data > About Move to a new phone: opened a dialog
 
 ![Settings > Your data > What's stored](shots/026-settings-your-data-what-s-stored.png)  
 Settings > Your data > What's stored
 
-- Settings > Your data > What's stored: opened a new screen or dialog
+- Settings > Your data > What's stored: opened a dialog
 
 ![Settings > Your data > About What's stored](shots/027-settings-your-data-about-what-s-stored.png)  
 Settings > Your data > About What's stored
 
-- Settings > Your data > About What's stored: opened a new screen or dialog
+- Settings > Your data > About What's stored: opened a dialog
 
 ![Settings > Recycle bin](shots/028-settings-recycle-bin.png)  
 Settings > Recycle bin
 
-- Settings > Recycle bin: opened a new screen or dialog
+- Settings > Recycle bin: opened a new screen
 
 ![Settings > Alarms](shots/029-settings-alarms.png)  
 Settings > Alarms
 
-- Settings > Alarms: opened a new screen or dialog
+- Settings > Alarms: opened a new screen
 
 - Settings > Alarms > Sound, Phone's sound: opened another app (com.google.android.soundpicker)
 
 ![Settings > Alarms > About Sound](shots/030-settings-alarms-about-sound.png)  
 Settings > Alarms > About Sound
 
-- Settings > Alarms > About Sound: opened a new screen or dialog
+- Settings > Alarms > About Sound: opened a dialog
 
 - Settings > Alarms > Get louder slowly: changed something on the page
 
@@ -151,42 +151,42 @@ Settings > Alarms > Get louder slowly (changed)
 ![Settings > Alarms > About Get louder slowly](shots/032-settings-alarms-about-get-louder-slowly.png)  
 Settings > Alarms > About Get louder slowly
 
-- Settings > Alarms > About Get louder slowly: opened a new screen or dialog
+- Settings > Alarms > About Get louder slowly: opened a dialog
 
 ![Settings > Alarms > Vibration pattern, Pulse](shots/033-settings-alarms-vibration-pattern-pulse.png)  
 Settings > Alarms > Vibration pattern, Pulse
 
-- Settings > Alarms > Vibration pattern, Pulse: opened a new screen or dialog
+- Settings > Alarms > Vibration pattern, Pulse: opened a dialog
 
 ![Settings > Alarms > About Vibration pattern](shots/034-settings-alarms-about-vibration-pattern.png)  
 Settings > Alarms > About Vibration pattern
 
-- Settings > Alarms > About Vibration pattern: opened a new screen or dialog
+- Settings > Alarms > About Vibration pattern: opened a dialog
 
 ![Settings > Alarms > Stop ringing after, 10 min](shots/035-settings-alarms-stop-ringing-after-10-min.png)  
 Settings > Alarms > Stop ringing after, 10 min
 
-- Settings > Alarms > Stop ringing after, 10 min: opened a new screen or dialog
+- Settings > Alarms > Stop ringing after, 10 min: opened a dialog
 
 ![Settings > Alarms > About Stop ringing after](shots/036-settings-alarms-about-stop-ringing-after.png)  
 Settings > Alarms > About Stop ringing after
 
-- Settings > Alarms > About Stop ringing after: opened a new screen or dialog
+- Settings > Alarms > About Stop ringing after: opened a dialog
 
 ![Settings > Alarms > Snooze for, 10 min](shots/037-settings-alarms-snooze-for-10-min.png)  
 Settings > Alarms > Snooze for, 10 min
 
-- Settings > Alarms > Snooze for, 10 min: opened a new screen or dialog
+- Settings > Alarms > Snooze for, 10 min: opened a dialog
 
 ![Settings > Alarms > Snooze limit, No limit](shots/038-settings-alarms-snooze-limit-no-limit.png)  
 Settings > Alarms > Snooze limit, No limit
 
-- Settings > Alarms > Snooze limit, No limit: opened a new screen or dialog
+- Settings > Alarms > Snooze limit, No limit: opened a dialog
 
 ![Settings > Alarms > About Snooze limit](shots/039-settings-alarms-about-snooze-limit.png)  
 Settings > Alarms > About Snooze limit
 
-- Settings > Alarms > About Snooze limit: opened a new screen or dialog
+- Settings > Alarms > About Snooze limit: opened a dialog
 
 - Settings > Alarms > Shorter each time: changed something on the page
 
@@ -196,22 +196,22 @@ Settings > Alarms > Shorter each time (changed)
 ![Settings > Alarms > About Shorter each time](shots/041-settings-alarms-about-shorter-each-time.png)  
 Settings > Alarms > About Shorter each time
 
-- Settings > Alarms > About Shorter each time: opened a new screen or dialog
+- Settings > Alarms > About Shorter each time: opened a dialog
 
 ![Settings > Alarms > Holidays calendar, None](shots/042-settings-alarms-holidays-calendar-none.png)  
 Settings > Alarms > Holidays calendar, None
 
-- Settings > Alarms > Holidays calendar, None: opened a new screen or dialog
+- Settings > Alarms > Holidays calendar, None: opened a dialog
 
 ![Settings > Alarms > About Holidays calendar](shots/043-settings-alarms-about-holidays-calendar.png)  
 Settings > Alarms > About Holidays calendar
 
-- Settings > Alarms > About Holidays calendar: opened a new screen or dialog
+- Settings > Alarms > About Holidays calendar: opened a dialog
 
 ![Settings > Alarms > Paused, Not paused](shots/044-settings-alarms-paused-not-paused.png)  
 Settings > Alarms > Paused, Not paused
 
-- Settings > Alarms > Paused, Not paused: opened a new screen or dialog
+- Settings > Alarms > Paused, Not paused: opened a new screen
 
 
 ## dark (true black)
@@ -250,99 +250,99 @@ dark (true black): settings
 ![Settings > Plenty Connect](shots/055-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
-- Settings > Plenty Connect: opened a new screen or dialog
+- Settings > Plenty Connect: opened a new screen
 
 ![Settings > Other ways to sync](shots/056-settings-other-ways-to-sync.png)  
 Settings > Other ways to sync
 
-- Settings > Other ways to sync: opened a new screen or dialog
+- Settings > Other ways to sync: opened a new screen
 
 ![Settings > Your data](shots/057-settings-your-data.png)  
 Settings > Your data
 
-- Settings > Your data: opened a new screen or dialog
+- Settings > Your data: opened a new screen
 
 ![Settings > Recycle bin](shots/058-settings-recycle-bin.png)  
 Settings > Recycle bin
 
-- Settings > Recycle bin: opened a new screen or dialog
+- Settings > Recycle bin: opened a new screen
 
 ![Settings > Alarms](shots/059-settings-alarms.png)  
 Settings > Alarms
 
-- Settings > Alarms: opened a new screen or dialog
+- Settings > Alarms: opened a new screen
 
 ![Settings > Ringing](shots/060-settings-ringing.png)  
 Settings > Ringing
 
-- Settings > Ringing: opened a new screen or dialog
+- Settings > Ringing: opened a new screen
 
 ![Settings > Waking up](shots/061-settings-waking-up.png)  
 Settings > Waking up
 
-- Settings > Waking up: opened a new screen or dialog
+- Settings > Waking up: opened a new screen
 
 ![Settings > Timer and stopwatch](shots/062-settings-timer-and-stopwatch.png)  
 Settings > Timer and stopwatch
 
-- Settings > Timer and stopwatch: opened a new screen or dialog
+- Settings > Timer and stopwatch: opened a new screen
 
 ![Settings > World](shots/063-settings-world.png)  
 Settings > World
 
-- Settings > World: opened a new screen or dialog
+- Settings > World: opened a new screen
 
 ![Settings > Nightstand](shots/064-settings-nightstand.png)  
 Settings > Nightstand
 
-- Settings > Nightstand: opened a new screen or dialog
+- Settings > Nightstand: opened a new screen
 
 ![Settings > Home Assistant](shots/065-settings-home-assistant.png)  
 Settings > Home Assistant
 
-- Settings > Home Assistant: opened a new screen or dialog
+- Settings > Home Assistant: opened a new screen
 
 ![Settings > Notifications](shots/066-settings-notifications.png)  
 Settings > Notifications
 
-- Settings > Notifications: opened a new screen or dialog
+- Settings > Notifications: opened a new screen
 
 ![Settings > Permissions](shots/067-settings-permissions.png)  
 Settings > Permissions
 
-- Settings > Permissions: opened a new screen or dialog
+- Settings > Permissions: opened a new screen
 
 ![Settings > Make it yours](shots/068-settings-make-it-yours.png)  
 Settings > Make it yours
 
-- Settings > Make it yours: opened a new screen or dialog
+- Settings > Make it yours: opened a new screen
 
 ![Settings > Accessibility](shots/069-settings-accessibility.png)  
 Settings > Accessibility
 
-- Settings > Accessibility: opened a new screen or dialog
+- Settings > Accessibility: opened a new screen
 
 ![Settings > Language and region](shots/070-settings-language-and-region.png)  
 Settings > Language and region
 
-- Settings > Language and region: opened a new screen or dialog
+- Settings > Language and region: opened a new screen
 
 ![Settings > Format](shots/071-settings-format.png)  
 Settings > Format
 
-- Settings > Format: opened a new screen or dialog
+- Settings > Format: opened a new screen
 
 ![Settings > Privacy and security](shots/072-settings-privacy-and-security.png)  
 Settings > Privacy and security
 
-- Settings > Privacy and security: opened a new screen or dialog
+- Settings > Privacy and security: opened a new screen
 
 - Settings > Help: opened another app (com.android.chrome)
 
 ![Settings > About](shots/073-settings-about.png)  
 Settings > About
 
-- Settings > About: opened a new screen or dialog
+- Settings > About: opened a new screen
 
 
 ## The icon on the home screen
