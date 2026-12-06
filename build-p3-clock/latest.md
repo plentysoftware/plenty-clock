@@ -1,9 +1,9 @@
 # build-p3-clock: success
 
-- commit: a700a970e84a617a5a2f61bda127dbfc826685ff
+- commit: c6831bac7e5badd01c3fdf818fc43da552bd03f5
 - ref: p3-clock
-- run: https://github.com/plentysoftware/plenty-clock/actions/runs/47647588677
-- time: 2026-12-06T12:15:57Z
+- run: https://github.com/plentysoftware/plenty-clock/actions/runs/47652858502
+- time: 2026-12-06T13:07:36Z
 
 ## Errors
 ```
@@ -108,16 +108,16 @@ w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/pl
 > Task :app:bundleFossDebugClassesToRuntimeJar
 > Task :app:bundleFossDebugClassesToCompileJar
 > Task :app:mergeProjectDexFossDebug
+> Task :app:mergeLibDexFossDebug
 > Task :app:compileFossDebugUnitTestKotlin
 > Task :app:compileFossDebugUnitTestJavaWithJavac NO-SOURCE
 > Task :app:compressFossDebugUnitTestJavaRes
 > Task :app:extractFossDebugUnitTestJavaRes
-> Task :app:mergeLibDexFossDebug
 > Task :app:testFossDebugUnitTest
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796559215881.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796562318049.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-clock/plenty-clock/build/reports/problems/problems-report.html
 
