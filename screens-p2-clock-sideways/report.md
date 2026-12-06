@@ -90,7 +90,7 @@ Settings > Your data > About Choose what to export
 
 - Settings > Your data > About Choose what to export: opened a new screen or dialog
 
-- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
+- Settings > Your data > Choose what to import: opened another app (com.google.android.apps.nexuslauncher)
 
 ![Settings > Your data > About Choose what to import](shots/020-settings-your-data-about-choose-what-to-import.png)  
 Settings > Your data > About Choose what to import
@@ -127,7 +127,7 @@ Settings > Alarms
 
 - Settings > Alarms: opened a new screen or dialog
 
-- Settings > Alarms > Sound, The phone's alarm sound: opened another app (com.google.android.soundpicker)
+- Settings > Alarms > Sound, Phone's sound: opened another app (com.google.android.soundpicker)
 
 ![Settings > Alarms > About Sound](shots/027-settings-alarms-about-sound.png)  
 Settings > Alarms > About Sound
