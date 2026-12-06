@@ -37,4 +37,10 @@
 
     <!-- morning read-out -->
     <string name="clk_ro_warning">Weather warning: %s.</string>
+
+    <!-- 0.20.1: when the server didn't keep something (followed by the server's reason in plain words) -->
+    <plurals name="clk_sync_not_kept">
+        <item quantity="one">One alarm, timer or clock couldn\'t be kept on your server and is waiting on this phone.</item>
+        <item quantity="other">%d alarms, timers or clocks couldn\'t be kept on your server and are waiting on this phone.</item>
+    </plurals>
 </resources>

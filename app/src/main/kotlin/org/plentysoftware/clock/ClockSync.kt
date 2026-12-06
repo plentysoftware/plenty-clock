@@ -42,9 +42,9 @@ object ClockSync {
         }
         ensureBackgroundThread {
             val problem = try {
-                if (Connect.sends(app, ALARMS)) syncOnce(app)
+                val notKept = if (Connect.sends(app, ALARMS)) syncOnce(app) else emptyList()
                 Connect.setLastSync(app, System.currentTimeMillis())
-                null
+                notKeptWords(app, notKept)
             } catch (e: Exception) {
                 e.message ?: e.javaClass.simpleName
             } finally {
@@ -55,7 +55,19 @@ object ClockSync {
         }
     }
 
-    private fun syncOnce(context: Context) {
+    /**
+     * What to say when the server didn't keep some of what was sent ([problems], with its reasons), in plain words;
+     * null when everything was kept. The things stay waiting on this phone and go again with the next sync.
+     */
+    fun notKeptWords(c: Context, problems: List<org.plentysoftware.connect.ConnectProblem>): String? {
+        if (problems.isEmpty()) return null
+        val why = problems.map { it.words }.distinct().take(2).joinToString(" ")
+        return c.resources.getQuantityString(R.plurals.clk_sync_not_kept, problems.size, problems.size) + " " + why
+    }
+
+    /** Syncs once; returns what the server didn't keep, and why (each one stays waiting here). */
+    private fun syncOnce(context: Context): List<org.plentysoftware.connect.ConnectProblem> {
+        val notKept = ArrayList<org.plentysoftware.connect.ConnectProblem>()
         val client = Connect.client(context)
         val store = ClockStore.get(context)
         // 1. your things from an old install of this app or an old phone, taken over by this one (once each)
@@ -88,9 +100,12 @@ object ClockSync {
                 val r = e.jsonObject
                 val item = batch.getOrNull(i) ?: return@forEachIndexed
                 if (r["ok"]?.jsonPrimitive?.booleanOrNull == true) store.markSent(item.id, r["rev"]?.jsonPrimitive?.longOrNull ?: item.rev, item)
+                // not kept: the server's reason ("too-big", "full"...), to show on the Plenty Connect page
+                else org.plentysoftware.connect.ConnectProblem.of(r, item.id, ALARMS, client.prefix ?: "")?.let { notKept.add(it) }
             } }
         }
         Alarms.schedule(context)
+        return notKept
     }
 
     private fun pull(context: Context, client: org.plentysoftware.connect.ConnectClient, store: ClockStore) {
@@ -283,7 +298,11 @@ class ClockApp : org.fossify.commons.FossifyApp() {
         org.plentysoftware.share.PlentyData.app = ClockData
         // Clock's settings live in device storage (so alarms ring before the first unlock after a restart): settings
         // files, Move and Export everything carry them too (Locked.prefs is that file, moved there first if need be)
-        org.plentysoftware.settings.PlentySettingsFile.addFile("plenty_clock") { Locked.prefs(it, "plenty_clock") }
+        // with every setting and its default, so a new phone gets each one (not only the ones it has set already)
+        org.plentysoftware.settings.PlentySettingsFile.addFile(ClockPrefs.FILE, defaults = ClockPrefs.DEFAULTS) { Locked.prefs(it, ClockPrefs.FILE) }
+        // sounds, the holidays calendar, the Home Assistant address and the open tab are this phone's own: never in a
+        // settings file, Move your data or phone sync, and never taken from one
+        org.plentysoftware.settings.PlentySettingsFile.phoneOnly(ClockPrefs.FILE, *ClockPrefs.THIS_PHONE.toTypedArray())
         org.plentysoftware.settings.PlentySettingsRules.appTextRules = ClockPrefs.TEXTS
         // the shared Permissions page, in Clock's words
         org.plentysoftware.settings.PlentyPermissions.why = mapOf(

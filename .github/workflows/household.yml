@@ -5,7 +5,7 @@ name: Household
 on:
   workflow_dispatch:
   push:
-    branches: [main, 'p2-*']
+    branches: [main, 'p2-*', 'p3-*']
 concurrency:
   group: household-${{ github.ref }}
   cancel-in-progress: true
@@ -13,7 +13,7 @@ permissions:
   contents: write
 jobs:
   household:
-    # on a work branch (p2-...) only when the commit asks for it ("[checks]"); results in household-<branch>
+    # on a work branch (p2-..., p3-...) only when the commit asks for it ("[checks]"); results in household-<branch>
     if: github.ref_name == 'main' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[checks]')
     uses: plentysoftware/plenty-apps/.github/workflows/household.yml@main
     with:

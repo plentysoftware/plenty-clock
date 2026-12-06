@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Plain (unencrypted) http: allowed by Android, because your own network needs it (a Plenty Connect server or Home
+  Assistant at home, and Move to a new phone, which receives over your Wi-Fi). Android can't list "addresses on your
+  own network" here, so every request Clock makes checks first (PlentyNet.safeToConnect): plain http only to a private,
+  local or Tailscale address, https for everything else.
+  The internet services Clock talks to itself (Open-Meteo, for the morning read-out's weather) are https only, here too.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">open-meteo.com</domain>
+    </domain-config>
+</network-security-config>
