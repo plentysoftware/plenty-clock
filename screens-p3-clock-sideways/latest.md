@@ -1,16 +1,15 @@
 # screens-p3-clock-sideways: success
 
-- commit: a700a970e84a617a5a2f61bda127dbfc826685ff
+- commit: c6831bac7e5badd01c3fdf818fc43da552bd03f5
 - ref: p3-clock
-- run: https://github.com/plentysoftware/plenty-clock/actions/runs/47647588729
-- time: 2026-12-06T13:07:05Z
+- run: https://github.com/plentysoftware/plenty-clock/actions/runs/47652858807
+- time: 2026-12-06T16:59:05Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-clock/plenty-clock/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:366:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-clock/plenty-clock/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:426:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 
 > Task :plenty-apps:commons:compileDebugJavaWithJavac
@@ -46,12 +45,12 @@ w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/pl
 > Task :app:compressFossDebugJavaRes
 > Task :app:mergeFossDebugJavaResource
 > Task :app:dexBuilderFossDebug
-> Task :app:mergeProjectDexFossDebug
 > Task :app:mergeLibDexFossDebug
+> Task :app:mergeProjectDexFossDebug
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796560205132.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796564095366.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-clock/plenty-clock/build/reports/problems/problems-report.html
 
@@ -61,7 +60,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 42s
+BUILD SUCCESSFUL in 1m 50s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: sideways, 2400x1080, text 1x
@@ -80,7 +79,7 @@ Screen: sideways, 2400x1080, text 1x
 - Settings > Your data: opened a new screen
 - Settings > Your data > Choose what to export: opened a dialog
 - Settings > Your data > About Choose what to export: opened a dialog
-- Settings > Your data > Choose what to import: opened another app (com.google.android.apps.nexuslauncher)
+- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
 - Settings > Your data > About Choose what to import: opened a dialog
 - Settings > Your data > Move to a new phone: opened a new screen
 - Settings > Your data > About Move to a new phone: opened a dialog
@@ -126,6 +125,7 @@ Screen: sideways, 2400x1080, text 1x
 - Settings > Format: opened a new screen
 - Settings > Privacy and security: opened a new screen
 - Settings > Help: opened another app (com.android.chrome)
+- Settings > About: opened a new screen
 
 ## The icon on the home screen
 
