@@ -1,44 +1,44 @@
 # sizes: success
 
-- commit: a6d5c5ae17c2c6190f446e6431751ae1334d4b15
+- commit: 21d2904fc6af80173b6ed52cb2b94733be6bb4e3
 - ref: main
-- run: https://github.com/plentysoftware/plenty-clock/actions/runs/47533860759
-- time: 2026-12-05T15:43:51Z
+- run: https://github.com/plentysoftware/plenty-clock/actions/runs/47599581424
+- time: 2026-12-06T03:30:59Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+- small phone: prove you're awake (type): `074-small-phone-prove-you-re-awake-type.png`
+- small phone: prove you're awake (shake): `075-small-phone-prove-you-re-awake-shake.png`
+- small phone: nightstand: `076-small-phone-nightstand.png`
+- small phone: interval timer running: `077-small-phone-interval-timer-running.png`
+- small phone: stopwatch: `078-small-phone-stopwatch.png`
+- doubled saved timers: made one
+- morning read-out:
+  > Good evening.
+  > It's 3:15 a.m. on Sunday, the 6th of December.
+  > Nothing in your calendar today.
+  > Your next alarm is today at 12:45 p.m., Sam's very long alarm name, to see that it wraps and nothing runs off the card.
+  > Have a great day.
 
 ## small phone, large text, sideways
 
 - small phone, large text, sideways: alarms: `079-small-phone-large-text-sideways-alarms.png`
-- (closed the emulator's "Pixel Launcher isn't responding" dialog)
 - small phone, large text, sideways: world: `080-small-phone-large-text-sideways-world.png`
-- (closed the emulator's "Pixel Launcher isn't responding" dialog)
 - small phone, large text, sideways: timer: `081-small-phone-large-text-sideways-timer.png`
-- (closed the emulator's "Pixel Launcher isn't responding" dialog)
 - small phone, large text, sideways: stopwatch: `082-small-phone-large-text-sideways-stopwatch.png`
-- (closed the emulator's "Pixel Launcher isn't responding" dialog)
-- (closed the emulator's "Pixel Launcher isn't responding" dialog)
 - small phone, large text, sideways: new alarm, which kind: `083-small-phone-large-text-sideways-new-alarm-which-kind.png`
-- (closed the emulator's "Pixel Launcher isn't responding" dialog)
 - small phone, large text, sideways: new wake-up alarm: `084-small-phone-large-text-sideways-new-wake-up-alarm.png`
-- (closed the emulator's "Pixel Launcher isn't responding" dialog)
 - small phone, large text, sideways: new wake-up alarm (scrolled 1): `085-small-phone-large-text-sideways-new-wake-up-alarm-scrolled-1.png`
 - small phone, large text, sideways: new wake-up alarm (scrolled 2): `086-small-phone-large-text-sideways-new-wake-up-alarm-scrolled-2.png`
 - small phone, large text, sideways: new wake-up alarm (scrolled 3): `087-small-phone-large-text-sideways-new-wake-up-alarm-scrolled-3.png`
 - small phone, large text, sideways: new wake-up alarm (scrolled 4): `088-small-phone-large-text-sideways-new-wake-up-alarm-scrolled-4.png`
-- (closed the emulator's "Pixel Launcher isn't responding" dialog)
-- (closed the emulator's "Pixel Launcher isn't responding" dialog)
 - small phone, large text, sideways: alarm options: `089-small-phone-large-text-sideways-alarm-options.png`
 - small phone, large text, sideways: settings: `090-small-phone-large-text-sideways-settings.png`
-- (closed the emulator's "Pixel Launcher isn't responding" dialog)
 - small phone, large text, sideways: settings (scrolled 1): `091-small-phone-large-text-sideways-settings-scrolled-1.png`
-- (closed the emulator's "Pixel Launcher isn't responding" dialog)
 - small phone, large text, sideways: settings (scrolled 2): `092-small-phone-large-text-sideways-settings-scrolled-2.png`
-- (closed the emulator's "Pixel Launcher isn't responding" dialog)
 - small phone, large text, sideways: settings (scrolled 3): `093-small-phone-large-text-sideways-settings-scrolled-3.png`
 - small phone, large text, sideways: ringing (alarm): `094-small-phone-large-text-sideways-ringing-alarm.png`
 - small phone, large text, sideways: ringing (timer): `095-small-phone-large-text-sideways-ringing-timer.png`
@@ -92,10 +92,10 @@
 - tablet sideways, dark: stopwatch: `134-tablet-sideways-dark-stopwatch.png`
 - doubled saved timers: made one
 - morning read-out:
-  > Good afternoon.
-  > It's 3:37 p.m. on Saturday, the 5th of December.
+  > Good evening.
+  > It's 3:23 a.m. on Sunday, the 6th of December.
   > Nothing in your calendar today.
-  > Your next alarm is tomorrow at 12:45 p.m., Sam's very long alarm name, to see that it wraps and nothing runs off the card.
+  > Your next alarm is today at 12:45 p.m., Sam's very long alarm name, to see that it wraps and nothing runs off the card.
   > Have a great day.
 
 ## phone, dark without true black
@@ -120,7 +120,7 @@
 
 ## restart, still locked
 
-- alarm set for 15:43
+- alarm set for 3:30
 - restarted, not unlocked
 - restart, still locked: after the restart (locked): `152-restart-still-locked-after-the-restart-locked.png`
 - restart, still locked: the alarm ringing: `153-restart-still-locked-the-alarm-ringing.png`
