@@ -90,7 +90,7 @@ Settings > Your data > About Choose what to export
 
 - Settings > Your data > About Choose what to export: opened a dialog
 
-- Settings > Your data > Choose what to import: opened another app (com.google.android.apps.nexuslauncher)
+- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
 
 ![Settings > Your data > About Choose what to import](shots/020-settings-your-data-about-choose-what-to-import.png)  
 Settings > Your data > About Choose what to import
