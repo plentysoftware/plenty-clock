@@ -1,9 +1,9 @@
 # screens-dim-dark: success
 
-- commit: c6831bac7e5badd01c3fdf818fc43da552bd03f5
+- commit: 5a456069bbd8287724b252b7c2f0ddadd4a17b9e
 - ref: main
-- run: https://github.com/plentysoftware/plenty-clock/actions/runs/47682343255
-- time: 2026-12-06T18:58:20Z
+- run: https://github.com/plentysoftware/plenty-clock/actions/runs/47996507230
+- time: 2026-12-08T08:38:34Z
 
 ## Errors
 ```
@@ -31,7 +31,7 @@ w: file:///home/runner/work/plenty-clock/plenty-clock/plenty-apps/commons/src/ma
 w: file:///home/runner/work/plenty-clock/plenty-clock/plenty-apps/commons/src/main/kotlin/org/fossify/commons/views/bottomactionmenu/BottomActionMenuView.kt:144:50 'val width: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-clock/plenty-clock/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:253:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-clock/plenty-clock/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/ConnectJoinActivity.kt:266:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-clock/plenty-clock/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/FamilyContacts.kt:301:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'JsonObject'.
+w: file:///home/runner/work/plenty-clock/plenty-clock/plenty-apps/commons/src/main/kotlin/org/plentysoftware/connect/FamilyContacts.kt:332:24 Unnecessary non-null assertion (!!) on a non-null receiver of type 'JsonObject'.
 w: file:///home/runner/work/plenty-clock/plenty-clock/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:54:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-clock/plenty-clock/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-clock/plenty-clock/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
@@ -80,16 +80,16 @@ w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/pl
 w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/Ringing.kt:226:97 Unnecessary safe call on a non-null receiver of type 'Intent'.
 w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/Ringing.kt:633:70 The corresponding parameter in the supertype 'BaseSimpleActivity' is named 'resultData'. This may cause problems when calling this function with named arguments.
 
+> Task :app:mergeLibDexFossDebug
 > Task :app:compileFossDebugJavaWithJavac
 > Task :app:compressFossDebugJavaRes
 > Task :app:mergeFossDebugJavaResource
 > Task :app:dexBuilderFossDebug
-> Task :app:mergeLibDexFossDebug
 > Task :app:mergeProjectDexFossDebug
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796581581872.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796715951981.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-clock/plenty-clock/build/reports/problems/problems-report.html
 
@@ -99,7 +99,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 34s
+BUILD SUCCESSFUL in 2m 26s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: dim-dark, 1080x2400, text 1x
