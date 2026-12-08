@@ -2,8 +2,7 @@
 
 ## Problems
 
-- Nothing happened after tapping **Settings > Plenty Connect > Sync now, Synced**
-- Nothing happened after tapping **Settings > Alarms > Paused, Not paused > Alarms, tab 1 of 4**
+None found.
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 
@@ -87,7 +86,7 @@ Settings > Plenty Connect > About Encrypted link
 
 - Settings > Plenty Connect > About Encrypted link: opened a dialog
 
-- Settings > Plenty Connect > Sync now, Synced: **nothing happened**
+- Settings > Plenty Connect > Sync now, Synced: synced (the row may already read Synced)
 
 - Settings > Plenty Connect > Alarms, groups, saved timers, saved stopwatch times, world clocks and Clock's settings: changed something on the page
 
@@ -354,8 +353,6 @@ Settings > Alarms > Paused, Not paused > New alarm
 
 - Settings > Alarms > Paused, Not paused > New alarm: opened a dialog
 
-- Settings > Alarms > Paused, Not paused > Alarms, tab 1 of 4: **nothing happened**
-
 ![Settings > Alarms > Paused, Not paused > World, tab 2 of 4](shots/071-settings-alarms-paused-not-paused-world-tab-2-of-4.png)  
 Settings > Alarms > Paused, Not paused > World, tab 2 of 4
 
@@ -365,7 +362,7 @@ Settings > Alarms > Paused, Not paused > World, tab 2 of 4
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:Jq3kSx6dXwwuduiSrQQ13iOHPav9w7RkDPR9yENvnr4eq48RJg", "dev_hwGLm0HT.", "removed", null], ["s1:5C879TF_7-h9MvrtoGzD4pzN2XG7DQiqqauizL2dpgpN7R4CrM4", "dev_486iHhLO.", "on", null], ["s1:c73ShdXR9wW-Ce37S7TGsWcXVi4jiogH8uziCQSlmf-iGR1dkS2LKchQ5M1LGxNxNRoIDVHr", "dev_0CoCzIrn.", "on", null]], "records": {"alarms": {"(other)": 5, "dev_0CoCzIrn.": 1, "dev_486iHhLO.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:gjJ7KSYkRdN5688jBf2mXMH1uka7auBbU2yv85EL5lvLotFnfg", "dev_GhoUY9wt.", "removed", null], ["s1:Rj-VLmJpAScSjlY9VinFOPz8w4Bu68stjYZetWu2dpav80DV6LY", "dev_KI0_gRPF.", "on", null], ["s1:McMY1h4pyP-IaAt9qUND1emMc9zA4ZpLD8mwkSVsqz_vSlZ8y069e3gy0k2rbgFbwnuR44gW", "dev_ss9mOvps.", "on", null]], "records": {"alarms": {"(other)": 5, "dev_KI0_gRPF.": 1, "dev_ss9mOvps.": 1}}}
 
 ![reinstalled: first open 1](shots/072-reinstalled-first-open-1.png)  
 reinstalled: first open 1
@@ -379,7 +376,7 @@ reinstalled: first open 3
 ![reinstalled: after Use Plenty Connect](shots/075-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:Jq3kSx6dXwwuduiSrQQ13iOHPav9w7RkDPR9yENvnr4eq48RJg", "dev_hwGLm0HT.", "removed", null], ["s1:5C879TF_7-h9MvrtoGzD4pzN2XG7DQiqqauizL2dpgpN7R4CrM4", "dev_486iHhLO.", "on", null], ["s1:c73ShdXR9wW-Ce37S7TGsWcXVi4jiogH8uziCQSlmf-iGR1dkS2LKchQ5M1LGxNxNRoIDVHr", "dev_0CoCzIrn.", "removed", "dev_6o5hqa5xgxTQ"], ["s1:c73ShdXR9wW-Ce37S7TGsWcXVi4jiogH8uziCQSlmf-iGR1dkS2LKchQ5M1LGxNxNRoIDVHr", "dev_6o5hqa5x.", "on", null]], "records": {"alarms": {"(other)": 5, "dev_486iHhLO.": 1, "dev_6o5hqa5x.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:gjJ7KSYkRdN5688jBf2mXMH1uka7auBbU2yv85EL5lvLotFnfg", "dev_GhoUY9wt.", "removed", null], ["s1:Rj-VLmJpAScSjlY9VinFOPz8w4Bu68stjYZetWu2dpav80DV6LY", "dev_KI0_gRPF.", "on", null], ["s1:McMY1h4pyP-IaAt9qUND1emMc9zA4ZpLD8mwkSVsqz_vSlZ8y069e3gy0k2rbgFbwnuR44gW", "dev_ss9mOvps.", "removed", "dev_fKzhX8dfHcJm"], ["s1:McMY1h4pyP-IaAt9qUND1emMc9zA4ZpLD8mwkSVsqz_vSlZ8y069e3gy0k2rbgFbwnuR44gW", "dev_fKzhX8df.", "on", null]], "records": {"alarms": {"(other)": 5, "dev_KI0_gRPF.": 1, "dev_fKzhX8df.": 1}}}
 
 ![reinstalled: main screen](shots/076-reinstalled-main-screen.png)  
 reinstalled: main screen
@@ -393,7 +390,7 @@ left Plenty Connect
 ![join screen](shots/079-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:Jq3kSx6dXwwuduiSrQQ13iOHPav9w7RkDPR9yENvnr4eq48RJg", "dev_hwGLm0HT.", "removed", null], ["s1:5C879TF_7-h9MvrtoGzD4pzN2XG7DQiqqauizL2dpgpN7R4CrM4", "dev_486iHhLO.", "on", null], ["s1:c73ShdXR9wW-Ce37S7TGsWcXVi4jiogH8uziCQSlmf-iGR1dkS2LKchQ5M1LGxNxNRoIDVHr", "dev_0CoCzIrn.", "removed", "dev_6o5hqa5xgxTQ"], ["s1:c73ShdXR9wW-Ce37S7TGsWcXVi4jiogH8uziCQSlmf-iGR1dkS2LKchQ5M1LGxNxNRoIDVHr", "dev_6o5hqa5x.", "on", null]], "records": {"alarms": {"(other)": 5, "dev_486iHhLO.": 1, "dev_6o5hqa5x.": 1}}}
+- left and joined again: {"devices": [["s1:gjJ7KSYkRdN5688jBf2mXMH1uka7auBbU2yv85EL5lvLotFnfg", "dev_GhoUY9wt.", "removed", null], ["s1:Rj-VLmJpAScSjlY9VinFOPz8w4Bu68stjYZetWu2dpav80DV6LY", "dev_KI0_gRPF.", "on", null], ["s1:McMY1h4pyP-IaAt9qUND1emMc9zA4ZpLD8mwkSVsqz_vSlZ8y069e3gy0k2rbgFbwnuR44gW", "dev_ss9mOvps.", "removed", "dev_fKzhX8dfHcJm"], ["s1:McMY1h4pyP-IaAt9qUND1emMc9zA4ZpLD8mwkSVsqz_vSlZ8y069e3gy0k2rbgFbwnuR44gW", "dev_fKzhX8df.", "on", null]], "records": {"alarms": {"(other)": 5, "dev_KI0_gRPF.": 1, "dev_fKzhX8df.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -411,5 +408,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.20.2 on port 8787, data in /tmp/household-AoqdmS
+Plenty Connect 0.20.3 on port 8787, data in /tmp/household-tMKbqI
 ```

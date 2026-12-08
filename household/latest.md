@@ -1,15 +1,16 @@
 # household: success
 
-- commit: c6831bac7e5badd01c3fdf818fc43da552bd03f5
+- commit: 5a456069bbd8287724b252b7c2f0ddadd4a17b9e
 - ref: main
-- run: https://github.com/plentysoftware/plenty-clock/actions/runs/47682343248
-- time: 2026-12-06T19:49:21Z
+- run: https://github.com/plentysoftware/plenty-clock/actions/runs/47996507317
+- time: 2026-12-08T08:36:55Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+w: file:///home/runner/work/plenty-clock/plenty-clock/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/sync/SyncCore.kt:284:33 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Pair<String, FileRef>'.
 w: file:///home/runner/work/plenty-clock/plenty-clock/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/theme/PlentyRegion.kt:84:45 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-clock/plenty-clock/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/ui/PlentyUi.kt:436:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-clock/plenty-clock/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:155:16 'var statusBarColor: Int' is deprecated. Deprecated in Java.
@@ -36,7 +37,7 @@ w: file:///home/runner/work/plenty-clock/plenty-clock/.household/plenty-connect/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796585024666.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796717374114.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-clock/plenty-clock/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -46,7 +47,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 55s
+BUILD SUCCESSFUL in 2m 17s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
@@ -64,7 +65,7 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a dialog
 - Settings > Plenty Connect > About Sync in the background: opened a dialog
 - Settings > Plenty Connect > About Encrypted link: opened a dialog
-- Settings > Plenty Connect > Sync now, Synced: **nothing happened**
+- Settings > Plenty Connect > Sync now, Synced: synced (the row may already read Synced)
 - Settings > Plenty Connect > Alarms, groups, saved timers, saved stopwatch times, world clocks and Clock's settings: changed something on the page
 - Settings > Other ways to sync: opened a new screen
 - Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen
@@ -121,13 +122,12 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 - Settings > Alarms > Paused, Not paused > From your other phone (alarm): opened a new screen
 - Settings > Alarms > Paused, Not paused > Alarm From your other phone (alarm) on: changed something on the page
 - Settings > Alarms > Paused, Not paused > New alarm: opened a dialog
-- Settings > Alarms > Paused, Not paused > Alarms, tab 1 of 4: **nothing happened**
 - Settings > Alarms > Paused, Not paused > World, tab 2 of 4: opened a new screen
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:Jq3kSx6dXwwuduiSrQQ13iOHPav9w7RkDPR9yENvnr4eq48RJg", "dev_hwGLm0HT.", "removed", null], ["s1:5C879TF_7-h9MvrtoGzD4pzN2XG7DQiqqauizL2dpgpN7R4CrM4", "dev_486iHhLO.", "on", null], ["s1:c73ShdXR9wW-Ce37S7TGsWcXVi4jiogH8uziCQSlmf-iGR1dkS2LKchQ5M1LGxNxNRoIDVHr", "dev_0CoCzIrn.", "on", null]], "records": {"alarms": {"(other)": 5, "dev_0CoCzIrn.": 1, "dev_486iHhLO.": 1}}}
-- uninstalled and installed again: {"devices": [["s1:Jq3kSx6dXwwuduiSrQQ13iOHPav9w7RkDPR9yENvnr4eq48RJg", "dev_hwGLm0HT.", "removed", null], ["s1:5C879TF_7-h9MvrtoGzD4pzN2XG7DQiqqauizL2dpgpN7R4CrM4", "dev_486iHhLO.", "on", null], ["s1:c73ShdXR9wW-Ce37S7TGsWcXVi4jiogH8uziCQSlmf-iGR1dkS2LKchQ5M1LGxNxNRoIDVHr", "dev_0CoCzIrn.", "removed", "dev_6o5hqa5xgxTQ"], ["s1:c73ShdXR9wW-Ce37S7TGsWcXVi4jiogH8uziCQSlmf-iGR1dkS2LKchQ5M1LGxNxNRoIDVHr", "dev_6o5hqa5x.", "on", null]], "records": {"alarms": {"(other)": 5, "dev_486iHhLO.": 1, "dev_6o5hqa5x.": 1}}}
-- left and joined again: {"devices": [["s1:Jq3kSx6dXwwuduiSrQQ13iOHPav9w7RkDPR9yENvnr4eq48RJg", "dev_hwGLm0HT.", "removed", null], ["s1:5C879TF_7-h9MvrtoGzD4pzN2XG7DQiqqauizL2dpgpN7R4CrM4", "dev_486iHhLO.", "on", null], ["s1:c73ShdXR9wW-Ce37S7TGsWcXVi4jiogH8uziCQSlmf-iGR1dkS2LKchQ5M1LGxNxNRoIDVHr", "dev_0CoCzIrn.", "removed", "dev_6o5hqa5xgxTQ"], ["s1:c73ShdXR9wW-Ce37S7TGsWcXVi4jiogH8uziCQSlmf-iGR1dkS2LKchQ5M1LGxNxNRoIDVHr", "dev_6o5hqa5x.", "on", null]], "records": {"alarms": {"(other)": 5, "dev_486iHhLO.": 1, "dev_6o5hqa5x.": 1}}}
-2 problems
+- first install, after the Plenty Connect app: {"devices": [["s1:gjJ7KSYkRdN5688jBf2mXMH1uka7auBbU2yv85EL5lvLotFnfg", "dev_GhoUY9wt.", "removed", null], ["s1:Rj-VLmJpAScSjlY9VinFOPz8w4Bu68stjYZetWu2dpav80DV6LY", "dev_KI0_gRPF.", "on", null], ["s1:McMY1h4pyP-IaAt9qUND1emMc9zA4ZpLD8mwkSVsqz_vSlZ8y069e3gy0k2rbgFbwnuR44gW", "dev_ss9mOvps.", "on", null]], "records": {"alarms": {"(other)": 5, "dev_KI0_gRPF.": 1, "dev_ss9mOvps.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:gjJ7KSYkRdN5688jBf2mXMH1uka7auBbU2yv85EL5lvLotFnfg", "dev_GhoUY9wt.", "removed", null], ["s1:Rj-VLmJpAScSjlY9VinFOPz8w4Bu68stjYZetWu2dpav80DV6LY", "dev_KI0_gRPF.", "on", null], ["s1:McMY1h4pyP-IaAt9qUND1emMc9zA4ZpLD8mwkSVsqz_vSlZ8y069e3gy0k2rbgFbwnuR44gW", "dev_ss9mOvps.", "removed", "dev_fKzhX8dfHcJm"], ["s1:McMY1h4pyP-IaAt9qUND1emMc9zA4ZpLD8mwkSVsqz_vSlZ8y069e3gy0k2rbgFbwnuR44gW", "dev_fKzhX8df.", "on", null]], "records": {"alarms": {"(other)": 5, "dev_KI0_gRPF.": 1, "dev_fKzhX8df.": 1}}}
+- left and joined again: {"devices": [["s1:gjJ7KSYkRdN5688jBf2mXMH1uka7auBbU2yv85EL5lvLotFnfg", "dev_GhoUY9wt.", "removed", null], ["s1:Rj-VLmJpAScSjlY9VinFOPz8w4Bu68stjYZetWu2dpav80DV6LY", "dev_KI0_gRPF.", "on", null], ["s1:McMY1h4pyP-IaAt9qUND1emMc9zA4ZpLD8mwkSVsqz_vSlZ8y069e3gy0k2rbgFbwnuR44gW", "dev_ss9mOvps.", "removed", "dev_fKzhX8dfHcJm"], ["s1:McMY1h4pyP-IaAt9qUND1emMc9zA4ZpLD8mwkSVsqz_vSlZ8y069e3gy0k2rbgFbwnuR44gW", "dev_fKzhX8df.", "on", null]], "records": {"alarms": {"(other)": 5, "dev_KI0_gRPF.": 1, "dev_fKzhX8df.": 1}}}
+0 problems
 ```
