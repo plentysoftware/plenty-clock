@@ -1,9 +1,9 @@
 # sizes: success
 
-- commit: c6831bac7e5badd01c3fdf818fc43da552bd03f5
+- commit: 5a456069bbd8287724b252b7c2f0ddadd4a17b9e
 - ref: main
-- run: https://github.com/plentysoftware/plenty-clock/actions/runs/47682342861
-- time: 2026-12-06T19:23:56Z
+- run: https://github.com/plentysoftware/plenty-clock/actions/runs/47996507073
+- time: 2026-12-08T07:11:10Z
 
 ## Errors
 ```
@@ -17,10 +17,10 @@
 - small phone: stopwatch: `078-small-phone-stopwatch.png`
 - doubled saved timers: made one
 - morning read-out:
-  > Good evening.
-  > It's 7:09 p.m. on Sunday, the 6th of December.
+  > Good morning.
+  > It's 6:56 a.m. on Tuesday, the 8th of December.
   > Nothing in your calendar today.
-  > Your next alarm is tomorrow at 5:45 a.m., Up for work.
+  > Your next alarm is today at 12:45 p.m., Sam's very long alarm name, to see that it wraps and nothing runs off the card.
   > Have a great day.
 
 ## small phone, large text, sideways
@@ -92,10 +92,10 @@
 - tablet sideways, dark: stopwatch: `134-tablet-sideways-dark-stopwatch.png`
 - doubled saved timers: made one
 - morning read-out:
-  > Good evening.
-  > It's 7:17 p.m. on Sunday, the 6th of December.
+  > Good morning.
+  > It's 7:03 a.m. on Tuesday, the 8th of December.
   > Nothing in your calendar today.
-  > Your next alarm is tomorrow at 5:45 a.m., Up for work.
+  > Your next alarm is today at 12:45 p.m., Sam's very long alarm name, to see that it wraps and nothing runs off the card.
   > Have a great day.
 
 ## phone, dark without true black
@@ -120,7 +120,7 @@
 
 ## restart, still locked
 
-- alarm set for 19:23
+- alarm set for 7:10
 - restarted, not unlocked
 - restart, still locked: after the restart (locked): `152-restart-still-locked-after-the-restart-locked.png`
 - restart, still locked: the alarm ringing: `153-restart-still-locked-the-alarm-ringing.png`
