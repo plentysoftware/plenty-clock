@@ -232,129 +232,117 @@ dark (true black): first open 3
 ![dark (true black): first open 4](shots/049-dark-true-black-first-open-4.png)  
 dark (true black): first open 4
 
-![dark (true black): first open 5](shots/050-dark-true-black-first-open-5.png)  
-dark (true black): first open 5
-
-![dark (true black): first open 6](shots/051-dark-true-black-first-open-6.png)  
-dark (true black): first open 6
-
-![dark (true black): first open 7](shots/052-dark-true-black-first-open-7.png)  
-dark (true black): first open 7
-
-![dark (true black): first open 8](shots/053-dark-true-black-first-open-8.png)  
-dark (true black): first open 8
-
-![dark (true black): main screen](shots/054-dark-true-black-main-screen.png)  
+![dark (true black): main screen](shots/050-dark-true-black-main-screen.png)  
 dark (true black): main screen
 
-![dark (true black): tab Alarms, tab 1 of 4](shots/055-dark-true-black-tab-alarms-tab-1-of-4.png)  
+![dark (true black): tab Alarms, tab 1 of 4](shots/051-dark-true-black-tab-alarms-tab-1-of-4.png)  
 dark (true black): tab Alarms, tab 1 of 4
 
-![dark (true black): tab World, tab 2 of 4](shots/056-dark-true-black-tab-world-tab-2-of-4.png)  
+![dark (true black): tab World, tab 2 of 4](shots/052-dark-true-black-tab-world-tab-2-of-4.png)  
 dark (true black): tab World, tab 2 of 4
 
-![dark (true black): tab Timer, tab 3 of 4](shots/057-dark-true-black-tab-timer-tab-3-of-4.png)  
+![dark (true black): tab Timer, tab 3 of 4](shots/053-dark-true-black-tab-timer-tab-3-of-4.png)  
 dark (true black): tab Timer, tab 3 of 4
 
-![dark (true black): tab Stopwatch, tab 4 of 4](shots/058-dark-true-black-tab-stopwatch-tab-4-of-4.png)  
+![dark (true black): tab Stopwatch, tab 4 of 4](shots/054-dark-true-black-tab-stopwatch-tab-4-of-4.png)  
 dark (true black): tab Stopwatch, tab 4 of 4
 
-![dark (true black): top bar Start](shots/059-dark-true-black-top-bar-start.png)  
+![dark (true black): top bar Start](shots/055-dark-true-black-top-bar-start.png)  
 dark (true black): top bar Start
 
-![dark (true black): settings](shots/060-dark-true-black-settings.png)  
+![dark (true black): settings](shots/056-dark-true-black-settings.png)  
 dark (true black): settings
 
-![Settings > Plenty Connect](shots/061-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/057-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen
 
-![Settings > Other ways to sync](shots/062-settings-other-ways-to-sync.png)  
+![Settings > Other ways to sync](shots/058-settings-other-ways-to-sync.png)  
 Settings > Other ways to sync
 
 - Settings > Other ways to sync: opened a new screen
 
-![Settings > Your data](shots/063-settings-your-data.png)  
+![Settings > Your data](shots/059-settings-your-data.png)  
 Settings > Your data
 
 - Settings > Your data: opened a new screen
 
-![Settings > Recycle bin](shots/064-settings-recycle-bin.png)  
+![Settings > Recycle bin](shots/060-settings-recycle-bin.png)  
 Settings > Recycle bin
 
 - Settings > Recycle bin: opened a new screen
 
-![Settings > Alarms](shots/065-settings-alarms.png)  
+![Settings > Alarms](shots/061-settings-alarms.png)  
 Settings > Alarms
 
 - Settings > Alarms: opened a new screen
 
-![Settings > Ringing](shots/066-settings-ringing.png)  
+![Settings > Ringing](shots/062-settings-ringing.png)  
 Settings > Ringing
 
 - Settings > Ringing: opened a new screen
 
-![Settings > Waking up](shots/067-settings-waking-up.png)  
+![Settings > Waking up](shots/063-settings-waking-up.png)  
 Settings > Waking up
 
 - Settings > Waking up: opened a new screen
 
-![Settings > Timer and stopwatch](shots/068-settings-timer-and-stopwatch.png)  
+![Settings > Timer and stopwatch](shots/064-settings-timer-and-stopwatch.png)  
 Settings > Timer and stopwatch
 
 - Settings > Timer and stopwatch: opened a new screen
 
-![Settings > World](shots/069-settings-world.png)  
+![Settings > World](shots/065-settings-world.png)  
 Settings > World
 
 - Settings > World: opened a new screen
 
-![Settings > Nightstand](shots/070-settings-nightstand.png)  
+![Settings > Nightstand](shots/066-settings-nightstand.png)  
 Settings > Nightstand
 
 - Settings > Nightstand: opened a new screen
 
-![Settings > Home Assistant](shots/071-settings-home-assistant.png)  
+![Settings > Home Assistant](shots/067-settings-home-assistant.png)  
 Settings > Home Assistant
 
 - Settings > Home Assistant: opened a new screen
 
-![Settings > Notifications](shots/072-settings-notifications.png)  
+![Settings > Notifications](shots/068-settings-notifications.png)  
 Settings > Notifications
 
 - Settings > Notifications: opened a new screen
 
-![Settings > Permissions](shots/073-settings-permissions.png)  
+![Settings > Permissions](shots/069-settings-permissions.png)  
 Settings > Permissions
 
 - Settings > Permissions: opened a new screen
 
-![Settings > Make it yours](shots/074-settings-make-it-yours.png)  
+![Settings > Make it yours](shots/070-settings-make-it-yours.png)  
 Settings > Make it yours
 
 - Settings > Make it yours: opened a new screen
 
 - Settings > Accessibility: opened another app (com.android.chrome)
 
-![Settings > Language and region](shots/075-settings-language-and-region.png)  
+![Settings > Language and region](shots/071-settings-language-and-region.png)  
 Settings > Language and region
 
 - Settings > Language and region: opened a new screen
 
-![Settings > Format](shots/076-settings-format.png)  
+![Settings > Format](shots/072-settings-format.png)  
 Settings > Format
 
 - Settings > Format: opened a new screen
 
-![Settings > Privacy and security](shots/077-settings-privacy-and-security.png)  
+![Settings > Privacy and security](shots/073-settings-privacy-and-security.png)  
 Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen
 
 - Settings > Help: opened another app (com.android.chrome)
 
-![Settings > About](shots/078-settings-about.png)  
+![Settings > About](shots/074-settings-about.png)  
 Settings > About
 
 - Settings > About: opened a new screen
@@ -363,5 +351,5 @@ Settings > About
 ## The icon on the home screen
 
 
-![app drawer](shots/079-app-drawer.png)  
+![app drawer](shots/075-app-drawer.png)  
 app drawer
