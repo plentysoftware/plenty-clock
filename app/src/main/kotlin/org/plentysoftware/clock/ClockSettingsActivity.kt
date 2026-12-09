@@ -110,6 +110,7 @@ class ClockSettingsActivity : ClockBaseActivity() {
             context = this,
             icon = R.drawable.clk_ic_alarm,
             description = s(R.string.clk_settings_desc),
+            backupRows = org.plentysoftware.share.PlentyBackups.rows(this) { screen.draw() },
             appSections = listOf(
                 SettingsSection(
                     s(R.string.clk_section_clock), listOf(

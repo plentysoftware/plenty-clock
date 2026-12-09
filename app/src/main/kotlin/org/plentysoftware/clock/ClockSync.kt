@@ -296,6 +296,10 @@ class ClockApp : org.fossify.commons.FossifyApp() {
         started = true
         super.onCreate()
         org.plentysoftware.share.PlentyData.app = ClockData
+        // scheduled backups (Settings › Backups): the same export as Your data's
+        org.plentysoftware.share.PlentyBackups.schedule(this)
+        // Clock keeps its settings on Plenty Connect its own way (its settings record in alarms)
+        org.plentysoftware.connect.ConnectSettingsCopy.enabled = false
         // Clock's settings live in device storage (so alarms ring before the first unlock after a restart): settings
         // files, Move and Export everything carry them too (Locked.prefs is that file, moved there first if need be)
         // with every setting and its default, so a new phone gets each one (not only the ones it has set already)
