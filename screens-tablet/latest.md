@@ -1,25 +1,15 @@
 # screens-tablet: success
 
-- commit: 5a456069bbd8287724b252b7c2f0ddadd4a17b9e
+- commit: 8b4855cdceb26099bf51758a471f5efd99b6c015
 - ref: main
-- run: https://github.com/plentysoftware/plenty-clock/actions/runs/47996507230
-- time: 2026-12-08T08:59:48Z
+- run: https://github.com/plentysoftware/plenty-clock/actions/runs/48389508524
+- time: 2026-12-09T21:20:26Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-clock/plenty-clock/plenty-apps/commons/src/main/kotlin/org/plentysoftware/welcome/PlentyWelcome.kt:426:32 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
-
-> Task :plenty-apps:commons:compileDebugJavaWithJavac
-> Task :plenty-apps:commons:compressDebugJavaRes
-> Task :plenty-apps:commons:bundleLibCompileToJarDebug
-> Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
-
-> Task :app:compileFossDebugKotlin
-w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/AlarmEditActivity.kt:551:150 'static field SOFT_INPUT_ADJUST_RESIZE: Int' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/ClockSettingsActivity.kt:535:150 'static field SOFT_INPUT_ADJUST_RESIZE: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/ClockStore.kt:451:9 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'ClockStore.Held?'.
 w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/ClockStore.kt:455:13 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'ClockStore.Held?'.
 w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/ClockStore.kt:456:17 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'ClockStore.Held?'.
@@ -41,16 +31,16 @@ w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/pl
 w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/Ringing.kt:226:97 Unnecessary safe call on a non-null receiver of type 'Intent'.
 w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/Ringing.kt:633:70 The corresponding parameter in the supertype 'BaseSimpleActivity' is named 'resultData'. This may cause problems when calling this function with named arguments.
 
-> Task :app:mergeLibDexFossDebug
 > Task :app:compileFossDebugJavaWithJavac
 > Task :app:compressFossDebugJavaRes
 > Task :app:mergeFossDebugJavaResource
 > Task :app:dexBuilderFossDebug
 > Task :app:mergeProjectDexFossDebug
+> Task :app:mergeLibDexFossDebug
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796715951981.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796846109507.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-clock/plenty-clock/build/reports/problems/problems-report.html
 
@@ -60,7 +50,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 26s
+BUILD SUCCESSFUL in 2m 35s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: tablet, 1600x2560, text 1x
@@ -85,6 +75,15 @@ Screen: tablet, 1600x2560, text 1x
 - Settings > Your data > About Move to a new phone: opened a dialog
 - Settings > Your data > What's stored: opened a dialog
 - Settings > Your data > About What's stored: opened a dialog
+- Settings > Backups: opened a new screen
+- Settings > Backups > Backup folder, Not chosen: opened another app (com.google.android.documentsui)
+- Settings > Backups > About Backup folder: opened a dialog
+- Settings > Backups > Back up, Off: opened a dialog
+- Settings > Backups > About Back up: opened a dialog
+- Settings > Backups > Password for backups: opened a dialog
+- Settings > Backups > About Password for backups: opened a dialog
+- Settings > Backups > Back up now, Never: changed something on the page
+- Settings > Backups > About Back up now: opened a dialog
 - Settings > Recycle bin: opened a new screen
 - Settings > Alarms: opened a new screen
 - Settings > Alarms > Sound, Phone's sound: opened another app (com.google.android.soundpicker)
@@ -109,6 +108,7 @@ Screen: tablet, 1600x2560, text 1x
 - Settings > Plenty Connect: opened a new screen
 - Settings > Other ways to sync: opened a new screen
 - Settings > Your data: opened a new screen
+- Settings > Backups: opened a new screen
 - Settings > Recycle bin: opened a new screen
 - Settings > Alarms: opened a new screen
 - Settings > Ringing: opened a new screen
@@ -119,8 +119,8 @@ Screen: tablet, 1600x2560, text 1x
 - Settings > Home Assistant: opened a new screen
 - Settings > Notifications: opened a new screen
 - Settings > Permissions: opened a new screen
-- Settings > Make it yours: opened a new screen
-- Settings > Accessibility: opened another app (com.android.chrome)
+- Settings > Make it yours: opened another app (com.android.chrome)
+- Settings > Accessibility: opened a new screen
 - Settings > Language and region: opened a new screen
 - Settings > Format: opened a new screen
 - Settings > Privacy and security: opened a new screen
