@@ -35,10 +35,10 @@
 - phone, large text: stopwatch: `022-phone-large-text-stopwatch.png`
 - doubled saved timers: made one
 - morning read-out:
-  > Good morning.
-  > It's 6:48 a.m. on Tuesday, the 8th of December.
+  > Good evening.
+  > It's 7:55 p.m. on Wednesday, the 9th of December.
   > Nothing in your calendar today.
-  > Your next alarm is today at 12:45 p.m., Sam's very long alarm name, to see that it wraps and nothing runs off the card.
+  > Your next alarm is tomorrow at 5:45 a.m., Up for work.
   > Have a great day.
 
 ## phone, largest text, dark
@@ -110,10 +110,10 @@
 - small phone: stopwatch: `078-small-phone-stopwatch.png`
 - doubled saved timers: made one
 - morning read-out:
-  > Good morning.
-  > It's 6:56 a.m. on Tuesday, the 8th of December.
+  > Good evening.
+  > It's 8:03 p.m. on Wednesday, the 9th of December.
   > Nothing in your calendar today.
-  > Your next alarm is today at 12:45 p.m., Sam's very long alarm name, to see that it wraps and nothing runs off the card.
+  > Your next alarm is tomorrow at 5:45 a.m., Up for work.
   > Have a great day.
 
 ## small phone, large text, sideways
@@ -185,10 +185,10 @@
 - tablet sideways, dark: stopwatch: `134-tablet-sideways-dark-stopwatch.png`
 - doubled saved timers: made one
 - morning read-out:
-  > Good morning.
-  > It's 7:03 a.m. on Tuesday, the 8th of December.
+  > Good evening.
+  > It's 8:10 p.m. on Wednesday, the 9th of December.
   > Nothing in your calendar today.
-  > Your next alarm is today at 12:45 p.m., Sam's very long alarm name, to see that it wraps and nothing runs off the card.
+  > Your next alarm is tomorrow at 5:45 a.m., Up for work.
   > Have a great day.
 
 ## phone, dark without true black
@@ -213,7 +213,7 @@
 
 ## restart, still locked
 
-- alarm set for 7:10
+- alarm set for 20:17
 - restarted, not unlocked
 - restart, still locked: after the restart (locked): `152-restart-still-locked-after-the-restart-locked.png`
 - restart, still locked: the alarm ringing: `153-restart-still-locked-the-alarm-ringing.png`
