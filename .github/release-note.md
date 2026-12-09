@@ -1,3 +1,5 @@
-**Plenty Clock 0.20.3 (beta)**
+**Plenty Clock  0.20.4 (beta)**
 
-- Built on the newest shared Plenty code, so it lines up with Plenty Connect 0.20.3 (Plenty Budget is in its list of apps; Plenty Camera, which has no sync, is not). Nothing else changes.
+- **Backups:** Settings › Backups makes a copy of everything every day or week, to a folder you pick, locked with your backup password. A locked copy can go to Plenty Connect too.
+- About has a Privacy row, the same in every Plenty app.
+- Sync now says when it's done, and big backups, exports and moves never run the phone out of memory.
