@@ -9,6 +9,7 @@ Released: 0.20.4 (beta), Kotlin on plenty-apps 3c7eaa8. Next: 0.21.0, rewritten 
 - Engine (`crates/clock`, 88 tests) and app logic (`crates/logic`, 27 tests through a fake phone) on Plenty Core 0.12.0 (`plenty-core` submodule, core-0120).
 - **Phase 1 built** (`crates/app`, `android/`): tabs, first open, Alarms tab, editor with the sleep wheel, storing, ringing through the shell, Settings › Alarms and Ringing. World, Timer, Stopwatch, Nightstand, sync, backups, the takeover and the app's own ringing screen are phases 2 to 4.
 - Pixel 9a (`.debug`): rang on the minute with the app closed and the screen off, over the lock screen; Snooze set it again 10 min on.
+- **Phase 2 built** (14 Dec): World, Timer (with the interval timer), Stopwatch, the app's own ringing screen (Prove you're awake, sideways, big), Are you awake?, the upcoming notice, bedtime reminder, next calendar event, the morning read-out (speech, Plenty Weather's and Plenty To Do's shared lists, Open-Meteo), the nightstand and screen saver, both widgets, the tile's line, the shortcuts, Settings › Waking up, Morning read-out, Timer and stopwatch, World, Nightstand. Plenty Core branch `core-0120-clock2` (not merged). Sync, backups, the takeover, Share with someone and Home Assistant are phases 3 and 4.
 
 ## Decisions made for Declan
 
@@ -22,15 +23,26 @@ Released: 0.20.4 (beta), Kotlin on plenty-apps 3c7eaa8. Next: 0.21.0, rewritten 
 - Notifications › each kind's switch opens Android's page for that kind (only Android turns a channel off).
 - `VERSION_CODE` 14 (APKs 141 to 143); the release key comes from the same `PLENTY_KEY_ALIAS` secret as 0.20.4 (`plenty-maps`).
 
+- 14 Dec (phase 2): running timers ring through `alarm::plan` like alarms (so they also show as the status bar's next alarm, as Android shows every alarm clock); the interval timer's beeps through a new shell service (`beeps`); the upcoming notice, bedtime reminder, Are you awake? and the weather fetched early through new quiet wake-ups (`alarm::plan_due`). The read-out (after a stop, and Try it now) runs as a background job, as it may fetch the weather. Are you awake? shows full screen but makes no beep of its own (the shell has no one-off beep); with no answer it rings again a minute later, as 0.20.4. The stopwatch keeps wall-clock time (0.20.4 used time since start-up; a clock change moves it). World's list is the bundled database's cities under the continents and oceans (US/…, Brazil/… aliases left out). Widget style: Match the app keeps 0.20.4's rounded card; Light and Dark set a plain colour (square corners: RemoteViews can't tint the shape yet). Plenty Music: no door in Plenty Core yet, so a `plentymusic:` sound rings the phone's alarm sound (as phase 1). The phone's volume keys on the app's own ringing screen change the volume (only the shell's plain screen hands them to Clock): for the Plenty Core chat.
+
 ## Held (waiting for Declan's go)
 
 - Nothing.
 
-## Click-test first (the `.debug` build)
+## Checked on the Pixel 9a (14 Dec, phase 2 `.debug`)
 
-- An alarm two minutes ahead with the app closed; Snooze, then Stop. Holding cards and the ⋮ menus; a group's switch.
+- Phase 1's missed checks: Show alarms opens the Alarms tab; holding cards, both ⋮ menus (fixed), New group, chips, Rename, Remove group, a group's switch; Settings › Alarms, Waking up, Timer and stopwatch, Privacy.
+- World (add, Compare times, move, remove), Timer (a named timer rang in the background, the app's ringing screen, +1 min, Stop; saved timers; the interval timer's beeps to "All done"), Stopwatch (laps, fastest and slowest, saved time), a Quick nap with the app closed: the notification's Stop opened the ringing screen, the slide, a wrong word, the right word; Are you awake? asked a minute later and rang again with no answer; Snooze. Nightstand from ⋮ and from a place; shortcuts set (old `do` extra too); the tile added and removed; the next calendar event (calendar asked when turned on; revoked after); Try it now read aloud; Weather for found Townsville.
+
+## Click-test first (needs Declan)
+
+- A ring over the lock screen with the phone locked (the app's own screen when unlocked since the start; the plain one after a restart); placing both widgets and Widget style; the screen saver; a ringing alarm turned sideways; Big words and buttons.
 
 ## For the Plenty Core chat
+
+- Branch `core-0120-clock2` (Clock's phase 2): quiet wake-ups, `Ring::stop_opens`, `notify::Notice`, `beeps`, `widget::refresh`/`set_tile`/`provider_of`, `WidgetView::zone`/`shown`, `family::read_shared`, `open_system("tts")`. Merge into core-0120 when happy.
+- `PlentyMenu` calls `closed()` before `picked(i)`: an app that clears its menu number in `closed` can't tell which menu was picked (Clock's ⋮ menus did nothing in phase 1). Clock now keeps `menu-was`; consider calling `picked` first.
+- Volume keys on an app's own ringing screen (`Ring::app_screen`); hiding the system bars (the nightstand); a one-off beep; a Plenty Music door (`plentymusic:` play and pause); a dialog's text box taking focus by itself.
 
 - `files::open_system("sound")` (Android's Sound settings) for the warning card's alarm volume.
 - `WarningCard` speaks "…Stop.. 1 more thing": its spoken label adds ". " after a line that already ends with one.

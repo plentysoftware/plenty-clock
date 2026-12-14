@@ -251,7 +251,7 @@ export component ClockWindow inherits PlentyWindow {
         : (root.menu != 0 ? 1 : 0) + (root.dialog != 0 ? 1 : 0)
         + (root.screen == 0 && root.selecting ? 1 : 0)
         + (root.screen == 0 && root.tab != 0 ? 1 : 0)
-        + (root.screen != 0 && root.screen != 2 && root.screen != 10 && root.screen != 11 ? 1 : 0);
+        + (root.screen != 0 && root.screen != 2 ? 1 : 0);
     go-back => {
         if (root.lock-shown) { root.lock-cancel(); }
         else if (root.menu != 0) { root.menu = 0; }
@@ -262,6 +262,8 @@ export component ClockWindow inherits PlentyWindow {
         else if (root.screen == 3) { root.editor-back(); }
         else if (root.screen == 5) { root.screen = 1; }
         else if (root.screen == 12) { root.night-left(); }
+        // Back does nothing while it rings or asks: Snooze, Stop or I'm awake
+        else if (root.screen == 10 || root.screen == 11) { }
         else if (root.screen == 13) { root.screen = 0; }
         else { root.screen = 0; }
     }

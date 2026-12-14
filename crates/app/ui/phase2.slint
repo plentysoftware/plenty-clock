@@ -711,7 +711,7 @@ export component RingScreen inherits Rectangle {
     if root.width > root.height: HorizontalLayout {
         padding: 24px;
         padding-top: PlentyTheme.inset-top + 16px;
-        padding-bottom: PlentyTheme.inset-bottom + 16px;
+        padding-bottom: max(PlentyTheme.inset-bottom, PlentyTheme.keyboard) + 16px;
         padding-left: 48px;
         padding-right: 48px;
         spacing: 32px;
@@ -730,10 +730,12 @@ export component RingScreen inherits Rectangle {
     }
     if root.width <= root.height: VerticalLayout {
         padding: 24px;
-        padding-top: PlentyTheme.inset-top + 48px;
-        padding-bottom: PlentyTheme.inset-bottom + 24px;
-        spacing: 24px;
-        RingWords { vertical-stretch: 1; alignment: LayoutAlignment.start; kind: root.kind; time: root.time; half: root.half; label: root.label; date: root.date; scale: root.scale; }
+        padding-top: PlentyTheme.keyboard > 0 ? PlentyTheme.inset-top + 8px : PlentyTheme.inset-top + 48px;
+        padding-bottom: max(PlentyTheme.inset-bottom, PlentyTheme.keyboard) + 24px;
+        spacing: PlentyTheme.keyboard > 0 ? 8px : 24px;
+        // with the keyboard up, the words shrink to the time so the word to type and the box stay in view
+        if PlentyTheme.keyboard > 0: Text { text: root.time + " " + root.half; color: PlentyTheme.on-bar; font-size: 1.6rem; horizontal-alignment: center; }
+        if PlentyTheme.keyboard == 0: RingWords { vertical-stretch: 1; alignment: LayoutAlignment.start; kind: root.kind; time: root.time; half: root.half; label: root.label; date: root.date; scale: root.scale; }
         RingButtons {
             more: root.more; no-more: root.no-more; stop: root.stop; slide: root.slide; challenge: root.challenge;
             proving: root.proving; big: root.big; scale: root.scale; word: root.word; word-spoken: root.word-spoken;
