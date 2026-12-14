@@ -516,6 +516,23 @@ pub fn interval_start(phone: &dyn Phone, clock: &Clock) -> Interval {
     iv
 }
 
+/// Carries on an interval timer started at `started` (the takeover), with its beeps.
+pub fn put_interval(phone: &dyn Phone, started: i64, work: i64, rest: i64, rounds: i64) {
+    let (work, rest, rounds) = clock::timers::interval_settings(work, rest, rounds);
+    let iv = Interval {
+        started,
+        work,
+        rest,
+        rounds,
+    };
+    let text =
+        json!({"started": iv.started, "work": work, "rest": rest, "rounds": rounds}).to_string();
+    if phone.device_write(INTERVAL_FILE, text.as_bytes()).is_err() {
+        phone.log("interval: not written");
+    }
+    phone.beeps_start(&iv.beeps());
+}
+
 /// Stops the interval timer (`tell_shell`: the beeps are still going).
 pub fn interval_stop(phone: &dyn Phone, tell_shell: bool) {
     if phone.device_write(INTERVAL_FILE, b"{}").is_err() {

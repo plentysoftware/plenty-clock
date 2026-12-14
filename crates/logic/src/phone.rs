@@ -75,6 +75,14 @@ pub trait Phone {
     fn device_read(&self, name: &str) -> Option<Vec<u8>>;
     /// Writes a file in device-protected storage, whole.
     fn device_write(&self, name: &str, bytes: &[u8]) -> Result<(), String>;
+    /// The device-protected files folder (0.20.4's small settings files are beside it, in `shared_prefs`).
+    fn device_dir(&self) -> Option<std::path::PathBuf> {
+        None
+    }
+    /// Time since the phone started, sleep included (Android's `elapsedRealtime`), in ms; 0 when not known.
+    fn since_boot_ms(&self) -> i64 {
+        0
+    }
     /// The phone has been unlocked since it started (the usual storage can be read).
     fn unlocked(&self) -> bool {
         true

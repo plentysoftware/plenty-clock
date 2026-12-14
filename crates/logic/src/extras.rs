@@ -50,6 +50,9 @@ pub fn dues(phone: &dyn Phone, clock: &Clock) -> Vec<Due> {
             {
                 out.push(Due::new(&format!("bedtime:{id}"), at));
             }
+            if let Some(at) = crate::ha::lights_at(s, a, ring).filter(|t| *t > now) {
+                out.push(Due::new(&format!("lights:{id}"), at));
+            }
             let readout = clock::readout::wanted(&a.readout, a.is_wake(), s.bool("readout"));
             if let Some(at) =
                 early_at(ring, false, 0, readout && s.bool("readout_weather")).filter(|t| *t > now)
@@ -83,6 +86,11 @@ pub fn due(phone: &dyn Phone, clock: &mut Clock, due_id: &str) -> bool {
         }
         "early" => {
             phone.run_job(crate::readout::WEATHER_JOB);
+            false
+        }
+        "lights" => {
+            // Home Assistant's wake-up lights: a background job on a network, never waited on
+            phone.run_job(&format!("{}lights:{id}", crate::ha::JOB));
             false
         }
         "awake" => {
