@@ -1,9 +1,9 @@
 # screens-sideways: success
 
-- commit: 12c2f74921733c77dbd97e9ada35561736478510
+- commit: 4b937ebc20db3062e315b8dea619cd1082e15b8f
 - ref: main
-- run: https://github.com/plentysoftware/plenty-clock/actions/runs/49292248449
-- time: 2026-12-14T13:28:27Z
+- run: https://github.com/plentysoftware/plenty-clock/actions/runs/49292340254
+- time: 2026-12-14T13:28:17Z
 
 ## Errors
 ```
@@ -41,7 +41,7 @@ w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/pl
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797253336667.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797253351998.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-clock/plenty-clock/build/reports/problems/problems-report.html
 
@@ -51,7 +51,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 52s
+BUILD SUCCESSFUL in 2m 2s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: sideways, 2400x1080, text 1x
@@ -70,7 +70,7 @@ Screen: sideways, 2400x1080, text 1x
 - Settings > Your data: opened a new screen
 - Settings > Your data > Choose what to export: opened a dialog
 - Settings > Your data > About Choose what to export: opened a dialog
-- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
+- Settings > Your data > Choose what to import: opened another app (com.google.android.apps.nexuslauncher)
 - Settings > Your data > About Choose what to import: opened a dialog
 - Settings > Your data > Move to a new phone: opened a new screen
 - Settings > Your data > About Move to a new phone: opened a dialog
