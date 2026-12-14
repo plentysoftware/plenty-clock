@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The names and icon colour Android shows (0.20.4's), the only words Android needs outside Rust -->
+<resources>
+    <string name="app_name">Plenty Clock</string>
+    <string name="app_home_name">Clock</string>
+    <string name="clk_tile_next">Next alarm</string>
+    <color name="clock_icon_background">#FF3B4A57</color>
+</resources>

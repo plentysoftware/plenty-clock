@@ -100,12 +100,15 @@ pub fn vibration_for(a: &Alarm, settings: &clock::settings::Settings) -> Vibrati
 /// One ring: everything the shell needs to ring it without the app.
 pub fn ring_for(ring_id: &str, a: &Alarm, at: i64, clock: &Clock, snoozes_done: i64) -> Ring {
     let s = &clock.settings;
-    let h24 = clock.state.h24;
-    let time = clock::format::time_text(a.hour, a.minute, h24);
+    // the screen shows the time big already: the line under it is the label, or the alarm's kind
     let text = if a.label.trim().is_empty() {
-        time
+        crate::w(if a.is_wake() {
+            "clk_type_wake"
+        } else {
+            "clk_type_standard"
+        })
     } else {
-        format!("{time} · {}", a.label.trim())
+        a.label.trim().to_string()
     };
     let can = clock::snooze::can_snooze(s.int("snooze_limit"), snoozes_done);
     let mins = clock::snooze::minutes(
@@ -245,7 +248,7 @@ mod tests {
             .set("snooze_limit", &serde_json::json!(2))
             .unwrap();
         let r = ring_for("x", &a, 5, &c, 0);
-        assert_eq!(r.text, "7:00 am · Work");
+        assert_eq!(r.text, "Work");
         assert_eq!(r.snooze, "Snooze 10 min");
         assert_eq!(r.sound, "", "Plenty Music rings the phone's sound for now");
         assert_eq!(r.vibration.timings, vec![0, 110, 120, 160, 900]);

@@ -74,6 +74,10 @@
     "clk_volume_snooze": "Snooze",
     "clk_no_group": "None",
     "clk_before_an_alarm": "Before an alarm",
-    "clk_what_clock_tells": "What Clock tells you about"
+    "clk_what_clock_tells": "What Clock tells you about",
+    "clk_less_15": "15 min less",
+    "clk_more_15": "15 min more",
+    "clk_online_weather": "Open-Meteo, for the morning read-out's weather: only once you choose a place, and only over https.",
+    "clk_online_ha": "Home Assistant: only once you set it up, through Plenty Connect or straight to it on your own network."
   }
 }

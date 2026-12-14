@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Plenty Clock app icon. Written by plenty-fdroid/tools/make_icons.py. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:translateX="16.8" android:translateY="16.8" android:scaleX="0.62" android:scaleY="0.62">
+        <path android:pathData="M26 34l14-14M94 34L80 20" android:fillColor="#FF000000" android:strokeColor="#FFFFC23D" android:strokeWidth="8" android:strokeLineCap="round" />
+        <path android:pathData="M22,64a38,38 0 1 0 76,0a38,38 0 1 0 -76,0z" android:fillColor="#FFFFF8EC" />
+        <path android:pathData="M22,64a38,38 0 1 0 76,0a38,38 0 1 0 -76,0z" android:strokeColor="#FFFFC23D" android:strokeWidth="5" />
+        <path android:pathData="M60 34v4M60 90v4M30 64h4M86 64h4" android:fillColor="#FF000000" android:strokeColor="#FF3B4A57" android:strokeWidth="4" android:strokeLineCap="round" />
+        <path android:pathData="M60 64L82 52" android:fillColor="#FF000000" android:strokeColor="#FF3B4A57" android:strokeWidth="6" android:strokeLineCap="round" />
+        <path android:pathData="M60 64L45 55" android:fillColor="#FF000000" android:strokeColor="#FFFF6B5B" android:strokeWidth="7" android:strokeLineCap="round" />
+        <path android:pathData="M55,64a5,5 0 1 0 10,0a5,5 0 1 0 -10,0z" android:fillColor="#FF3B4A57" />
+        <path android:pathData="M44 100l-5 8M76 100l5 8" android:fillColor="#FF000000" android:strokeColor="#FFFFF8EC" android:strokeWidth="6" android:strokeLineCap="round" />
+    </group>
+</vector>
