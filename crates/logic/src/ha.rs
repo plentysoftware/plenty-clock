@@ -400,17 +400,17 @@ mod tests {
             .unwrap();
         let sent = http.0.lock().unwrap().clone();
         assert_eq!(
-            sent[1].0,
+            sent[2].0,
             "POST http://ha.lan:8123/api/services/light/turn_on"
         );
-        assert!(sent[1].1.contains("\"transition\":900"));
-        assert_eq!(sent[1].2, "Bearer tok");
+        assert!(sent[2].1.contains("\"transition\":900"));
+        assert_eq!(sent[2].2, "Bearer tok");
         assert_eq!(
-            sent[2].0,
+            sent[3].0,
             "POST http://ha.lan:8123/api/events/plenty_clock_alarm"
         );
-        assert!(sent[2].1.contains("\"event\":\"rang\""));
-        assert!(sent[2].1.contains("\"time\":\"06:00\""));
+        assert!(sent[3].1.contains("\"event\":\"rang\""));
+        assert!(sent[3].1.contains("\"time\":\"06:00\""));
     }
 
     #[test]
