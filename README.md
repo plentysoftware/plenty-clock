@@ -48,18 +48,19 @@ Plenty Clock has your alarms, timers, stopwatch and world clocks in one simple a
 ## What it does
 
 - **Wake-up and standard alarms**: A wake-up alarm has a colourful sleep wheel (green for 7 to 9 hours, yellow a bit under, red well under), bedtimes between sleep cycles and a bedtime reminder. A standard alarm is for everything else.
-- **Alarms your way**: Repeat on the days you pick, or ring on a set date. Your own sound or wake-up music from Plenty Music, getting louder slowly, five vibration patterns, snooze length, a snooze limit and snoozes that get shorter.
+- **Alarms your way**: Repeat on the days you pick, or ring on a set date. Your own sound (wake-up music from Plenty Music is coming back soon: until then such an alarm rings with the phone's alarm sound), getting louder slowly, five vibration patterns, snooze length, a snooze limit and snoozes that get shorter.
 - **Groups and pausing**: Put alarms in groups ("Work week", "Night shift") and turn a whole group on or off. Pause every alarm until a day you pick, skip public holidays, or turn off just the next ring from the "upcoming alarm" notice.
 - **Prove you're awake**: Type a word (or shake the phone) before an alarm stops, slide to stop so a sleepy tap can't, and "Are you awake?" a few minutes later.
 - **Morning read-out**: After a wake-up alarm, a good morning read aloud: the date, the weather, today's calendar and to-dos, your next alarm and a thought for the day.
 - **Home Assistant**: An alarm can start a scene as it rings ("Wake up"), lights can come on slowly before you wake, and alarm events can run your own automations, through Plenty Connect or straight to Home Assistant.
+- **Nothing stops your alarms by surprise**: a card on the Alarms tab warns you if something would stop an alarm ringing (notifications off, alarms not allowed to ring on time, the alarm volume at 0, battery saving) and Fix it takes you there.
 - **Next up**: Your next alarm at the top of the screen, a note if an alarm was missed, and (if you turn it on) your next calendar event.
 - **Rings after a restart**: Alarms ring even if the phone restarted overnight and hasn't been unlocked yet.
 - **Timers**: As many as you like at once, named, repeating if you like, and saved timers you can add, change and reorder. Plus an interval timer for workouts.
 - **Stopwatch**: Laps with the fastest and slowest marked, still running when you close the app. Save laps and time with a name, then share them or save them as a file.
 - **World clocks**: Other cities with how far ahead or behind they are, and Compare times: slide to any time and see it everywhere.
 - **Bedside**: A big, dim nightstand clock (also the phone's screen saver), two home-screen widgets, a quick settings tile and app-icon shortcuts.
-- **Plenty Connect**: Alarms, groups, timers, saved times, cities and Clock's settings saved to your household server, and back on a new phone straight away. Sync and back up with your household's own server, over an encrypted link. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
+- **Plenty Connect**: Alarms, groups, timers, saved times, cities and Clock's settings saved to your household server, and back on a new phone straight away. Sync and back up with your household's own server, over an encrypted link. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something. You choose what Clock sends (alarms and groups, timers and saved times, world clocks, settings), and the page says what always stays on this phone.
 - **Sync with your other phone**: no server needed. Pair two phones once with a QR code, and your alarms, timers, world clocks and settings stay the same on both, encrypted, over your Wi-Fi (or through a folder you pick).
 - **Share with someone**: give an alarm or a world clock to someone else's phone with a QR code (hold it in the list, then Share with someone).
 - **Move your data**: back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.
@@ -382,15 +383,21 @@ Still stuck? [Open an issue](https://github.com/plentysoftware/plenty-clock/issu
 
 ## Build
 
+Plenty Clock is written in Rust on [Plenty Core](https://github.com/plentysoftware/plenty-core) (the shared Plenty code, a submodule), with its screens in [Slint](https://slint.dev).
+
 ```
 git clone --recurse-submodules https://github.com/plentysoftware/plenty-clock
 cd plenty-clock
-./gradlew :app:assembleFossDebug
+cargo test --workspace
+cd crates/app
+ANDROID_JAR="$ANDROID_HOME/platforms/android-36/android.jar" cargo ndk --platform 26 -t arm64-v8a -o jniLibs build --release
+cd ../..
+./gradlew -p android assembleDebug
 ```
 
 ## Credits
 
-Built on [Fossify Commons](https://github.com/FossifyOrg/Commons) (GPL-3.0). Thank you to the Fossify team and everyone who worked on Simple Mobile Tools before them.
+Built on [Plenty Core](https://github.com/plentysoftware/plenty-core) and [Slint](https://slint.dev). Versions up to 0.20.4 were built on [Fossify Commons](https://github.com/FossifyOrg/Commons) (GPL-3.0): thank you to the Fossify team and everyone who worked on Simple Mobile Tools before them.
 
 And the libraries in every Plenty app (Android Jetpack, Material Components, Glide, ZXing and more): [every one, with its licence](https://apps.plentysoftware.org/credits/).
 
