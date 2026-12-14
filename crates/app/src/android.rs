@@ -18,19 +18,6 @@ fn now() -> i64 {
     crate::now_ms()
 }
 
-/// Time since the phone started, sleep included (Android's `elapsedRealtime`: `/proc/uptime`'s first number).
-fn since_boot_ms() -> i64 {
-    std::fs::read_to_string("/proc/uptime")
-        .ok()
-        .and_then(|t| {
-            t.split_whitespace()
-                .next()
-                .and_then(|n| n.parse::<f64>().ok())
-        })
-        .map(|s| (s * 1000.0) as i64)
-        .unwrap_or(0)
-}
-
 /// The app's short name on Plenty Connect (the Kotlin `Connect.appKey`).
 pub(crate) const APP: &str = "clock";
 
@@ -274,7 +261,7 @@ macro_rules! shell_phone {
                 plenty_shell::device::dir(self.$p())
             }
             fn since_boot_ms(&self) -> i64 {
-                since_boot_ms()
+                plenty_shell::phone::since_boot_ms(self.$p())
             }
             fn run_job(&self, job: &str) {
                 let network = job == clock_logic::readout::WEATHER_JOB
