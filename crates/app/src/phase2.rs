@@ -336,9 +336,19 @@ pub(crate) fn ring_check(win: &ClockWindow, st: &mut St, phone: &dyn AppPhone) -
             if win.get_screen() != 10 {
                 st.p2.ring_back = win.get_screen();
             }
+            // Android started the screen again mid-ring: the challenge comes back as it was
+            let kept = RING_KEPT
+                .lock()
+                .ok()
+                .and_then(|k| k.clone())
+                .filter(|(kid, _, _)| *kid == id);
             st.p2.ring = Some(id);
-            st.p2.proving = false;
+            st.p2.proving = kept.is_some();
             st.p2.word.clear();
+            if let Some((_, word, from)) = kept {
+                st.p2.word = word;
+                st.p2.shakes_from = from;
+            }
             win.global::<crate::RingG>().set_typed(SharedString::new());
             win.global::<crate::RingG>().set_wrong(SharedString::new());
             phone.over_lock(true);
@@ -355,7 +365,20 @@ pub(crate) fn ring_check(win: &ClockWindow, st: &mut St, phone: &dyn AppPhone) -
     }
 }
 
+/// The challenge in progress, by ring: kept for the process's life, so a screen Android starts again mid-ring
+/// carries on with it (the ring id, the word, the shakes counted before).
+static RING_KEPT: std::sync::Mutex<Option<(String, String, u32)>> = std::sync::Mutex::new(None);
+
+fn keep_ring(id: &str, word: &str, shakes_from: u32) {
+    if let Ok(mut k) = RING_KEPT.lock() {
+        *k = Some((id.to_string(), word.to_string(), shakes_from));
+    }
+}
+
 fn leave_ring(win: &ClockWindow, st: &mut St, phone: &dyn AppPhone) {
+    if let Ok(mut k) = RING_KEPT.lock() {
+        *k = None;
+    }
     st.p2.ring = None;
     st.p2.proving = false;
     phone.over_lock(false);
@@ -924,6 +947,7 @@ pub(crate) fn wire(win: &ClockWindow, st: &Rc<RefCell<St>>, phone: &Rc<dyn AppPh
             let before = s.p2.word.clone();
             s.p2.word = ringing::word(random(), Some(&before));
             s.p2.shakes_from = SHAKES.load(Ordering::Relaxed);
+            keep_ring(&id, &s.p2.word, s.p2.shakes_from);
             show_ring(&win, s, phone);
             return;
         }
@@ -963,7 +987,9 @@ pub(crate) fn menu_picked(
     let id = st.p2.held.clone();
     match (which, i) {
         (4, 0 | 1) => world::move_city(phone, &mut st.clock, &id, if i == 0 { -1 } else { 1 }),
-        (4, 2) => say(win, Some(w("clk_share_soon"))),
+        (4, 2) => crate::phase3::soon(win, move |win, st, phone| {
+            crate::phase3::share(win, st, phone, std::slice::from_ref(&id))
+        }),
         (4, 3) => {
             let name = st
                 .clock

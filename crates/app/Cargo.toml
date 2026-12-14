@@ -20,6 +20,9 @@ plenty-ui = { path = "../../plenty-core/crates/plenty-ui" }
 plenty-shell = { path = "../../plenty-core/crates/plenty-shell" }
 plenty-store = { path = "../../plenty-core/crates/plenty-store" }
 plenty-sync = { path = "../../plenty-core/crates/plenty-sync" }
+plenty-backup = { path = "../../plenty-core/crates/plenty-backup" }
+plenty-model = { path = "../../plenty-core/crates/plenty-model" }
+plenty-crypto = { path = "../../plenty-core/crates/plenty-crypto" }
 serde_json = { version = "1", features = ["preserve_order"] }
 slint = { path = "/home/dev/plenty/trial-deps/slint-a11y-a7e339888/api/rs/slint", default-features = false, features = ["std", "compat-1-2", "backend-android-activity-06", "accessibility", "renderer-femtovg"] }
 
