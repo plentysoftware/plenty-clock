@@ -61,6 +61,10 @@ pub struct Fake {
     pub jobs: RefCell<Vec<String>>,
     /// The tile's line, as last set.
     pub tile: RefCell<String>,
+    /// The device-protected files folder on disk (the takeover's tests).
+    pub device: Option<std::path::PathBuf>,
+    /// Time since the phone started (ms).
+    pub boot: i64,
 }
 
 impl Fake {
@@ -91,6 +95,8 @@ impl Fake {
             fetched: RefCell::new(Vec::new()),
             jobs: RefCell::new(Vec::new()),
             tile: RefCell::new(String::new()),
+            device: None,
+            boot: 0,
         }
     }
 
@@ -130,6 +136,12 @@ impl Phone for Fake {
     fn plan(&self, rings: &[Ring]) -> Result<(), String> {
         self.plans.borrow_mut().push(rings.to_vec());
         Ok(())
+    }
+    fn device_dir(&self) -> Option<std::path::PathBuf> {
+        self.device.clone()
+    }
+    fn since_boot_ms(&self) -> i64 {
+        self.boot
     }
     fn device_read(&self, name: &str) -> Option<Vec<u8>> {
         self.files.borrow().get(name).cloned()

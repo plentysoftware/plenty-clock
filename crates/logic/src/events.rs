@@ -34,6 +34,16 @@ pub fn answer(phone: &dyn Phone, clock: &mut Clock, ring_id: &str, how: Answer) 
     }
     let (aid, _) = alarm_id(ring_id);
     let aid = aid.to_string();
+    ha_jobs(
+        phone,
+        clock,
+        if how == Answer::Snooze {
+            "snoozed"
+        } else {
+            "stopped"
+        },
+        &aid,
+    );
     match how {
         Answer::Snooze => {
             if !snooze(phone, clock, &aid) {
@@ -46,6 +56,15 @@ pub fn answer(phone: &dyn Phone, clock: &mut Clock, ring_id: &str, how: Answer) 
         }
     }
     replan(phone, clock);
+}
+
+/// Home Assistant's scene and events for an alarm, as background jobs (never waited on).
+fn ha_jobs(phone: &dyn Phone, clock: &Clock, what: &str, id: &str) {
+    if let Some(a) = clock.alarm(id) {
+        for job in crate::ha::jobs_for(&clock.settings, what, id, a) {
+            phone.run_job(&job);
+        }
+    }
 }
 
 /// What a ringing alarm's own "Prove you're awake" is ("off", "type" or "shake"): its own, or Settings'.
@@ -130,6 +149,7 @@ pub fn handle(phone: &dyn Phone, clock: &mut Clock, event: &Event) {
                     .snoozes
                     .insert(aid.clone(), Snooze { until: 0, done: 0 });
                 rang(phone, clock, &aid);
+                ha_jobs(phone, clock, "rang", &aid);
             }
             phone.log("alarm: fired");
         }
