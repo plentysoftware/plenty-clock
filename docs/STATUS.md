@@ -4,8 +4,6 @@
 
 Released: 0.20.4 (beta), Kotlin. Ready, not released: **0.21.0** (`VERSION_CODE` 14), rewritten in Rust, branch `rust` (phases 1 to 4 built, 14 Dec). Release note, README and `docs/REWRITE.md` (all ticked or explained) are done. Plenty Core: branch `core-0120-clock4` (1c20ca1, from `core-0120-clock3`; not merged).
 
-## What's in it
-
 - Engine (`crates/clock`), app logic (`crates/logic`, tested on the computer through a fake phone), Slint app (`crates/app`), `android/` (manifest, stubs). Every screen and feature of 0.20.4; the takeover of 0.20.4's data inside `Clock::open`.
 - Phase 4: Sync with another device and Sync through a folder on Core's new runner (`plenty_sync::phone::{runner, keep}`); the week starts where the phone's calendar says (Australia: Monday); the Home Assistant token hidden as it's typed; volume keys on the app's own ringing screen (the shell's `PlentyActivity`); the alarm volume's Fix it opens Android's Sound settings.
 
@@ -37,6 +35,4 @@ Released: 0.20.4 (beta), Kotlin. Ready, not released: **0.21.0** (`VERSION_CODE`
 - Merge `core-0120-clock2`, `-clock3` and `-clock4` into core-0120 when happy. clock4: `phone::{keep, runner}` (any app: Plenty To Do next), `nearby::Wifi`/`PlentyNsd`, `secret::KeystoreSealer`, `phone::first_day` + `Region::with_phone_first_day` + `Ctx::phone_first_day`, `PlentyActivity`, `notify::step_alarm_volume`, phone `Store::changed_of` defaults to the Kotlin's fields, the Kotlin phone's Clock modes.
 - Still wanted: a Plenty Music door; a dialog's text box taking focus by itself (typing goes to the page's search box); `PlentyMenu` calling `closed()` before `picked(i)`; `WarningCard`'s spoken label can double a full stop; `SendOnceDialog` with one button (pairing shows Done and Cancel).
 
-## For the Plenty Connect chat
-
-- Nothing.
+## For the Plenty Connect chat: nothing.
