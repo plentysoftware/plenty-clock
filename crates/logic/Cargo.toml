@@ -1,0 +1,21 @@
+[package]
+name = "clock-logic"
+description = "Plenty Clock's app logic without screens: keeping alarms and groups, planning every ring through the shell, the locked copy, the shell's alarm events, the warning card, the Alarms tab and the editor, all testable on a computer through the Phone trait"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+clock = { path = "../clock" }
+jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+plenty-shell = { path = "../../plenty-core/crates/plenty-shell" }
+plenty-store = { path = "../../plenty-core/crates/plenty-store" }
+plenty-ui = { path = "../../plenty-core/crates/plenty-ui" }
+plenty-crypto = { path = "../../plenty-core/crates/plenty-crypto" }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true
