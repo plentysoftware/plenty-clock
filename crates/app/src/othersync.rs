@@ -696,7 +696,10 @@ fn pair_show(win: &ClockWindow, phone: &dyn AppPhone) {
                     &w("plenty_sync_qr"),
                     &fill("plenty_core_sync_qr_hint", &[&w("app_name")]),
                 );
-                win.global::<crate::P3G>().set_so_another(w("cancel").into());
+                // only one way to close it: the code stops working when it closes
+                let g = win.global::<crate::P3G>();
+                g.set_so_another(word("plenty_done").into());
+                g.set_so_done(w("cancel").into());
             });
         }),
         checker(win),
