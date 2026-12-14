@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Plenty Connect, the read-out's weather (Open-Meteo, https only) and Home Assistant -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- an alarm clock: rings on time (Android grants this to alarm clock apps), as 0.20.4 -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+    <!-- the ringing screen over the lock screen, and the ringing itself -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- only for the next calendar event, skipping holidays and the read-out (asked for only then) -->
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <!-- only to ask to run unrestricted by battery saving (Settings, Permissions; the warning card) -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <!-- Today's weather and to-dos from Plenty Weather and Plenty To Do: declared exactly as in 0.20.4 -->
+    <permission android:name="org.plentysoftware.permission.SHARE_TODAY" android:protectionLevel="signature" />
+    <uses-permission android:name="org.plentysoftware.permission.SHARE_TODAY" />
+    <queries>
+        <package android:name="org.plentysoftware.music" />
+        <package android:name="org.plentysoftware.weather" />
+        <package android:name="org.plentysoftware.todo" />
+        <provider android:authorities="org.plentysoftware.weather.today" />
+        <provider android:authorities="org.plentysoftware.todo.today" />
+        <package android:name="org.plentysoftware.weather.debug" />
+        <package android:name="org.plentysoftware.todo.debug" />
+        <provider android:authorities="org.plentysoftware.weather.debug.today" />
+        <provider android:authorities="org.plentysoftware.todo.debug.today" />
+        <!-- the phone's voices, for reading aloud -->
+        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
+    </queries>
+    <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher"
+        android:allowBackup="false" android:extractNativeLibs="false" android:appCategory="productivity">
+        <!-- the Rust library plenty-shell loads when the app isn't open (alarms, boot, ringing) -->
+        <meta-data android:name="org.plentysoftware.rust_lib" android:value="plenty_clock" />
+        <activity android:name="android.app.NativeActivity" android:exported="true" android:label="@string/app_home_name"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|density|fontScale|uiMode">
+            <meta-data android:name="android.app.lib_name" android:value="plenty_clock" />
+        </activity>
+        <!-- 0.20.4's main activity's name, kept so home-screen icons and pinned shortcuts keep working; it opens for
+             the launcher and for Android's "Show alarms" (the status bar's alarm, other apps) -->
+        <activity-alias android:name="org.plentysoftware.clock.MainActivity" android:exported="true"
+            android:label="@string/app_home_name" android:targetActivity="android.app.NativeActivity">
+            <!-- NativeActivity reads the library from the component it was started as: the alias needs it too -->
+            <meta-data android:name="android.app.lib_name" android:value="plenty_clock" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SHOW_ALARMS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity-alias>
+        <!-- alarms: 0.20.4's receiver name (alarms it set still point at it), plenty-shell's PlentyAlarm inside -->
+        <receiver android:name="org.plentysoftware.clock.AlarmReceiver" android:directBootAware="true" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+        <service android:name="org.plentysoftware.shell.PlentyRing" android:directBootAware="true" android:exported="false"
+            android:foregroundServiceType="systemExempted|mediaPlayback" />
+        <activity android:name="org.plentysoftware.shell.PlentyRingScreen" android:directBootAware="true"
+            android:exported="false" android:excludeFromRecents="true" android:launchMode="singleInstance"
+            android:showWhenLocked="true" android:turnScreenOn="true" android:taskAffinity="${applicationId}.ringing"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+        <service android:name="org.plentysoftware.shell.PlentySpeak" android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+        <!-- the screen saver: 0.20.4's name, kept so the person's choice stays -->
+        <service android:name="org.plentysoftware.clock.NightstandDream" android:exported="true" android:label="@string/app_name"
+            android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.dreams.DreamService" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data android:name="org.plentysoftware.dream_open" android:value="nightstand" />
+        </service>
+        <!-- the Quick Settings tile "Next alarm": 0.20.4's name, kept so an added tile stays; opens the Alarms tab -->
+        <service android:name="org.plentysoftware.clock.NextAlarmTile" android:exported="true"
+            android:icon="@drawable/clk_ic_alarm" android:label="@string/clk_tile_next"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data android:name="org.plentysoftware.tile_open" android:value="alarms" />
+        </service>
+    </application>
+</manifest>

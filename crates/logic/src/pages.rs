@@ -36,13 +36,13 @@ pub fn main_section() -> Section {
     make::section(
         Some(&w("clk_section_clock")),
         vec![
-            make::opens(&w("clk_alarms"), "alarm", ids::ALARMS),
-            make::opens(&w("clk_ringing"), "bell", ids::RINGING),
-            make::opens(&w("clk_section_waking"), "sun", ids::WAKING),
-            make::opens(&w("clk_timer_and_stopwatch"), "timer", ids::TIMERS),
-            make::opens(&w("clk_world"), "world", ids::WORLD),
-            make::opens(&w("clk_nightstand"), "moon", ids::NIGHTSTAND),
-            make::opens(&w("clk_home_assistant"), "home", ids::HA),
+            make::opens(&w("clk_alarms"), "clk_alarm", ids::ALARMS),
+            make::opens(&w("clk_ringing"), "clk_bell", ids::RINGING),
+            make::opens(&w("clk_section_waking"), "clk_sun", ids::WAKING),
+            make::opens(&w("clk_timer_and_stopwatch"), "clk_timer", ids::TIMERS),
+            make::opens(&w("clk_world"), "clk_world", ids::WORLD),
+            make::opens(&w("clk_nightstand"), "clk_moon", ids::NIGHTSTAND),
+            make::opens(&w("clk_home_assistant"), "clk_home", ids::HA),
         ],
     )
 }
