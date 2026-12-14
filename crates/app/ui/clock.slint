@@ -3,7 +3,10 @@
 // Clock's own (no other app has them), drawn only in PlentyTheme's colours and sizes, with the sleep zones' colours.
 import { PlentyTheme, PlentyWindow, ColourPicker, LockScreen, SwitchRow, SelectBar, BarAction, FirstOpen, TextBox, Chip, Point, SettingsList, SettingsSectionData, SettingsRowData, TopBar, Card, Dialog, Choice, Message, SettingsPage, IconButton, PlentyMenu, MenuItem, RecycleBin, BinItem, ScreenshotBlocked, BottomBar, Tab, PinnedItems, PinnedItem, GroupLabel, WarningCard, Segmented, DayCircles, DayData, Switch, Row, Button, MainAction, SectionTitle, TimePicker, DatePicker, EmptyScreen } from "@plenty/plenty.slint";
 import { ScrollView } from "std-widgets.slint";
+import { WorldTab, TimerTab, StopwatchTab, RingScreen, AwakeScreen, Nightstand, CityPicker, CityItem, TimerItem, LapItem, SavedItem } from "phase2.slint";
+import { WorldG, TimerG, WatchG, RingG, AwakeG, NightG, PlacesG } from "phase2-globals.slint";
 export { PlentyTheme, SettingsSectionData, SettingsRowData, Point, BinItem, PinnedItem, DayData, MenuItem, Tab }
+export { WorldG, TimerG, WatchG, RingG, AwakeG, NightG, PlacesG, CityItem, TimerItem, LapItem, SavedItem }
 
 // A line on the Alarms tab: kind 0 a group's label (with its switch when `switch`), 1 an alarm's card.
 export struct AlarmLine {
@@ -248,7 +251,7 @@ export component ClockWindow inherits PlentyWindow {
         : (root.menu != 0 ? 1 : 0) + (root.dialog != 0 ? 1 : 0)
         + (root.screen == 0 && root.selecting ? 1 : 0)
         + (root.screen == 0 && root.tab != 0 ? 1 : 0)
-        + (root.screen != 0 && root.screen != 2 ? 1 : 0);
+        + (root.screen != 0 && root.screen != 2 && root.screen != 10 && root.screen != 11 ? 1 : 0);
     go-back => {
         if (root.lock-shown) { root.lock-cancel(); }
         else if (root.menu != 0) { root.menu = 0; }
@@ -258,12 +261,17 @@ export component ClockWindow inherits PlentyWindow {
         else if (root.screen == 1) { root.settings-back(); }
         else if (root.screen == 3) { root.editor-back(); }
         else if (root.screen == 5) { root.screen = 1; }
+        else if (root.screen == 12) { root.night-left(); }
+        else if (root.screen == 13) { root.screen = 0; }
         else { root.screen = 0; }
     }
-    in-out property <int> screen: 2; // 0 the tabs, 1 settings, 2 first open, 3 the alarm editor, 5 the bin, 9 blocked for privacy
+    in-out property <int> screen: 2; // 0 the tabs, 1 settings, 2 first open, 3 the alarm editor, 5 the bin, 9 blocked for privacy, 10 ringing, 11 are you awake?, 12 the nightstand, 13 adding a city
+    callback night-left();
     in-out property <int> tab; // 0 Alarms, 1 World, 2 Timer, 3 Stopwatch
     in-out property <int> dialog; // 0 none, 1 a choice, 5 confirm, 6 colour, 20 time, 21 date, 22 text
-    in-out property <int> menu; // 0 none, 1 the tab's ⋮, 2 choosing's ⋮, 3 a chip held
+    in-out property <int> menu; // 0 none, 1 the tab's ⋮, 2 choosing's ⋮, 3 a chip held, 4 a city, 5 a saved timer, 6 a saved time
+    // the menu last opened (PlentyMenu closes itself before it says which item was picked)
+    in-out property <int> menu-was;
     in-out property <string> message;
     in property <bool> can-undo;
     in property <bool> long-messages;
@@ -502,6 +510,20 @@ export component ClockWindow inherits PlentyWindow {
     callback lock-dot-touch(length, length, length, bool);
     callback lock-fingerprint();
     callback lock-cancel();
+    // World's +
+    in property <string> w-add-city: "Add a city";
+    callback add-city();
+    // the read-out's voices and places, found away from the screen's thread
+    callback voices-ready();
+    callback places-ready();
+    // a few times a second while a timer, the stopwatch, the interval timer or a ringing screen shows time going
+    in property <int> live; // ms between redraws, 0 for none
+    callback live-tick();
+    Timer {
+        interval: max(50, root.live) * 1ms;
+        running: root.live > 0;
+        triggered => { root.live-tick(); }
+    }
     // every half minute: the next alarm's words, and anything the alarm hook changed
     callback tick();
     Timer {
@@ -576,23 +598,121 @@ export component ClockWindow inherits PlentyWindow {
                 title: root.w-world;
                 IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/gear.svg"); label: root.w-settings; clicked => { root.open-settings(); } }
             }
-            if root.tab == 1: EmptyScreen { vertical-stretch: 1; line: root.w-world-soon; }
+            if root.tab == 1: WorldTab {
+                vertical-stretch: 1;
+                show-home: WorldG.show-home;
+                home-time: WorldG.home-time;
+                home-half: WorldG.home-half;
+                home-date: WorldG.home-date;
+                home-city: WorldG.home-city;
+                home-spoken: WorldG.home-spoken;
+                hour-hand: WorldG.hour-hand;
+                minute-hand: WorldG.minute-hand;
+                w-compare: WorldG.w-compare;
+                compare-words: WorldG.compare-words;
+                compare <=> WorldG.compare;
+                w-your-cities: WorldG.w-your-cities;
+                cities: WorldG.cities;
+                w-hold-hint: WorldG.w-hold-hint;
+                w-empty: WorldG.w-empty;
+                compare-moved(a0) => { WorldG.compare-moved(a0); }
+                city-held(a0) => { WorldG.city-held(a0); }
+            }
             if root.tab == 2: TopBar {
                 title: root.w-timer;
                 IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/gear.svg"); label: root.w-settings; clicked => { root.open-settings(); } }
             }
-            if root.tab == 2: EmptyScreen { vertical-stretch: 1; line: root.w-timer-soon; }
+            if root.tab == 2: TimerTab {
+                vertical-stretch: 1;
+                w-running: TimerG.w-running;
+                timers: TimerG.timers;
+                w-add-minute: TimerG.w-add-minute;
+                w-pause: TimerG.w-pause;
+                w-resume: TimerG.w-resume;
+                w-reset: TimerG.w-reset;
+                w-set: TimerG.w-set;
+                display: TimerG.display;
+                display-spoken: TimerG.display-spoken;
+                w-delete: TimerG.w-delete;
+                w-add-name: TimerG.w-add-name;
+                name-words: TimerG.name-words;
+                w-repeat: TimerG.w-repeat;
+                repeat: TimerG.repeat;
+                w-save: TimerG.w-save;
+                w-start: TimerG.w-start;
+                w-saved: TimerG.w-saved;
+                presets: TimerG.presets;
+                w-add: TimerG.w-add;
+                w-saved-hint: TimerG.w-saved-hint;
+                w-interval: TimerG.w-interval;
+                interval-line: TimerG.interval-line;
+                interval-on: TimerG.interval-on;
+                interval-now: TimerG.interval-now;
+                interval-left: TimerG.interval-left;
+                w-interval-start: TimerG.w-interval-start;
+                w-interval-stop: TimerG.w-interval-stop;
+                w-work: TimerG.w-work;
+                w-rest: TimerG.w-rest;
+                w-rounds: TimerG.w-rounds;
+                interval-work: TimerG.interval-work;
+                interval-rest: TimerG.interval-rest;
+                interval-rounds: TimerG.interval-rounds;
+                add-minute(a0) => { TimerG.add-minute(a0); }
+                pause-resume(a0) => { TimerG.pause-resume(a0); }
+                reset(a0) => { TimerG.reset(a0); }
+                key(a0) => { TimerG.key(a0); }
+                key-held(a0) => { TimerG.key-held(a0); }
+                add-name() => { TimerG.add-name(); }
+                toggle-repeat() => { TimerG.toggle-repeat(); }
+                save() => { TimerG.save(); }
+                start() => { TimerG.start(); }
+                preset-tapped(a0) => { TimerG.preset-tapped(a0); }
+                preset-held(a0) => { TimerG.preset-held(a0); }
+                add-preset() => { TimerG.add-preset(); }
+                interval-go() => { TimerG.interval-go(); }
+                interval-part(a0) => { TimerG.interval-part(a0); }
+            }
             if root.tab == 3: TopBar {
                 title: root.w-stopwatch;
                 IconButton { icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/gear.svg"); label: root.w-settings; clicked => { root.open-settings(); } }
             }
-            if root.tab == 3: EmptyScreen { vertical-stretch: 1; line: root.w-stopwatch-soon; }
+            if root.tab == 3: StopwatchTab {
+                vertical-stretch: 1;
+                time: WatchG.time;
+                hundredths: WatchG.hundredths;
+                time-spoken: WatchG.time-spoken;
+                running: WatchG.running;
+                has-time: WatchG.has-time;
+                w-lap: WatchG.w-lap;
+                w-start: WatchG.w-start;
+                w-pause: WatchG.w-pause;
+                w-reset: WatchG.w-reset;
+                w-laps: WatchG.w-laps;
+                w-fastest: WatchG.w-fastest;
+                w-slowest: WatchG.w-slowest;
+                laps: WatchG.laps;
+                w-save: WatchG.w-save;
+                w-save-line: WatchG.w-save-line;
+                w-saved: WatchG.w-saved;
+                saved: WatchG.saved;
+                lap() => { WatchG.lap(); }
+                start-pause() => { WatchG.start-pause(); }
+                reset() => { WatchG.reset(); }
+                save() => { WatchG.save(); }
+                saved-tapped(a0) => { WatchG.saved-tapped(a0); }
+            }
             BottomBar {
                 tabs: root.tabs;
                 current <=> root.tab;
                 labels-always: root.tab-labels;
                 chosen(i) => { root.tab-chosen(i); }
             }
+        }
+        if root.tab == 1: MainAction {
+            label: root.w-add-city;
+            x: parent.width - self.width - 20px;
+            y: parent.height - self.height - 96px - PlentyTheme.inset-bottom;
+            clicked => { root.add-city(); }
         }
         if root.tab == 0 && !root.selecting: MainAction {
             label: root.w-new-alarm;
@@ -707,6 +827,81 @@ export component ClockWindow inherits PlentyWindow {
             stays: root.long-messages ? 10s : 4s;
             gone => { root.message = ""; }
         }
+    }
+
+    if root.screen == 10: RingScreen {
+        width: parent.width;
+        height: parent.height;
+        kind: RingG.kind;
+        time: RingG.time;
+        half: RingG.half;
+        label: RingG.label;
+        date: RingG.date;
+        more: RingG.more;
+        no-more: RingG.no-more;
+        stop: RingG.stop;
+        slide: RingG.slide;
+        challenge: RingG.challenge;
+        proving: RingG.proving;
+        big: RingG.big;
+        word: RingG.word;
+        word-spoken: RingG.word-spoken;
+        w-type-title: RingG.w-type-title;
+        w-type-hint: RingG.w-type-hint;
+        typed <=> RingG.typed;
+        wrong: RingG.wrong;
+        w-shake-title: RingG.w-shake-title;
+        shakes-words: RingG.shakes-words;
+        shakes-done: RingG.shakes-done;
+        w-stop: RingG.w-stop;
+        snoozed() => { RingG.snoozed(); }
+        stopped() => { RingG.stopped(); }
+        check-word(a0) => { RingG.check-word(a0); }
+    }
+
+    if root.screen == 11: AwakeScreen {
+        width: parent.width;
+        height: parent.height;
+        title: AwakeG.title;
+        line: AwakeG.line;
+        left: AwakeG.left;
+        button: AwakeG.button;
+        yes() => { AwakeG.yes(); }
+    }
+
+    if root.screen == 12: Nightstand {
+        width: parent.width;
+        height: parent.height;
+        time: NightG.time;
+        half: NightG.half;
+        seconds: NightG.seconds;
+        date: NightG.date;
+        next: NightG.next;
+        red: NightG.red;
+        shift-x: NightG.shift-x;
+        shift-y: NightG.shift-y;
+        spoken: NightG.spoken;
+    }
+
+    if root.screen == 13: CityPicker {
+        width: parent.width;
+        height: parent.height;
+        title: PlacesG.title;
+        hint: PlacesG.hint;
+        query <=> PlacesG.query;
+        places: PlacesG.places;
+        searched(a0) => { PlacesG.searched(a0); }
+        picked(a0) => { PlacesG.picked(a0); }
+        go-back() => { PlacesG.go-back(); }
+    }
+
+    if root.screen == 12 && root.message != "": Message {
+        x: 16px;
+        width: parent.width - 32px;
+        y: parent.height - self.height - PlentyTheme.inset-bottom - 24px;
+        text: root.message;
+        stays: 4s;
+        gone => { root.message = ""; }
     }
 
     if root.screen == 2: FirstOpen {

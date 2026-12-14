@@ -83,7 +83,6 @@
     "clk_repeats": "Repeats",
     "clk_hold_city": "Hold a city to move it, share it or remove it.",
     "clk_resume": "Resume",
-    "clk_add_name": "Add a name",
     "clk_running_n": "Running · %d",
     "clk_timer_saved_as": "Saved: %s",
     "clk_type_some_time": "Type a time first.",
@@ -113,6 +112,8 @@
     "clk_widget_style_note": "Widgets follow Widget style in Make it yours.",
     "clk_night_next": "%1$s · %2$s",
     "clk_untitled_saved": "Stopwatch",
-    "clk_delete_saved": "Delete this saved time?"
+    "clk_delete_saved": "Delete this saved time?",
+    "clk_places_loading": "Looking for that place…",
+    "clk_your_cities": "Your cities"
   }
 }

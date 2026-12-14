@@ -219,7 +219,7 @@ pub fn after_stop(phone: &dyn Phone, clock: &mut Clock, id: &str, again: bool) {
         clock::readout::wanted(&a.readout, a.is_wake(), clock.settings.bool("readout"))
     });
     if wanted && !again {
-        crate::readout::start(phone, clock, false);
+        phone.run_job(crate::readout::READOUT_JOB);
     }
 }
 

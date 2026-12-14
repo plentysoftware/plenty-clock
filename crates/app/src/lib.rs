@@ -43,6 +43,8 @@ plenty_ui::lock_glue!(ClockWindow);
 
 #[cfg(target_os = "android")]
 mod android;
+mod phase2;
+mod widgets;
 
 /// Clock's own icons (`ui/icons`, made from 0.20.4's), for its Settings rows and pinned items.
 fn app_icon(name: &str) -> Option<&'static [u8]> {
@@ -56,6 +58,7 @@ fn app_icon(name: &str) -> Option<&'static [u8]> {
         "clk_home" => Some(include_bytes!("../ui/icons/home.svg")),
         "pause" => Some(include_bytes!("../ui/icons/pause.svg")),
         "stopwatch" => Some(include_bytes!("../ui/icons/stopwatch.svg")),
+        "calendar" => plenty_ui::icons::svg("clock"),
         _ => None,
     }
 }
@@ -72,6 +75,12 @@ const APP_ICON: &[u8] = include_bytes!("../../../docs/icon.svg");
 
 /// What a sound picker hands back: the address and title, or None.
 pub type Picked = Box<dyn FnOnce(Option<(String, String)>) + Send>;
+
+/// What a list of voices is handed to: (name, words) each.
+pub type Voices = Box<dyn FnOnce(Vec<(String, String)>) + Send>;
+
+/// Places found by name, or the problem: (words, latitude, longitude) each.
+type Found = Option<Result<Vec<(String, String, String)>, String>>;
 
 /// What the app needs from the phone besides what Clock's logic needs (the shell on Android).
 pub trait AppPhone: Phone {
@@ -107,16 +116,30 @@ pub trait AppPhone: Phone {
     fn copy(&self, _text: &str) {}
     /// Android's sound picker (or a sound file with `file`); `then` gets the address and title, or None.
     fn pick_sound(&self, file: bool, current: Option<String>, then: Picked);
-    /// Calendar reading is allowed.
-    fn calendar_allowed(&self) -> bool {
-        false
-    }
     /// The phone's calendars (id, name).
     fn calendars(&self) -> Vec<(i64, String)> {
         Vec::new()
     }
     /// Android's fingerprint prompt: 1 recognised, 0 cancelled, -1 none set up.
     fn ask_fingerprint(&self, then: Box<dyn FnOnce(i32) + Send>);
+    /// Shows the app over the lock screen and turns the screen on (ringing, "Are you awake?"), or stops.
+    fn over_lock(&self, _on: bool) {}
+    /// Keeps the screen on while Clock shows (the nightstand, Keep the screen on).
+    fn keep_on(&self, _on: bool) {}
+    /// The window's brightness (0.01 to 1), or the phone's own with None.
+    fn brightness(&self, _level: Option<f32>) {}
+    /// Android's share sheet with words.
+    fn share_text(&self, _title: &str, _words: &str) {}
+    /// Saves a file where the person picks (Android's "save as").
+    fn save_file(&self, _name: &str, _kind: &str, _bytes: Vec<u8>) {}
+    /// The phone's voices (name, words), read away from the screen's thread; `then` runs on any thread.
+    fn voices(&self, then: Voices) {
+        then(Vec::new());
+    }
+    /// The icon's shortcuts (id, words, icon, place).
+    fn set_shortcuts(&self, _list: &[(String, String, String, String)]) {}
+    /// Opens a calendar event in the phone's calendar app.
+    fn open_event(&self, _id: i64) {}
 }
 
 /// The person's look, region and App lock, in the app's usual folder (`clock-app.json`), with the Kotlin apps' keys.
@@ -190,6 +213,7 @@ struct St {
     country: String,
     files: Option<PathBuf>,
     ss_back: i32,
+    p2: phase2::P2,
 }
 
 impl St {
@@ -230,7 +254,7 @@ impl St {
                 help_page: Some("https://github.com/plentysoftware/plenty-clock#help".into()),
                 version: "0.21.0".into(),
                 home_assistant: true,
-                widgets: vec![],
+                widgets: vec![make::note(&w("clk_widgets_note"))],
                 bottom_bar: true,
             },
             bar: BAR,
@@ -306,9 +330,22 @@ fn own_page(st: &St, phone: &dyn AppPhone, id: &str) -> Option<Page> {
 }
 
 type Life = Option<Box<dyn Fn(bool)>>;
+type Hooked = Option<Box<dyn Fn()>>;
 
 thread_local! {
     static LIFE: RefCell<Life> = const { RefCell::new(None) };
+    static HOOKED: RefCell<Hooked> = const { RefCell::new(None) };
+}
+
+/// The alarm hook changed something while the app may be open: it looks again (on the screen's thread).
+pub(crate) fn hooked() {
+    let _ = slint::invoke_from_event_loop(|| {
+        HOOKED.with(|h| {
+            if let Some(f) = h.borrow().as_ref() {
+                f();
+            }
+        });
+    });
 }
 
 /// Android's Stop (false) and Start or Resume (true), from the app's start-up (android.rs).
@@ -331,6 +368,7 @@ fn menu(win: &ClockWindow, items: &[(String, bool)], which: i32) {
         })
         .collect();
     win.set_menu_items(ModelRc::new(VecModel::from(m)));
+    win.set_menu_was(which);
     win.set_menu(which);
 }
 
@@ -938,6 +976,7 @@ pub fn run(
         country: phone.country(),
         files,
         ss_back: 0,
+        p2: phase2::P2::default(),
     }));
     clock_logic::phone::make_channels(phone.as_ref());
     let apply = {
@@ -999,8 +1038,8 @@ pub fn run(
     win.set_fo_second(fo.second.into());
     win.set_fo_third(fo.third.into());
     win.set_fo_link(fo.link.into());
-    // the launcher, the status bar's alarm and Android's Show alarms all land on the Alarms tab
-    let _ = opened_at;
+    // the launcher, the status bar's alarm and Android's Show alarms land on the Alarms tab; a shortcut, the tile, a
+    // widget, a notification or the screen saver at their place
     win.set_tab(0);
     win.set_screen(if first { 2 } else { 0 });
     let start_fresh = {
@@ -1051,15 +1090,14 @@ pub fn run(
     on!(win, st, phone, on_tab_chosen, |i| {
         let mut s = st.borrow_mut();
         s.chosen.clear();
-        if i == 0 {
-            show_tab(&win, &mut s, phone.as_ref());
-        }
+        let _ = i;
+        phase2::refresh(&win, &mut s, phone.as_ref());
     });
     on!(win, st, phone, on_tick, || {
         let mut s = st.borrow_mut();
         if s.draft.is_none() {
             s.clock.reload(phone.as_ref());
-            show_tab(&win, &mut s, phone.as_ref());
+            phase2::refresh(&win, &mut s, phone.as_ref());
         }
     });
     on!(win, st, phone, on_dialog_closed, || {
@@ -1109,6 +1147,11 @@ pub fn run(
                 say(&win, Some(said));
             }
             Some(Pin::Missed) => tab::clear_missed(phone.as_ref(), &mut s.clock),
+            Some(Pin::Event) => {
+                if let Some(e) = phone.next_event() {
+                    phone.open_event(e.id);
+                }
+            }
             _ => {}
         }
         show_tab(&win, &mut s, phone.as_ref());
@@ -1222,12 +1265,17 @@ pub fn run(
             let _ = d;
         }
         tab::undo_delete(phone.as_ref(), &mut s.clock, &ids);
-        show_tab(&win, &mut s, phone.as_ref());
+        phase2::refresh(&win, &mut s, phone.as_ref());
     });
     on!(win, st, phone, on_menu_picked, |i| {
-        let which = win.get_menu();
+        // PlentyMenu closes (menu 0) before it says which item: the menu last opened
+        let which = win.get_menu_was();
         win.set_menu(0);
         let mut s = st.borrow_mut();
+        if which >= 4 {
+            phase2::menu_picked(&win, &mut s, phone.as_ref(), which, i);
+            return;
+        }
         let ids: Vec<String> = s.chosen.iter().cloned().collect();
         match (which, i) {
             (1, 0) => {
@@ -1260,7 +1308,10 @@ pub fn run(
                     .collect();
                 choose(&win, &mut s, "nap", &w("clk_nap"), options, "30");
             }
-            (1, 2) => say(&win, Some(w("clk_nightstand_later"))),
+            (1, 2) => {
+                phase2::open_night(&win, &mut s, phone.as_ref());
+                return;
+            }
             (1, 3) => ask_text(
                 &win,
                 &mut s,
@@ -1615,6 +1666,12 @@ pub fn run(
                 return;
             };
             let in_editor = what.starts_with("ed_");
+            if phase2::chose(&win, &mut s, phone.as_ref(), &what, &v) {
+                return;
+            }
+            if settings_chose(&win, &mut s, phone.as_ref(), &what, &v) {
+                return;
+            }
             match what.as_str() {
                 "nap" => {
                     let said = tab::nap(phone.as_ref(), &mut s.clock, v.parse().unwrap_or(30));
@@ -1749,7 +1806,13 @@ pub fn run(
         let mut s = st.borrow_mut();
         let sound = clock::record::safe_sound(&address);
         let name: String = title.chars().take(clock::record::MAX_LABEL).collect();
-        if target.as_str() == "ed_sound" {
+        if target.as_str() == "timer" {
+            let _ = s.clock.settings.set("timer_sound", &json!(sound));
+            let _ = s.clock.settings.set("timer_sound_name", &json!(name));
+            s.clock.save_settings(phone.as_ref());
+            clock_logic::plan::replan(phone.as_ref(), &mut s.clock);
+            show_settings(&win, &s, phone.as_ref());
+        } else if target.as_str() == "ed_sound" {
             if let Some(d) = s.draft.as_mut() {
                 d.alarm.sound = sound;
                 d.alarm.sound_name = name;
@@ -1766,6 +1829,12 @@ pub fn run(
     on!(win, st, phone, on_text_done, |text| {
         let mut s = st.borrow_mut();
         let what = s.text_for.take().unwrap_or_default();
+        if phase2::text_done(&win, &mut s, phone.as_ref(), &what, &text) {
+            return;
+        }
+        if settings_text(&win, &mut s, phone.as_ref(), &what, &text) {
+            return;
+        }
         match what.as_str() {
             "label" => {
                 if let Some(d) = s.draft.as_mut() {
@@ -1846,6 +1915,11 @@ pub fn run(
     });
     on!(win, st, phone, on_confirmed, || {
         let then = st.borrow_mut().confirming.take();
+        if let Some(t) = then.as_deref() {
+            if phase2::confirmed(&win, &mut st.borrow_mut(), phone.as_ref(), t) {
+                return;
+            }
+        }
         match then.as_deref() {
             Some("leave") => close_editor(&win, &mut st.borrow_mut(), phone.as_ref()),
             Some("delete_alarm") => {
@@ -2009,6 +2083,38 @@ pub fn run(
     if st.borrow().saved.shared.hide_screens {
         phone.secure_screen(true);
     }
+    phase2::wire(win, &st, &phone);
+    {
+        let mut s = st.borrow_mut();
+        clock_logic::timers::first_presets(phone.as_ref(), &mut s.clock);
+        widgets::shortcuts(phone.as_ref(), &s.clock);
+        if !first {
+            if let Some(place) = opened_at.as_deref() {
+                phase2::open_at(win, &mut s, phone.as_ref(), place);
+            }
+        }
+        phase2::ring_check(win, &mut s, phone.as_ref());
+        phase2::awake_check(win, &mut s, phone.as_ref());
+    }
+    // the alarm hook, with the app open: a ring started or ended, shakes counted
+    {
+        let w2 = win.as_weak();
+        let st2 = st.clone();
+        let phone2 = phone.clone();
+        HOOKED.with(|h| {
+            *h.borrow_mut() = Some(Box::new(move || {
+                let Some(win) = w2.upgrade() else { return };
+                let Ok(mut s) = st2.try_borrow_mut() else {
+                    return;
+                };
+                s.clock.reload(phone2.as_ref());
+                if !phase2::ring_check(&win, &mut s, phone2.as_ref()) {
+                    phase2::awake_check(&win, &mut s, phone2.as_ref());
+                    phase2::refresh(&win, &mut s, phone2.as_ref());
+                }
+            }));
+        });
+    }
     // App lock
     {
         let st_get = st.clone();
@@ -2057,8 +2163,12 @@ pub fn run(
                     if s.draft.is_none() {
                         s.clock.reload(phone2.as_ref());
                     }
+                    if phase2::ring_check(&win, &mut s, phone2.as_ref()) {
+                        return;
+                    }
+                    phase2::awake_check(&win, &mut s, phone2.as_ref());
                     if win.get_screen() == 0 {
-                        show_tab(&win, &mut s, phone2.as_ref());
+                        phase2::refresh(&win, &mut s, phone2.as_ref());
                     } else if win.get_screen() == 1 {
                         show_settings(&win, &s, phone2.as_ref());
                     }
@@ -2076,6 +2186,48 @@ pub fn run(
             open_lock(win, plenty_ui::lock::Purpose::Open, &lock);
         }
     }
+    // a voice or a place for the read-out, found away from the screen's thread
+    on!(win, st, phone, on_voices_ready, || {
+        let mut s = st.borrow_mut();
+        let list = VOICES.with(|v| v.borrow().clone());
+        let mut options = vec![(String::new(), w("clk_readout_voice_best"))];
+        if list.is_empty() {
+            say(&win, Some(w("clk_voice_none")));
+        }
+        options.extend(list);
+        let now = s.clock.settings.text("readout_voice");
+        choose(
+            &win,
+            &mut s,
+            "readout_voice",
+            &w("clk_readout_voice"),
+            options,
+            &now,
+        );
+    });
+    on!(win, st, phone, on_places_ready, || {
+        let mut s = st.borrow_mut();
+        match PLACES.with(|p| p.borrow_mut().take()) {
+            Some(Ok(list)) if !list.is_empty() => {
+                let options = list
+                    .iter()
+                    .map(|(n, _, _)| (n.clone(), n.clone()))
+                    .collect();
+                s.p2.weather_places = list;
+                choose(
+                    &win,
+                    &mut s,
+                    "weather_pick",
+                    &w("clk_weather_place"),
+                    options,
+                    "",
+                );
+            }
+            Some(Ok(_)) => say(&win, Some(w("clk_weather_not_found"))),
+            Some(Err(e)) => say(&win, Some(e)),
+            None => {}
+        }
+    });
     // the bin
     on!(win, st, phone, on_bin_restored, |i| {
         let mut s = st.borrow_mut();
@@ -2245,7 +2397,71 @@ fn settings_action(win: &ClockWindow, st: &Rc<RefCell<St>>, phone: &dyn AppPhone
                 say(win, Some(said));
             }
         }
-        "clk_nightstand_open" => say(win, Some(w("clk_nightstand_later"))),
+        "clk_nightstand_open" => phase2::open_night(win, &mut st.borrow_mut(), phone),
+        "clk_timer_sound" => {
+            let mut s = st.borrow_mut();
+            let options = vec![
+                (String::new(), w("clk_default_sound")),
+                ("pick".into(), w("clk_a_sound")),
+                ("file".into(), w("clk_your_own_file")),
+            ];
+            let now = if s.clock.settings.text("timer_sound").is_empty() {
+                ""
+            } else {
+                "pick"
+            };
+            choose(
+                win,
+                &mut s,
+                "set_timer_sound",
+                &w("clk_timer_sound"),
+                options,
+                now,
+            );
+        }
+        "clk_readout_try" => {
+            phone.run_job(clock_logic::readout::READOUT_JOB);
+            say(win, Some(w("clk_readout_reading")));
+        }
+        "clk_readout_more_voices" => phone.open_system("tts"),
+        "clk_weather_place" => {
+            let mut s = st.borrow_mut();
+            let now = s.clock.settings.text("weather_place");
+            ask_text(
+                win,
+                &mut s,
+                "weather_place",
+                &w("clk_weather_place"),
+                &w("clk_weather_place"),
+                &w("clk_weather_place_hint"),
+                &now,
+            );
+        }
+        "clk_readout_name" => {
+            let mut s = st.borrow_mut();
+            let now = s.clock.settings.text("readout_name");
+            ask_text(
+                win,
+                &mut s,
+                "readout_name",
+                &w("clk_readout_name"),
+                &w("clk_readout_name"),
+                &w("clk_readout_name_hint"),
+                &now,
+            );
+        }
+        "clk_readout_voice" => {
+            say(win, Some(w("clk_readout_voices_loading")));
+            let w3 = win.as_weak();
+            phone.voices(Box::new(move |list| {
+                let _ = slint::invoke_from_event_loop(move || {
+                    if let Some(win) = w3.upgrade() {
+                        VOICES.with(|v| *v.borrow_mut() = list);
+                        win.invoke_voices_ready();
+                    }
+                });
+            }));
+        }
         "clk_screen_saver" => phone.open_system("dream"),
         "notifications" => {
             if phone.notifications_allowed() {
@@ -2277,6 +2493,121 @@ fn settings_action(win: &ClockWindow, st: &Rc<RefCell<St>>, phone: &dyn AppPhone
             }
         }
     }
+}
+
+thread_local! {
+    static VOICES: RefCell<Vec<(String, String)>> = const { RefCell::new(Vec::new()) };
+}
+
+/// A line of text typed on one of Clock's Settings pages. True when it was one of these.
+fn settings_text(
+    win: &ClockWindow,
+    st: &mut St,
+    phone: &dyn AppPhone,
+    what: &str,
+    text: &str,
+) -> bool {
+    match what {
+        "readout_name" => {
+            let name: String = text.trim().chars().take(40).collect();
+            let _ = st.clock.settings.set("readout_name", &json!(name));
+            st.clock.save_settings(phone);
+        }
+        "weather_place" => {
+            let name = text.trim().to_string();
+            if name.is_empty() {
+                for k in ["weather_place", "weather_lat", "weather_lon"] {
+                    st.clock.settings.reset(k);
+                }
+                st.clock.save_settings(phone);
+            } else {
+                say(win, Some(w("clk_places_loading")));
+                let w3 = win.as_weak();
+                std::thread::spawn(move || {
+                    let found = clock_logic::readout::find_places(
+                        &|u| plenty_sync::http::fetch(u, 256 * 1024),
+                        &name,
+                    );
+                    let _ = slint::invoke_from_event_loop(move || {
+                        if let Some(win) = w3.upgrade() {
+                            PLACES.with(|p| *p.borrow_mut() = Some(found));
+                            win.invoke_places_ready();
+                        }
+                    });
+                });
+                return true;
+            }
+        }
+        _ => return false,
+    }
+    show_settings(win, st, phone);
+    true
+}
+
+thread_local! {
+    static PLACES: RefCell<Found> = const { RefCell::new(None) };
+}
+
+/// A choice made on one of Clock's Settings pages (a voice, a place, the timer sound). True when it was one of these.
+fn settings_chose(
+    win: &ClockWindow,
+    st: &mut St,
+    phone: &dyn AppPhone,
+    what: &str,
+    v: &str,
+) -> bool {
+    match what {
+        "readout_voice" => {
+            let _ = st.clock.settings.set("readout_voice", &json!(v));
+            st.clock.save_settings(phone);
+        }
+        "weather_pick" => {
+            let Some((name, lat, lon)) = st
+                .p2
+                .weather_places
+                .iter()
+                .find(|(n, _, _)| n == v)
+                .cloned()
+            else {
+                return true;
+            };
+            let _ = st.clock.settings.set("weather_place", &json!(name));
+            let _ = st.clock.settings.set("weather_lat", &json!(lat));
+            let _ = st.clock.settings.set("weather_lon", &json!(lon));
+            st.clock.save_settings(phone);
+            say(win, Some(fill("clk_readout_place_found", &[&name])));
+        }
+        "set_timer_sound" => {
+            if v.is_empty() {
+                st.clock.settings.reset("timer_sound");
+                st.clock.settings.reset("timer_sound_name");
+                st.clock.save_settings(phone);
+                clock_logic::plan::replan(phone, &mut st.clock);
+            } else {
+                let w3 = win.as_weak();
+                phone.pick_sound(
+                    v == "file",
+                    None,
+                    Box::new(move |got| {
+                        let Some((address, title)) = got else { return };
+                        let _ = slint::invoke_from_event_loop(move || {
+                            if let Some(win) = w3.upgrade() {
+                                win.invoke_sound_picked(
+                                    address.into(),
+                                    title.into(),
+                                    "timer".into(),
+                                );
+                            }
+                        });
+                    }),
+                );
+                return true;
+            }
+        }
+        _ => return false,
+    }
+    show_settings(win, st, phone);
+    true
 }
 
 fn do_action(
@@ -2333,8 +2664,41 @@ fn do_action(
 
 /// The shell's alarm hook (Android only), opening what's kept the way the phone allows now.
 pub fn alarm_event(phone: &dyn Phone, files: Option<&Path>, event: &plenty_shell::alarm::Event) {
+    use plenty_shell::alarm::Event;
+    match event {
+        Event::Fired { .. } => phase2::SHAKES.store(0, std::sync::atomic::Ordering::Relaxed),
+        Event::Shaken { count, .. } => {
+            phase2::SHAKES.store(*count, std::sync::atomic::Ordering::Relaxed);
+        }
+        _ => {}
+    }
     let mut clock = Clock::open(phone, files);
     clock_logic::events::handle(phone, &mut clock, event);
+    hooked();
+}
+
+/// A button on one of Clock's notifications: "Turn off this time" (`off:<id>`), "I'm awake" (`awake:<id>`).
+pub fn notification_action(phone: &dyn Phone, files: Option<&Path>, action: &str) {
+    let mut clock = Clock::open(phone, files);
+    if let Some(id) = action.strip_prefix("off:") {
+        clock_logic::extras::turn_off(phone, &mut clock, id);
+    } else if let Some(id) = action.strip_prefix("awake:") {
+        clock_logic::extras::awake_yes(phone, &mut clock, id);
+    }
+    hooked();
+}
+
+/// Clock's background job: the read-out's weather, fetched ahead of a wake-up alarm.
+pub fn background_job(phone: &dyn Phone, files: Option<&Path>, job: &str) -> bool {
+    let clock = Clock::open(phone, files);
+    match job {
+        clock_logic::readout::WEATHER_JOB => {
+            clock_logic::readout::fetch_weather(phone, &clock);
+        }
+        clock_logic::readout::READOUT_JOB => clock_logic::readout::start(phone, &clock, false),
+        _ => {}
+    }
+    true
 }
 
 #[cfg(test)]
