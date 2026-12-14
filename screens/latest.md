@@ -1,26 +1,15 @@
 # screens: success
 
-- commit: 4b937ebc20db3062e315b8dea619cd1082e15b8f
+- commit: 12c2f74921733c77dbd97e9ada35561736478510
 - ref: main
-- run: https://github.com/plentysoftware/plenty-clock/actions/runs/49292340254
-- time: 2026-12-14T13:27:36Z
+- run: https://github.com/plentysoftware/plenty-clock/actions/runs/49292248449
+- time: 2026-12-14T13:30:41Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/ClockStore.kt:451:9 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'ClockStore.Held?'.
-w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/ClockStore.kt:455:13 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'ClockStore.Held?'.
-w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/ClockStore.kt:456:17 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'ClockStore.Held?'.
-w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/ClockStore.kt:456:33 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'ClockStore.Held?'.
-w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/ClockStore.kt:457:30 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'ClockStore.Held?'.
-w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/ClockStore.kt:458:17 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'ClockStore.Held?'.
-w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/ClockStore.kt:459:17 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'ClockStore.Held?'.
-w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/ClockStore.kt:467:13 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'ClockStore.Held?'.
-w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/ClockStore.kt:468:13 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'ClockStore.Held?'.
-w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/ClockStore.kt:469:13 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'ClockStore.Held?'.
-w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/ClockStore.kt:469:24 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'ClockStore.Held?'.
 w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/MainActivity.kt:681:13 Expression is unused.
 w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/MainActivity.kt:692:13 Expression is unused.
 w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/MainActivity.kt:891:82 'static field SOFT_INPUT_ADJUST_RESIZE: Int' is deprecated. Deprecated in Java.
@@ -40,7 +29,7 @@ w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/pl
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797253351998.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797253336667.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-clock/plenty-clock/build/reports/problems/problems-report.html
 
@@ -50,7 +39,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 2s
+BUILD SUCCESSFUL in 1m 52s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: normal, 1080x2400, text 1x
@@ -97,11 +86,22 @@ Screen: normal, 1080x2400, text 1x
 - Settings > Alarms > Snooze for, 10 min: opened a dialog
 - Settings > Alarms > Snooze limit, No limit: opened a dialog
 - Settings > Alarms > About Snooze limit: opened a dialog
-- Settings > Alarms > Shorter each time: changed something on the page
-- Settings > Alarms > About Shorter each time: opened a dialog
-- Settings > Alarms > Holidays calendar, None: opened a dialog
-- Settings > Alarms > About Holidays calendar: opened a dialog
-- Settings > Alarms > Paused, Not paused: opened a new screen
+- Settings > Alarms > Shorter each time: opened another app (com.google.android.apps.nexuslauncher)
+- Settings > Alarms > Ringing: opened a new screen
+- Settings > Alarms > Waking up: opened a new screen
+- Settings > Alarms > Timer and stopwatch: opened a new screen
+- Settings > Alarms > World: opened a new screen
+- Settings > Alarms > Nightstand: opened a new screen
+- Settings > Alarms > Home Assistant: opened a new screen
+- Settings > Alarms > Notifications: opened a new screen
+- Settings > Alarms > Permissions: opened a new screen
+- Settings > Alarms > Make it yours: opened a new screen
+- Settings > Alarms > Accessibility: opened a new screen
+- Settings > Alarms > Language and region: opened a new screen
+- Settings > Alarms > Format: opened a new screen
+- Settings > Alarms > Privacy and security: opened a new screen
+- Settings > Alarms > Help: opened another app (com.android.chrome)
+- Settings > Alarms > About: opened a new screen
 
 ## dark (true black)
 
