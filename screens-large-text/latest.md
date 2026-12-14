@@ -1,9 +1,9 @@
 # screens-large-text: success
 
-- commit: 94a27af8797f9c477adeb88d70071216d137f65c
+- commit: b449e1d5811476ca4c4b2f734e3fe3da9f3940d8
 - ref: main
-- run: https://github.com/plentysoftware/plenty-clock/actions/runs/49281432790
-- time: 2026-12-14T12:28:02Z
+- run: https://github.com/plentysoftware/plenty-clock/actions/runs/49284059322
+- time: 2026-12-14T12:54:21Z
 
 ## Errors
 ```
@@ -40,7 +40,7 @@ w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/pl
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797249709483.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797250594954.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-clock/plenty-clock/build/reports/problems/problems-report.html
 
@@ -50,7 +50,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 58s
+BUILD SUCCESSFUL in 2m 9s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: large-text, 1080x2400, text 1.5x
@@ -73,7 +73,7 @@ Screen: large-text, 1080x2400, text 1.5x
 - Settings > Your data > About Choose what to import: opened a dialog
 - Settings > Your data > Move to a new phone: opened a new screen
 - Settings > Your data > About Move to a new phone: opened a dialog
-- Settings > Your data > What's stored: opened a dialog
+- Settings > Your data > What's stored: opened another app (com.google.android.apps.nexuslauncher)
 - Settings > Your data > About What's stored: opened a dialog
 - Settings > Backups: opened a new screen
 - Settings > Backups > Backup folder, Not chosen: opened another app (com.google.android.documentsui)
