@@ -280,7 +280,12 @@ fn take_over_saved(files: &Path) -> Saved {
         own.insert(phase3::backup_keys::LAST.to_string(), n.to_string());
     }
     let saved = Saved {
-        shared: Shared::from_prefs(&prefs),
+        // nothing from 0.20.4 (a new install): the new install's look
+        shared: if prefs.is_empty() {
+            Shared::default()
+        } else {
+            Shared::from_prefs(&prefs)
+        },
         lock: plenty_ui::lock::Lock::from_prefs(&prefs),
         own,
     };
