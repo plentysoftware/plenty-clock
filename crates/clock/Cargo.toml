@@ -1,0 +1,13 @@
+[package]
+name = "clock"
+description = "Plenty Clock's engine: the records, settings, when alarms ring, snoozing, sleep, timers, world clocks, import and export, and the words"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[lints]
+workspace = true

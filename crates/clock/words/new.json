@@ -1,0 +1,19 @@
+{
+  "about": "Words the rewrite adds (from the design handover of 14 December 2026). They never replace one of 0.20.4's in en.json.",
+  "words": {
+    "clk_sends_title": "What this app sends",
+    "clk_sends_alarms": "Alarms and groups",
+    "clk_sends_timers": "Timers, saved timers and saved times",
+    "clk_sends_cities": "World clocks",
+    "clk_sends_settings": "Clock's settings",
+    "clk_stays_title": "Stays on this phone, never sent: %s.",
+    "clk_stays_sounds": "alarm and timer sounds",
+    "clk_stays_holidays": "the holidays calendar",
+    "clk_stays_ha": "the Home Assistant address and token",
+    "clk_stays_ringing": "anything ringing right now",
+    "clk_import_too_big": "That file is too big to be a Plenty Clock file.",
+    "clk_fastest": "Fastest",
+    "clk_slowest": "Slowest",
+    "clk_once_on": "Once · %s"
+  }
+}
