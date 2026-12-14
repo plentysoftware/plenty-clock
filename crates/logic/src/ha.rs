@@ -387,8 +387,8 @@ mod tests {
         assert_eq!(
             found,
             vec![
-                ("scene.wake".into(), "Wake up".into()),
-                ("light.bedroom".into(), "Bedroom".into())
+                ("light.bedroom".into(), "Bedroom".into()),
+                ("scene.wake".into(), "Wake up".into())
             ]
         );
         assert!(way.test().is_none());
