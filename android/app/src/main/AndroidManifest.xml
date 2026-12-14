@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Plenty Connect, the read-out's weather (Open-Meteo, https only) and Home Assistant -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Sync with another device: finding the other phone on the Wi-Fi (as 0.20.4) -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- an alarm clock: rings on time (Android grants this to alarm clock apps), as 0.20.4 -->
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
@@ -38,7 +41,7 @@
         android:allowBackup="false" android:extractNativeLibs="false" android:appCategory="productivity">
         <!-- the Rust library plenty-shell loads when the app isn't open (alarms, boot, ringing) -->
         <meta-data android:name="org.plentysoftware.rust_lib" android:value="plenty_clock" />
-        <activity android:name="android.app.NativeActivity" android:exported="true" android:label="@string/app_home_name"
+        <activity android:name="org.plentysoftware.shell.PlentyActivity" android:exported="true" android:label="@string/app_home_name"
             android:launchMode="singleTask"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|density|fontScale|uiMode">
             <meta-data android:name="android.app.lib_name" android:value="plenty_clock" />
@@ -46,7 +49,7 @@
         <!-- 0.20.4's main activity's name, kept so home-screen icons and pinned shortcuts keep working; it opens for
              the launcher and for Android's "Show alarms" (the status bar's alarm, other apps) -->
         <activity-alias android:name="org.plentysoftware.clock.MainActivity" android:exported="true"
-            android:label="@string/app_home_name" android:targetActivity="android.app.NativeActivity">
+            android:label="@string/app_home_name" android:targetActivity="org.plentysoftware.shell.PlentyActivity">
             <!-- NativeActivity reads the library from the component it was started as: the alias needs it too -->
             <meta-data android:name="android.app.lib_name" android:value="plenty_clock" />
             <intent-filter>

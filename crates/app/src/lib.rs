@@ -44,6 +44,8 @@ plenty_ui::lock_glue!(ClockWindow);
 #[cfg(target_os = "android")]
 mod android;
 mod phase2;
+mod othersync;
+mod phase3;
 mod widgets;
 
 /// Clock's own icons (`ui/icons`, made from 0.20.4's), for its Settings rows and pinned items.
@@ -108,6 +110,10 @@ pub trait AppPhone: Phone {
     fn phone_24(&self) -> Option<bool> {
         None
     }
+    /// The first day of the week from the phone's calendar (1 = Sunday), for its own region or a chosen one.
+    fn first_day(&self, _country: Option<&str>) -> Option<i32> {
+        None
+    }
     /// Android's version, for feedback.
     fn android(&self) -> String {
         String::new()
@@ -128,6 +134,8 @@ pub trait AppPhone: Phone {
     fn keep_on(&self, _on: bool) {}
     /// The window's brightness (0.01 to 1), or the phone's own with None.
     fn brightness(&self, _level: Option<f32>) {}
+    /// Hides the status and navigation bars (the nightstand), or shows them again.
+    fn bars(&self, _hidden: bool) {}
     /// Android's share sheet with words.
     fn share_text(&self, _title: &str, _words: &str) {}
     /// Saves a file where the person picks (Android's "save as").
@@ -140,6 +148,125 @@ pub trait AppPhone: Phone {
     fn set_shortcuts(&self, _list: &[(String, String, String, String)]) {}
     /// Opens a calendar event in the phone's calendar app.
     fn open_event(&self, _id: i64) {}
+    /// Plenty Connect's client over Clock's store (the Keystore key, this phone's group and install).
+    fn client(&self, _store: std::sync::Arc<plenty_store::Store>) -> Option<plenty_sync::Client> {
+        None
+    }
+    /// Another Plenty app here that's joined: its package and status.
+    fn joined_here(&self) -> Option<(String, plenty_sync::family::Status)> {
+        None
+    }
+    /// An app's name on the phone.
+    fn app_label(&self, _pkg: &str) -> Option<String> {
+        None
+    }
+    /// A one-time join link from another Plenty app here (Use Plenty Connect?, Welcome back).
+    fn family_code(&self, _pkg: &str) -> Result<plenty_sync::link::JoinLink, String> {
+        Err(String::new())
+    }
+    /// This phone's name ("Pixel 9a").
+    fn device_name(&self) -> String {
+        "Phone".into()
+    }
+    /// Runs Clock's background job `job` every `minutes` (at least 15), on a network.
+    fn run_every(&self, _job: &str, _minutes: i64) {}
+    /// Android's camera reading a QR code; `then` gets what it said.
+    fn scan_code(&self, _prompt: &str, then: Box<dyn FnOnce(Option<String>) + Send>) {
+        then(None);
+    }
+    /// What's on the clipboard.
+    fn paste(&self) -> Option<String> {
+        None
+    }
+    /// A file the person picks, read whole.
+    fn open_file(&self, then: Box<dyn FnOnce(Option<Vec<u8>>) + Send>) {
+        then(None);
+    }
+    /// Android's share sheet with a file.
+    fn share_file(&self, _name: &str, _bytes: &[u8]) -> Result<(), String> {
+        Err(String::new())
+    }
+    /// A folder the person picks (its address).
+    fn pick_folder(&self, then: Box<dyn FnOnce(Option<String>) + Send>) {
+        then(None);
+    }
+    /// One backup into a picked folder (locked with the backup password when there is one); its name.
+    fn backup(
+        &self,
+        _tree: &str,
+        _export: &[u8],
+        _name: &str,
+        _local: &str,
+        _keep: usize,
+    ) -> Result<String, String> {
+        Err(String::new())
+    }
+    /// The backup password: whether one is kept, setting or forgetting it, and the password itself.
+    fn has_backup_password(&self) -> bool {
+        false
+    }
+    /// Sets (or forgets) the backup password.
+    fn set_backup_password(&self, _password: Option<&str>) -> Result<(), String> {
+        Err(String::new())
+    }
+    /// The backup password, when one is kept.
+    fn backup_password(&self) -> Option<String> {
+        None
+    }
+    /// This phone's Wi-Fi address and the app's package (Transfer and Send once over Wi-Fi).
+    fn nearby(&self) -> Option<(String, String)> {
+        None
+    }
+    /// Other ways to sync's place on this phone (pairs, the folder, the ledger), sealed by the Keystore.
+    fn sync_keep(&self) -> Option<std::sync::Arc<plenty_sync::phone::keep::Keep>> {
+        None
+    }
+    /// One sync with your other phones and the folder, away from the screen; `then` gets what happened.
+    fn other_sync(
+        &self,
+        _listen_ms: i64,
+        _manual: bool,
+        then: Box<dyn FnOnce(plenty_sync::phone::runner::Ran) + Send>,
+    ) {
+        then(plenty_sync::phone::runner::Ran::default());
+    }
+    /// Pairing, away from the screen: shows a code (`scanned` None; `show` gets the link) or connects to a scanned
+    /// one; `check` asks the person about the six digits; `then` gets the other phone's name or the problem.
+    #[allow(clippy::type_complexity)]
+    fn pair(
+        &self,
+        _scanned: Option<String>,
+        _show: Box<dyn Fn(String) + Send + Sync>,
+        _check: Box<dyn Fn(String, String) -> bool + Send + Sync>,
+        _stop: std::sync::Arc<std::sync::atomic::AtomicBool>,
+        then: Box<dyn FnOnce(Result<String, plenty_sync::phone::runner::PairProblem>) + Send>,
+    ) {
+        then(Err(plenty_sync::phone::runner::PairProblem::NoWifi));
+    }
+    /// The pairings Clock's sister apps here have and Clock doesn't (away from the screen).
+    fn pair_offers(
+        &self,
+        _mine: Vec<String>,
+        then: Box<dyn FnOnce(Vec<plenty_sync::family::PairOffer>) + Send>,
+    ) {
+        then(Vec::new());
+    }
+    /// Which sister apps here use the pairing `id` (away from the screen).
+    fn pair_used_by(&self, _id: String, then: Box<dyn FnOnce(Vec<String>) + Send>) {
+        then(Vec::new());
+    }
+    /// Unpairs `id` in every sister app here too.
+    fn unpair_everywhere(&self, _id: String) {}
+    /// Stops syncing through the folder (this phone's file comes out of it).
+    fn stop_folder(&self) {}
+    /// The Home Assistant token, sealed by the Keystore (0.20.4's own place).
+    fn ha_token(&self) -> Option<String> {
+        None
+    }
+    /// Keeps (or forgets) the Home Assistant token.
+    fn set_ha_token(&self, _token: Option<&str>) -> Result<(), String> {
+        Err(String::new())
+    }
 }
 
 /// The person's look, region and App lock, in the app's usual folder (`clock-app.json`), with the Kotlin apps' keys.
@@ -147,6 +274,8 @@ pub trait AppPhone: Phone {
 struct Saved {
     shared: Shared,
     lock: plenty_ui::lock::Lock,
+    /// This phone's own small things (the backup folder, how often, the copy on Plenty Connect).
+    own: std::collections::BTreeMap<String, String>,
 }
 
 const SAVED_FILE: &str = "clock-app.json";
@@ -156,19 +285,66 @@ fn obj(v: Option<&Json>) -> Map<String, Json> {
 }
 
 fn load_saved(files: Option<&Path>) -> Saved {
-    let text = files
-        .and_then(|f| std::fs::read_to_string(f.join(SAVED_FILE)).ok())
-        .unwrap_or_default();
+    let text = files.and_then(|f| std::fs::read_to_string(f.join(SAVED_FILE)).ok());
+    let Some(text) = text else {
+        return files.map(take_over_saved).unwrap_or_default();
+    };
     let v: Json = serde_json::from_str(&text).unwrap_or(Json::Null);
     Saved {
         shared: Shared::from_prefs(&obj(v.get("Prefs"))),
         lock: plenty_ui::lock::Lock::from_prefs(&obj(v.get("lock"))),
+        own: obj(v.get("own"))
+            .into_iter()
+            .filter_map(|(k, v)| Some((k, v.as_str()?.to_string())))
+            .collect(),
     }
+}
+
+/// The first start after 0.20.4: its look, region and App lock (`Prefs`) and its backup settings
+/// (`plenty_backups_here`), read once from its files, which are left where they are.
+fn take_over_saved(files: &Path) -> Saved {
+    let read = |name: &str| -> Map<String, Json> {
+        files
+            .parent()
+            .map(|d| d.join("shared_prefs").join(format!("{name}.xml")))
+            .and_then(|p| std::fs::read_to_string(p).ok())
+            .and_then(|x| plenty_store::takeover::read_prefs(&x).ok())
+            .map(|m| m.iter().map(|(k, v)| (k.clone(), v.plain())).collect())
+            .unwrap_or_default()
+    };
+    let prefs = read(plenty_store::takeover::MAIN_PREFS);
+    let backups = read("plenty_backups_here");
+    let mut own = std::collections::BTreeMap::new();
+    let text = |k: &str| backups.get(k).and_then(Json::as_str).map(str::to_string);
+    if let Some(t) = text("folder") {
+        own.insert(phase3::backup_keys::TREE.to_string(), t);
+    }
+    if let Some(t) = text("every") {
+        own.insert(phase3::backup_keys::EVERY.to_string(), t);
+    }
+    if backups.get("to_connect").and_then(Json::as_bool) == Some(true) {
+        own.insert(phase3::backup_keys::TO_CONNECT.to_string(), "1".into());
+    }
+    if let Some(n) = backups.get("last").and_then(Json::as_i64) {
+        own.insert(phase3::backup_keys::LAST.to_string(), n.to_string());
+    }
+    let saved = Saved {
+        // nothing from 0.20.4 (a new install): the new install's look
+        shared: if prefs.is_empty() {
+            Shared::default()
+        } else {
+            Shared::from_prefs(&prefs)
+        },
+        lock: plenty_ui::lock::Lock::from_prefs(&prefs),
+        own,
+    };
+    store_saved(Some(files), &saved);
+    saved
 }
 
 fn store_saved(files: Option<&Path>, s: &Saved) {
     if let Some(f) = files {
-        let v = json!({"Prefs": Json::Object(s.shared.to_prefs()), "lock": Json::Object(s.lock.to_prefs())});
+        let v = json!({"Prefs": Json::Object(s.shared.to_prefs()), "lock": Json::Object(s.lock.to_prefs()), "own": s.own});
         let path = f.join(SAVED_FILE);
         let tmp = f.join(format!("{SAVED_FILE}.tmp"));
         if std::fs::write(&tmp, v.to_string()).is_ok() {
@@ -214,16 +390,28 @@ struct St {
     files: Option<PathBuf>,
     ss_back: i32,
     p2: phase2::P2,
+    p3: phase3::P3,
+    /// The region's first day of the week as the phone's calendar gave it last (for the shared Format page).
+    first_day: std::cell::Cell<Option<i32>>,
 }
 
 impl St {
     fn region(&self, phone: &dyn AppPhone) -> Region {
-        Region::new(
+        let r = Region::new(
             self.saved.shared.region.clone(),
             &self.country,
             None,
             phone.phone_24(),
-        )
+        );
+        // the phone's own calendar says which day starts the week (Australia: Monday), as 0.20.4 read it
+        let day = if r.follows_phone() {
+            phone.first_day(None)
+        } else {
+            phone.first_day(Some(r.country()))
+        };
+        let r = r.with_phone_first_day(day);
+        self.first_day.set(Some(r.defaults().first_day));
+        r
     }
 
     fn look(&self, phone: &dyn AppPhone) -> Look {
@@ -260,6 +448,7 @@ impl St {
             bar: BAR,
             accent: ACCENT,
             phone_country: self.country.clone(),
+            phone_first_day: self.first_day.get(),
             today: today(),
             licence: "GPL-3.0".into(),
             credits: vec![
@@ -307,26 +496,18 @@ fn colour(c: u32) -> slint::Color {
     slint::Color::from_rgb_u8((c >> 16) as u8, (c >> 8) as u8, c as u8)
 }
 
-/// A page a later phase builds: its name and a note.
-fn later_page(id: &str, title: &str) -> Page {
-    make::page(
-        id,
-        title,
-        "",
-        vec![make::section(None, vec![make::note(&w("clk_later_phase"))])],
-    )
-}
-
 fn own_page(st: &St, phone: &dyn AppPhone, id: &str) -> Option<Page> {
+    if let Some(p) = othersync::page(st, phone, id) {
+        return Some(p);
+    }
+    if let Some(p) = phase3::page(st, phone, id) {
+        return Some(p);
+    }
     if let Some(p) = pages::page(phone, &st.clock, id, phone.calendar_allowed()) {
         return Some(p);
     }
-    match id {
-        ids::CONNECT => Some(later_page(id, &w("plenty_connect"))),
-        ids::OTHER_SYNC => Some(later_page(id, &w("plenty_other_sync"))),
-        ids::BACKUPS => Some(later_page(id, &w("plenty_backups"))),
-        _ => None,
-    }
+    let _ = id;
+    None
 }
 
 type Life = Option<Box<dyn Fn(bool)>>;
@@ -426,6 +607,8 @@ fn ask_text(
     win.set_text_label(label.into());
     win.set_text_hint(hint.into());
     win.set_text_text(text.into());
+    // a secret is never shown as it's typed (the Home Assistant token)
+    win.set_text_hidden(what == "ha_token");
     win.set_dialog(22);
 }
 
@@ -977,6 +1160,8 @@ pub fn run(
         files,
         ss_back: 0,
         p2: phase2::P2::default(),
+        p3: phase3::P3::default(),
+        first_day: std::cell::Cell::new(None),
     }));
     clock_logic::phone::make_channels(phone.as_ref());
     let apply = {
@@ -1042,6 +1227,21 @@ pub fn run(
     // widget, a notification or the screen saver at their place
     win.set_tab(0);
     win.set_screen(if first { 2 } else { 0 });
+    phase3::start(win, &st, phone.clone());
+    if first {
+        // another Plenty app here is joined: "Use Plenty Connect?" instead
+        phase3::first_open(win, &st, phone.as_ref());
+    } else {
+        // Welcome back, once the Alarms tab is up
+        let wk = win.as_weak();
+        let st2 = st.clone();
+        let phone2 = phone.clone();
+        slint::Timer::single_shot(std::time::Duration::from_millis(1500), move || {
+            if let Some(win) = wk.upgrade() {
+                phase3::maybe_welcome(&win, &st2, phone2.as_ref());
+            }
+        });
+    }
     let start_fresh = {
         let st = st.clone();
         let phone = phone.clone();
@@ -1056,9 +1256,15 @@ pub fn run(
     {
         let w2 = win.as_weak();
         let f = start_fresh.clone();
+        let st2 = st.clone();
+        let phone2 = phone.clone();
         win.on_fo_start(move || {
             if let Some(win) = w2.upgrade() {
-                f(&win);
+                if win.get_fo_connect() {
+                    phase3::first_open_yes(&win, &st2, phone2.as_ref());
+                } else {
+                    f(&win);
+                }
             }
         });
     }
@@ -1067,8 +1273,15 @@ pub fn run(
         let f = start_fresh.clone();
         win.on_fo_backup(move || {
             if let Some(win) = w2.upgrade() {
+                if win.get_fo_connect() {
+                    // "No, set it up another way"
+                    phase3::first_open_plain(&win);
+                    return;
+                }
                 f(&win);
-                say(&win, Some(w("clk_backup_later")));
+                phase3::soon(&win, |win, st, phone| {
+                    let _ = phase3::action(win, st, phone, "move_from_file");
+                });
             }
         });
     }
@@ -1078,7 +1291,14 @@ pub fn run(
         win.on_fo_join(move || {
             if let Some(win) = w2.upgrade() {
                 f(&win);
-                say(&win, Some(w("clk_join_later")));
+                phase3::soon(&win, |win, st, phone| {
+                    phase3::opening_settings(st, phone);
+                    let mut s = st.borrow_mut();
+                    s.nav = Nav::default();
+                    s.nav.stack = vec![ids::CONNECT.into()];
+                    show_settings(win, &s, phone);
+                    win.set_screen(1);
+                });
             }
         });
     }
@@ -1251,6 +1471,7 @@ pub fn run(
                 }),
                 false,
             ),
+            (w("clk_share_with_someone"), false),
         ];
         if tab::any_snoozed(phone.as_ref(), &s.clock, &ids) {
             items.push((w("clk_cancel_snooze"), false));
@@ -1342,6 +1563,12 @@ pub fn run(
                 say(&win, Some(said));
             }
             (2, 3) => {
+                s.chosen.clear();
+                phase3::soon(&win, move |win, st, phone| {
+                    phase3::share_alarms(win, st, phone, &ids)
+                });
+            }
+            (2, 4) => {
                 let said = tab::stop_snoozing(phone.as_ref(), &mut s.clock, &ids);
                 s.chosen.clear();
                 say(&win, Some(said));
@@ -1672,6 +1899,12 @@ pub fn run(
             if settings_chose(&win, &mut s, phone.as_ref(), &what, &v) {
                 return;
             }
+            if othersync::chose(&win, &mut s, phone.as_ref(), &what, &v) {
+                return;
+            }
+            if phase3::chose(&win, &mut s, phone.as_ref(), &what, &v) {
+                return;
+            }
             match what.as_str() {
                 "nap" => {
                     let said = tab::nap(phone.as_ref(), &mut s.clock, v.parse().unwrap_or(30));
@@ -1827,8 +2060,11 @@ pub fn run(
         }
     });
     on!(win, st, phone, on_text_done, |text| {
+        let what = st.borrow_mut().text_for.take().unwrap_or_default();
+        if phase3::text_done(&win, &st, phone.as_ref(), &what, &text) {
+            return;
+        }
         let mut s = st.borrow_mut();
-        let what = s.text_for.take().unwrap_or_default();
         if phase2::text_done(&win, &mut s, phone.as_ref(), &what, &text) {
             return;
         }
@@ -1905,8 +2141,17 @@ pub fn run(
         }
     });
     on!(win, st, phone, on_confirm_cancelled, || {
+        let was = st.borrow_mut().confirming.take();
+        if othersync::cancelled(was.as_deref()) {
+            return;
+        }
+        if was.as_deref() == Some("welcome_yes") {
+            // "No, leave separate": never asked again
+            phase3::confirmed(&win, &st, phone.as_ref(), "welcome_no");
+            return;
+        }
         let mut s = st.borrow_mut();
-        if s.confirming.take().as_deref() == Some("ask") {
+        if was.as_deref() == Some("ask") {
             if !s.asks.is_empty() {
                 s.asks.remove(0);
             }
@@ -1916,6 +2161,12 @@ pub fn run(
     on!(win, st, phone, on_confirmed, || {
         let then = st.borrow_mut().confirming.take();
         if let Some(t) = then.as_deref() {
+            if othersync::confirmed(&win, &st, phone.as_ref(), t) {
+                return;
+            }
+            if phase3::confirmed(&win, &st, phone.as_ref(), t) {
+                return;
+            }
             if phase2::confirmed(&win, &mut st.borrow_mut(), phone.as_ref(), t) {
                 return;
             }
@@ -1968,6 +2219,7 @@ pub fn run(
     });
     // Settings
     on!(win, st, phone, on_open_settings, || {
+        phase3::opening_settings(&st, phone.as_ref());
         let mut s = st.borrow_mut();
         s.nav = Nav::default();
         show_settings(&win, &s, phone.as_ref());
@@ -2001,9 +2253,10 @@ pub fn run(
                     r as usize,
                 )
             };
-            row.map(|row| s.nav.tap(&row))
+            row.map(|row| (s.nav.tap(&row), row))
         };
-        if let Some(Tapped::Set(k, v)) = tapped {
+        if let Some((Tapped::Set(k, v), row)) = tapped {
+            let k = sends_key(k, &row);
             set_value(&win, &st, phone.as_ref(), &k, &v);
         }
         show_settings(&win, &st.borrow(), phone.as_ref());
@@ -2049,8 +2302,19 @@ pub fn run(
                 win.set_choice_options(strings(options));
                 win.set_dialog(1);
             }
-            Tapped::Set(k, v) => set_value(&win, &st, phone.as_ref(), &k, &v),
-            Tapped::Action(id) => settings_action(&win, &st, phone.as_ref(), &id),
+            Tapped::Set(k, v) => {
+                let k = match &row {
+                    Some(r) => sends_key(k, r),
+                    None => k,
+                };
+                set_value(&win, &st, phone.as_ref(), &k, &v)
+            }
+            Tapped::Action(id) => {
+                // a paired phone, or another app's pairing: which one is its row
+                if !othersync::row_action(&win, &st, phone.as_ref(), &id, r as usize) {
+                    settings_action(&win, &st, phone.as_ref(), &id)
+                }
+            }
             Tapped::Colour => {
                 if let Some(Row::Colour {
                     title,
@@ -2265,7 +2529,23 @@ pub fn run(
         }
     });
     on!(win, st, phone, on_bin_export, || {
-        say(&win, Some(w("clk_later_phase")));
+        let s = st.borrow();
+        let binned: Vec<clock::record::Record> = s
+            .clock
+            .bin(phone.as_ref())
+            .into_iter()
+            .map(|b| b.record)
+            .collect();
+        if binned.is_empty() {
+            return;
+        }
+        let bytes = clock_logic::yours::bin_file(&binned, &s.clock.settings);
+        let (y, m, d) = today();
+        phone.save_file(
+            &fill("clk_bin_export_name", &[&format!("{y:04}-{m:02}-{d:02}")]),
+            "application/json",
+            bytes,
+        );
     });
     // Blocked for privacy (Plenty Core 0.11.0): after a screenshot was tried, asked once
     on!(win, st, phone, on_check_screenshot, || {
@@ -2303,7 +2583,18 @@ const EMPTY_BIN: &str = "clk_empty_bin";
 
 /// A Settings value: Clock's own (kept in device storage, rings planned again), a notification kind (Android's page
 /// for it, since only Android turns a kind off), or a shared one.
+/// A "What this app sends" switch says which kind it's for.
+fn sends_key(k: String, row: &Row) -> String {
+    match row.sends_kind() {
+        Some(kind) if k == "plenty_connect_sends" => format!("plenty_connect_sends:{kind}"),
+        _ => k,
+    }
+}
+
 fn set_value(win: &ClockWindow, st: &Rc<RefCell<St>>, phone: &dyn AppPhone, key: &str, v: &Value) {
+    if phase3::set_value(win, st, phone, key, v) {
+        return;
+    }
     if let Some((_, ch, _)) = pages::CHANNEL_ROWS.iter().find(|(k, _, _)| *k == key) {
         phone.open_page(&format!("channel:{ch}"));
         return;
@@ -2338,6 +2629,12 @@ fn set_value(win: &ClockWindow, st: &Rc<RefCell<St>>, phone: &dyn AppPhone, key:
 }
 
 fn settings_action(win: &ClockWindow, st: &Rc<RefCell<St>>, phone: &dyn AppPhone, id: &str) {
+    if othersync::action(win, st, phone, id) {
+        return;
+    }
+    if phase3::action(win, st, phone, id) {
+        return;
+    }
     match id {
         "clk_alarm_sound" => {
             let mut s = st.borrow_mut();
@@ -2688,14 +2985,73 @@ pub fn notification_action(phone: &dyn Phone, files: Option<&Path>, action: &str
     hooked();
 }
 
-/// Clock's background job: the read-out's weather, fetched ahead of a wake-up alarm.
-pub fn background_job(phone: &dyn Phone, files: Option<&Path>, job: &str) -> bool {
-    let clock = Clock::open(phone, files);
+/// What a background job may need from the phone besides Clock's logic (made by the shell's hook on Android).
+pub struct Jobs<'a> {
+    /// Plenty Connect's client.
+    pub client: Option<plenty_sync::Client>,
+    /// The Home Assistant token.
+    pub ha_token: Option<String>,
+    /// This phone's name (Home Assistant's events).
+    pub device: String,
+    /// One backup into the picked folder.
+    pub folder: phase3::ToFolder<'a>,
+    /// The backup password.
+    pub password: Option<String>,
+}
+
+/// Clock's background jobs: the read-out and its weather, Plenty Connect's sync, Home Assistant's calls, backups.
+pub fn background_job(
+    phone: &dyn Phone,
+    files: Option<&Path>,
+    job: &str,
+    jobs: Option<&Jobs<'_>>,
+) -> bool {
+    let mut clock = Clock::open(phone, files);
+    let client = jobs.and_then(|j| j.client.as_ref());
     match job {
         clock_logic::readout::WEATHER_JOB => {
             clock_logic::readout::fetch_weather(phone, &clock);
         }
         clock_logic::readout::READOUT_JOB => clock_logic::readout::start(phone, &clock, false),
+        clock_logic::sync::JOB | clock_logic::sync::JOB_EVERY => {
+            if let (Some(c), Some(store)) = (client, clock.store()) {
+                if c.is_joined() {
+                    let out = clock_logic::sync::sync_once(phone, c, &store);
+                    clock.reload(phone);
+                    clock_logic::plan::replan(phone, &mut clock);
+                    hooked();
+                    return out.problem.is_none();
+                }
+            }
+        }
+        phase3::BACKUP_JOB => {
+            if let Some(j) = jobs {
+                let mut saved = load_saved(files);
+                let prefs = saved.shared.to_prefs();
+                let connect = match (client, clock.store()) {
+                    (Some(c), Some(store)) => phase3::connect_json_of(c, &store),
+                    _ => None,
+                };
+                let said = phase3::backup_run(
+                    &clock,
+                    &mut saved,
+                    &prefs,
+                    connect,
+                    client,
+                    j.folder,
+                    j.password.clone(),
+                    false,
+                );
+                if !said.is_empty() {
+                    store_saved(files, &saved);
+                }
+            }
+        }
+        other if other.starts_with(clock_logic::ha::JOB) => {
+            if let Some(j) = jobs {
+                phase3::ha_job(phone, &clock, other, client, j.ha_token.clone(), &j.device);
+            }
+        }
         _ => {}
     }
     true

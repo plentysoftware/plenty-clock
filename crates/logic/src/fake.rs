@@ -39,6 +39,8 @@ pub struct Fake {
     pub battery: Cell<bool>,
     /// Times the ringing was stopped.
     pub stopped: Cell<u32>,
+    /// Volume steps asked for (+1 up, -1 down).
+    pub volume_steps: Cell<i32>,
     /// The last quiet wake-ups handed over.
     pub dues: RefCell<Vec<Due>>,
     /// Rings started now.
@@ -61,6 +63,10 @@ pub struct Fake {
     pub jobs: RefCell<Vec<String>>,
     /// The tile's line, as last set.
     pub tile: RefCell<String>,
+    /// The device-protected files folder on disk (the takeover's tests).
+    pub device: Option<std::path::PathBuf>,
+    /// Time since the phone started (ms).
+    pub boot: i64,
 }
 
 impl Fake {
@@ -80,6 +86,7 @@ impl Fake {
             volume: Cell::new(5),
             battery: Cell::new(false),
             stopped: Cell::new(0),
+            volume_steps: Cell::new(0),
             dues: RefCell::new(Vec::new()),
             rung: RefCell::new(Vec::new()),
             cancelled: RefCell::new(Vec::new()),
@@ -91,6 +98,8 @@ impl Fake {
             fetched: RefCell::new(Vec::new()),
             jobs: RefCell::new(Vec::new()),
             tile: RefCell::new(String::new()),
+            device: None,
+            boot: 0,
         }
     }
 
@@ -131,6 +140,15 @@ impl Phone for Fake {
         self.plans.borrow_mut().push(rings.to_vec());
         Ok(())
     }
+    fn run_soon(&self, job: &str, seconds: i64) {
+        self.jobs.borrow_mut().push(format!("{job} in {seconds}"));
+    }
+    fn device_dir(&self) -> Option<std::path::PathBuf> {
+        self.device.clone()
+    }
+    fn since_boot_ms(&self) -> i64 {
+        self.boot
+    }
     fn device_read(&self, name: &str) -> Option<Vec<u8>> {
         self.files.borrow().get(name).cloned()
     }
@@ -148,6 +166,10 @@ impl Phone for Fake {
     }
     fn stop_ringing(&self) {
         self.stopped.set(self.stopped.get() + 1);
+    }
+    fn step_alarm_volume(&self, up: bool) {
+        self.volume_steps
+            .set(self.volume_steps.get() + if up { 1 } else { -1 });
     }
     fn notifications_allowed(&self) -> bool {
         self.notifications.get()

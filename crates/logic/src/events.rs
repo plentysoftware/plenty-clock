@@ -34,6 +34,16 @@ pub fn answer(phone: &dyn Phone, clock: &mut Clock, ring_id: &str, how: Answer) 
     }
     let (aid, _) = alarm_id(ring_id);
     let aid = aid.to_string();
+    ha_jobs(
+        phone,
+        clock,
+        if how == Answer::Snooze {
+            "snoozed"
+        } else {
+            "stopped"
+        },
+        &aid,
+    );
     match how {
         Answer::Snooze => {
             if !snooze(phone, clock, &aid) {
@@ -46,6 +56,15 @@ pub fn answer(phone: &dyn Phone, clock: &mut Clock, ring_id: &str, how: Answer) 
         }
     }
     replan(phone, clock);
+}
+
+/// Home Assistant's scene and events for an alarm, as background jobs (never waited on).
+fn ha_jobs(phone: &dyn Phone, clock: &Clock, what: &str, id: &str) {
+    if let Some(a) = clock.alarm(id) {
+        for job in crate::ha::jobs_for(&clock.settings, what, id, a) {
+            phone.run_job(&job);
+        }
+    }
 }
 
 /// What a ringing alarm's own "Prove you're awake" is ("off", "type" or "shake"): its own, or Settings'.
@@ -130,6 +149,7 @@ pub fn handle(phone: &dyn Phone, clock: &mut Clock, event: &Event) {
                     .snoozes
                     .insert(aid.clone(), Snooze { until: 0, done: 0 });
                 rang(phone, clock, &aid);
+                ha_jobs(phone, clock, "rang", &aid);
             }
             phone.log("alarm: fired");
         }
@@ -138,13 +158,16 @@ pub fn handle(phone: &dyn Phone, clock: &mut Clock, event: &Event) {
         // a timer nobody answered: stopped at 0 already, or a repeating one's next round has started
         Event::TimedOut { id } if timer_of(id).is_some() => {}
         Event::Missed { id, .. } if timer_of(id).is_some() => {}
-        Event::VolumeKey { id, .. } if timer_of(id).is_some() => {
+        Event::VolumeKey { id, up } if timer_of(id).is_some() => {
             match clock.settings.text("volume_buttons").as_str() {
                 "snooze" | "stop" => {
                     phone.stop_ringing();
                     return answer(phone, clock, id, Answer::Stop);
                 }
-                _ => return,
+                _ => {
+                    phone.step_alarm_volume(*up);
+                    return;
+                }
             }
         }
         Event::Flipped { id } | Event::Shaken { id, .. } if timer_of(id).is_some() => return,
@@ -183,7 +206,7 @@ pub fn handle(phone: &dyn Phone, clock: &mut Clock, event: &Event) {
             }
         }
         Event::Reset { .. } | Event::SpeechDone => {}
-        Event::VolumeKey { id, .. } => {
+        Event::VolumeKey { id, up } => {
             let (aid, _) = alarm_id(id);
             let aid = aid.to_string();
             match clock.settings.text("volume_buttons").as_str() {
@@ -194,7 +217,10 @@ pub fn handle(phone: &dyn Phone, clock: &mut Clock, event: &Event) {
                     return answer(phone, clock, id, Answer::Stop);
                 }
                 "stop" => snooze_or_stop(phone, clock, &aid),
-                _ => return,
+                _ => {
+                    phone.step_alarm_volume(*up);
+                    return;
+                }
             }
         }
         Event::Flipped { id } => {
@@ -391,6 +417,11 @@ mod tests {
             phone.plan_count(),
             n,
             "Change the volume does nothing to the ring"
+        );
+        assert_eq!(
+            phone.volume_steps.get(),
+            1,
+            "but turns the volume up a step"
         );
         // flip to stop, with Prove you're awake: it snoozes instead
         c.settings.set("flip", &json!("stop")).unwrap();
