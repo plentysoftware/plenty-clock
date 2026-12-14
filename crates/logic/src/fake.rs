@@ -39,6 +39,8 @@ pub struct Fake {
     pub battery: Cell<bool>,
     /// Times the ringing was stopped.
     pub stopped: Cell<u32>,
+    /// Volume steps asked for (+1 up, -1 down).
+    pub volume_steps: Cell<i32>,
     /// The last quiet wake-ups handed over.
     pub dues: RefCell<Vec<Due>>,
     /// Rings started now.
@@ -84,6 +86,7 @@ impl Fake {
             volume: Cell::new(5),
             battery: Cell::new(false),
             stopped: Cell::new(0),
+            volume_steps: Cell::new(0),
             dues: RefCell::new(Vec::new()),
             rung: RefCell::new(Vec::new()),
             cancelled: RefCell::new(Vec::new()),
@@ -163,6 +166,10 @@ impl Phone for Fake {
     }
     fn stop_ringing(&self) {
         self.stopped.set(self.stopped.get() + 1);
+    }
+    fn step_alarm_volume(&self, up: bool) {
+        self.volume_steps
+            .set(self.volume_steps.get() + if up { 1 } else { -1 });
     }
     fn notifications_allowed(&self) -> bool {
         self.notifications.get()

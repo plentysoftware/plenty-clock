@@ -44,6 +44,7 @@ plenty_ui::lock_glue!(ClockWindow);
 #[cfg(target_os = "android")]
 mod android;
 mod phase2;
+mod othersync;
 mod phase3;
 mod widgets;
 
@@ -107,6 +108,10 @@ pub trait AppPhone: Phone {
     }
     /// The phone's own 12 or 24-hour choice.
     fn phone_24(&self) -> Option<bool> {
+        None
+    }
+    /// The first day of the week from the phone's calendar (1 = Sunday), for its own region or a chosen one.
+    fn first_day(&self, _country: Option<&str>) -> Option<i32> {
         None
     }
     /// Android's version, for feedback.
@@ -212,6 +217,48 @@ pub trait AppPhone: Phone {
     fn nearby(&self) -> Option<(String, String)> {
         None
     }
+    /// Other ways to sync's place on this phone (pairs, the folder, the ledger), sealed by the Keystore.
+    fn sync_keep(&self) -> Option<std::sync::Arc<plenty_sync::phone::keep::Keep>> {
+        None
+    }
+    /// One sync with your other phones and the folder, away from the screen; `then` gets what happened.
+    fn other_sync(
+        &self,
+        _listen_ms: i64,
+        _manual: bool,
+        then: Box<dyn FnOnce(plenty_sync::phone::runner::Ran) + Send>,
+    ) {
+        then(plenty_sync::phone::runner::Ran::default());
+    }
+    /// Pairing, away from the screen: shows a code (`scanned` None; `show` gets the link) or connects to a scanned
+    /// one; `check` asks the person about the six digits; `then` gets the other phone's name or the problem.
+    #[allow(clippy::type_complexity)]
+    fn pair(
+        &self,
+        _scanned: Option<String>,
+        _show: Box<dyn Fn(String) + Send + Sync>,
+        _check: Box<dyn Fn(String, String) -> bool + Send + Sync>,
+        _stop: std::sync::Arc<std::sync::atomic::AtomicBool>,
+        then: Box<dyn FnOnce(Result<String, plenty_sync::phone::runner::PairProblem>) + Send>,
+    ) {
+        then(Err(plenty_sync::phone::runner::PairProblem::NoWifi));
+    }
+    /// The pairings Clock's sister apps here have and Clock doesn't (away from the screen).
+    fn pair_offers(
+        &self,
+        _mine: Vec<String>,
+        then: Box<dyn FnOnce(Vec<plenty_sync::family::PairOffer>) + Send>,
+    ) {
+        then(Vec::new());
+    }
+    /// Which sister apps here use the pairing `id` (away from the screen).
+    fn pair_used_by(&self, _id: String, then: Box<dyn FnOnce(Vec<String>) + Send>) {
+        then(Vec::new());
+    }
+    /// Unpairs `id` in every sister app here too.
+    fn unpair_everywhere(&self, _id: String) {}
+    /// Stops syncing through the folder (this phone's file comes out of it).
+    fn stop_folder(&self) {}
     /// The Home Assistant token, sealed by the Keystore (0.20.4's own place).
     fn ha_token(&self) -> Option<String> {
         None
@@ -344,16 +391,27 @@ struct St {
     ss_back: i32,
     p2: phase2::P2,
     p3: phase3::P3,
+    /// The region's first day of the week as the phone's calendar gave it last (for the shared Format page).
+    first_day: std::cell::Cell<Option<i32>>,
 }
 
 impl St {
     fn region(&self, phone: &dyn AppPhone) -> Region {
-        Region::new(
+        let r = Region::new(
             self.saved.shared.region.clone(),
             &self.country,
             None,
             phone.phone_24(),
-        )
+        );
+        // the phone's own calendar says which day starts the week (Australia: Monday), as 0.20.4 read it
+        let day = if r.follows_phone() {
+            phone.first_day(None)
+        } else {
+            phone.first_day(Some(r.country()))
+        };
+        let r = r.with_phone_first_day(day);
+        self.first_day.set(Some(r.defaults().first_day));
+        r
     }
 
     fn look(&self, phone: &dyn AppPhone) -> Look {
@@ -390,6 +448,7 @@ impl St {
             bar: BAR,
             accent: ACCENT,
             phone_country: self.country.clone(),
+            phone_first_day: self.first_day.get(),
             today: today(),
             licence: "GPL-3.0".into(),
             credits: vec![
@@ -438,6 +497,9 @@ fn colour(c: u32) -> slint::Color {
 }
 
 fn own_page(st: &St, phone: &dyn AppPhone, id: &str) -> Option<Page> {
+    if let Some(p) = othersync::page(st, phone, id) {
+        return Some(p);
+    }
     if let Some(p) = phase3::page(st, phone, id) {
         return Some(p);
     }
@@ -545,6 +607,8 @@ fn ask_text(
     win.set_text_label(label.into());
     win.set_text_hint(hint.into());
     win.set_text_text(text.into());
+    // a secret is never shown as it's typed (the Home Assistant token)
+    win.set_text_hidden(what == "ha_token");
     win.set_dialog(22);
 }
 
@@ -1097,6 +1161,7 @@ pub fn run(
         ss_back: 0,
         p2: phase2::P2::default(),
         p3: phase3::P3::default(),
+        first_day: std::cell::Cell::new(None),
     }));
     clock_logic::phone::make_channels(phone.as_ref());
     let apply = {
@@ -1834,6 +1899,9 @@ pub fn run(
             if settings_chose(&win, &mut s, phone.as_ref(), &what, &v) {
                 return;
             }
+            if othersync::chose(&win, &mut s, phone.as_ref(), &what, &v) {
+                return;
+            }
             if phase3::chose(&win, &mut s, phone.as_ref(), &what, &v) {
                 return;
             }
@@ -2074,6 +2142,9 @@ pub fn run(
     });
     on!(win, st, phone, on_confirm_cancelled, || {
         let was = st.borrow_mut().confirming.take();
+        if othersync::cancelled(was.as_deref()) {
+            return;
+        }
         if was.as_deref() == Some("welcome_yes") {
             // "No, leave separate": never asked again
             phase3::confirmed(&win, &st, phone.as_ref(), "welcome_no");
@@ -2090,6 +2161,9 @@ pub fn run(
     on!(win, st, phone, on_confirmed, || {
         let then = st.borrow_mut().confirming.take();
         if let Some(t) = then.as_deref() {
+            if othersync::confirmed(&win, &st, phone.as_ref(), t) {
+                return;
+            }
             if phase3::confirmed(&win, &st, phone.as_ref(), t) {
                 return;
             }
@@ -2235,7 +2309,12 @@ pub fn run(
                 };
                 set_value(&win, &st, phone.as_ref(), &k, &v)
             }
-            Tapped::Action(id) => settings_action(&win, &st, phone.as_ref(), &id),
+            Tapped::Action(id) => {
+                // a paired phone, or another app's pairing: which one is its row
+                if !othersync::row_action(&win, &st, phone.as_ref(), &id, r as usize) {
+                    settings_action(&win, &st, phone.as_ref(), &id)
+                }
+            }
             Tapped::Colour => {
                 if let Some(Row::Colour {
                     title,
@@ -2550,6 +2629,9 @@ fn set_value(win: &ClockWindow, st: &Rc<RefCell<St>>, phone: &dyn AppPhone, key:
 }
 
 fn settings_action(win: &ClockWindow, st: &Rc<RefCell<St>>, phone: &dyn AppPhone, id: &str) {
+    if othersync::action(win, st, phone, id) {
+        return;
+    }
     if phase3::action(win, st, phone, id) {
         return;
     }

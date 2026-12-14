@@ -158,13 +158,16 @@ pub fn handle(phone: &dyn Phone, clock: &mut Clock, event: &Event) {
         // a timer nobody answered: stopped at 0 already, or a repeating one's next round has started
         Event::TimedOut { id } if timer_of(id).is_some() => {}
         Event::Missed { id, .. } if timer_of(id).is_some() => {}
-        Event::VolumeKey { id, .. } if timer_of(id).is_some() => {
+        Event::VolumeKey { id, up } if timer_of(id).is_some() => {
             match clock.settings.text("volume_buttons").as_str() {
                 "snooze" | "stop" => {
                     phone.stop_ringing();
                     return answer(phone, clock, id, Answer::Stop);
                 }
-                _ => return,
+                _ => {
+                    phone.step_alarm_volume(*up);
+                    return;
+                }
             }
         }
         Event::Flipped { id } | Event::Shaken { id, .. } if timer_of(id).is_some() => return,
@@ -203,7 +206,7 @@ pub fn handle(phone: &dyn Phone, clock: &mut Clock, event: &Event) {
             }
         }
         Event::Reset { .. } | Event::SpeechDone => {}
-        Event::VolumeKey { id, .. } => {
+        Event::VolumeKey { id, up } => {
             let (aid, _) = alarm_id(id);
             let aid = aid.to_string();
             match clock.settings.text("volume_buttons").as_str() {
@@ -214,7 +217,10 @@ pub fn handle(phone: &dyn Phone, clock: &mut Clock, event: &Event) {
                     return answer(phone, clock, id, Answer::Stop);
                 }
                 "stop" => snooze_or_stop(phone, clock, &aid),
-                _ => return,
+                _ => {
+                    phone.step_alarm_volume(*up);
+                    return;
+                }
             }
         }
         Event::Flipped { id } => {
@@ -411,6 +417,11 @@ mod tests {
             phone.plan_count(),
             n,
             "Change the volume does nothing to the ring"
+        );
+        assert_eq!(
+            phone.volume_steps.get(),
+            1,
+            "but turns the volume up a step"
         );
         // flip to stop, with Prove you're awake: it snoozes instead
         c.settings.set("flip", &json!("stop")).unwrap();

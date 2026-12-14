@@ -101,8 +101,11 @@ pub fn fix(phone: &dyn Phone, p: Problem) -> Option<String> {
             phone.open_page("full_screen");
             None
         }
-        // the shell has no page for Android's sound settings yet (asked of Plenty Core)
-        Problem::Volume => Some(crate::w("clk_warn_volume_fix")),
+        // Android's Sound settings, and where to look there
+        Problem::Volume => {
+            phone.open_page("sound");
+            Some(crate::w("clk_warn_volume_fix"))
+        }
         Problem::Battery => {
             phone.open_page("battery");
             None
@@ -163,6 +166,7 @@ mod tests {
         ] {
             assert!(fix(&phone, p).is_none());
         }
+        assert!(fix(&phone, Problem::Volume).is_some());
         assert_eq!(
             *phone.opened.borrow(),
             vec![
@@ -170,9 +174,9 @@ mod tests {
                 "channel:ringing",
                 "exact_alarms",
                 "full_screen",
-                "battery"
+                "battery",
+                "sound"
             ]
         );
-        assert!(fix(&phone, Problem::Volume).is_some());
     }
 }
