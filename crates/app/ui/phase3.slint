@@ -1,0 +1,142 @@
+// Phase 3's pieces: joining Plenty Connect, the tick boxes of Your data, passwords, and Send once. All plenty-ui
+// pieces; this file only places them and holds their state (set from Rust, src/phase3.rs).
+import { PlentyTheme, Dialog, SwitchRow, TextBox, PasswordFields, JoinScreen, SendOnceDialog } from "@plenty/plenty.slint";
+
+export struct PickItem { label: string, line: string, on: bool }
+
+export global P3G {
+    // the join screen
+    in-out property <string> j-bar;
+    in-out property <string> j-title;
+    in-out property <string> j-house;
+    in-out property <string> j-text;
+    in-out property <string> j-home-label;
+    in-out property <string> j-home;
+    in-out property <string> j-away-label;
+    in-out property <string> j-away;
+    in-out property <string> j-checked;
+    in-out property <string> j-hint;
+    in-out property <string> j-note;
+    in-out property <bool> j-locked;
+    in-out property <bool> j-show-name;
+    in-out property <string> j-name;
+    in-out property <string> j-button;
+    in-out property <bool> j-enabled: true;
+    in-out property <bool> j-busy;
+    in-out property <string> j-status;
+    callback j-back();
+    callback j-pressed();
+    // the tick boxes (Choose what to export / import, Share with someone)
+    in-out property <string> pick-title;
+    in-out property <string> pick-intro;
+    in-out property <string> pick-main;
+    in-out property <[PickItem]> picks;
+    callback pick-toggled(int, bool);
+    callback pick-done();
+    // a new password, typed twice
+    in-out property <string> pw-title;
+    in-out property <string> pw-body;
+    in-out property <string> pw-main;
+    in-out property <string> pw-cancel;
+    in-out property <string> pw-pass;
+    in-out property <string> pw-again;
+    in-out property <string> pw-pass-problem;
+    in-out property <string> pw-again-problem;
+    in-out property <string> pw-pass-label;
+    in-out property <string> pw-again-label;
+    callback pw-done();
+    callback pw-skipped();
+    // a locked file's password
+    in-out property <string> open-title;
+    in-out property <string> open-label;
+    in-out property <string> open-text;
+    in-out property <string> open-problem;
+    callback open-done(string);
+    // Send once
+    in-out property <string> so-title;
+    in-out property <image> so-code;
+    in-out property <bool> so-has-code;
+    in-out property <string> so-code-label;
+    in-out property <string> so-line;
+    in-out property <string> so-another;
+    in-out property <string> so-done;
+    callback so-another-way();
+    callback so-closed();
+}
+
+export component JoinPage inherits JoinScreen {
+    bar-title: P3G.j-bar;
+    title: P3G.j-title;
+    house: P3G.j-house;
+    text: P3G.j-text;
+    home-label: P3G.j-home-label;
+    home: P3G.j-home;
+    away-label: P3G.j-away-label;
+    away: P3G.j-away;
+    checked-line: P3G.j-checked;
+    name-hint: P3G.j-hint;
+    name-note: P3G.j-note;
+    name-locked: P3G.j-locked;
+    show-name: P3G.j-show-name;
+    name <=> P3G.j-name;
+    button: P3G.j-button;
+    enabled: P3G.j-enabled;
+    busy: P3G.j-busy;
+    status: P3G.j-status;
+    go-back => { P3G.j-back(); }
+    pressed => { P3G.j-pressed(); }
+}
+
+export component PickDialog inherits Dialog {
+    callback closed();
+    title: P3G.pick-title;
+    main-label: P3G.pick-main;
+    Text { text: P3G.pick-intro; color: PlentyTheme.text; font-size: 1.143rem; wrap: word-wrap; }
+    for p[i] in P3G.picks: SwitchRow {
+        label: p.label;
+        line: p.line;
+        on: p.on;
+        toggled(on) => { P3G.pick-toggled(i, on); }
+    }
+    main => { root.closed(); P3G.pick-done(); }
+    cancel => { root.closed(); }
+}
+
+export component PasswordDialog inherits Dialog {
+    callback closed();
+    title: P3G.pw-title;
+    main-label: P3G.pw-main;
+    cancel-label: P3G.pw-cancel;
+    PasswordFields {
+        body: P3G.pw-body;
+        pass-label: P3G.pw-pass-label;
+        again-label: P3G.pw-again-label;
+        pass-problem: P3G.pw-pass-problem;
+        again-problem: P3G.pw-again-problem;
+        pass <=> P3G.pw-pass;
+        again <=> P3G.pw-again;
+    }
+    main => { P3G.pw-done(); }
+    cancel => { root.closed(); P3G.pw-skipped(); }
+}
+
+export component OpenLockedDialog inherits Dialog {
+    callback closed();
+    title: P3G.open-title;
+    TextBox { label: P3G.open-label; input-type: InputType.password; problem: P3G.open-problem; text <=> P3G.open-text; }
+    main => { P3G.open-done(P3G.open-text); }
+    cancel => { root.closed(); }
+}
+
+export component SendOnce inherits SendOnceDialog {
+    callback closed();
+    title: P3G.so-title;
+    code: P3G.so-code;
+    has-code: P3G.so-has-code;
+    code-label: P3G.so-code-label;
+    line: P3G.so-line;
+    another-way: P3G.so-another;
+    done: P3G.so-done;
+    main => { P3G.so-another-way(); }
+    cancel => { root.closed(); P3G.so-closed(); }
+}

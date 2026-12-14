@@ -75,6 +75,14 @@ pub trait Phone {
     fn device_read(&self, name: &str) -> Option<Vec<u8>>;
     /// Writes a file in device-protected storage, whole.
     fn device_write(&self, name: &str, bytes: &[u8]) -> Result<(), String>;
+    /// The device-protected files folder (0.20.4's small settings files are beside it, in `shared_prefs`).
+    fn device_dir(&self) -> Option<std::path::PathBuf> {
+        None
+    }
+    /// Time since the phone started, sleep included (Android's `elapsedRealtime`), in ms; 0 when not known.
+    fn since_boot_ms(&self) -> i64 {
+        0
+    }
     /// The phone has been unlocked since it started (the usual storage can be read).
     fn unlocked(&self) -> bool {
         true
@@ -87,6 +95,8 @@ pub trait Phone {
     fn cancel_note(&self, _id: i32) {}
     /// Stops whatever is ringing.
     fn stop_ringing(&self) {}
+    /// Turns the alarm volume one step up or down, with Android's volume bar (Volume buttons: Change the volume).
+    fn step_alarm_volume(&self, _up: bool) {}
     /// Whether Clock may show notifications at all.
     fn notifications_allowed(&self) -> bool {
         true
@@ -158,8 +168,12 @@ pub trait Phone {
     fn fetch(&self, _url: &str) -> Result<Vec<u8>, String> {
         Err("no network here".into())
     }
+    /// Runs Clock's background job `job` in `seconds`, on a network (replacing one of the same name not yet run).
+    fn run_soon(&self, _job: &str, _seconds: i64) {}
     /// Runs Clock's background job `job` soon, on a network.
     fn run_job(&self, _job: &str) {}
+    /// Something Clock keeps changed here: Sync with another device and through a folder try a short round soon.
+    fn other_sync_soon(&self) {}
     /// Draws the home-screen widgets again and sets the tile's line.
     fn widgets_changed(&self, _tile: &str) {}
     /// Whether this build is a test build (reads the test builds of the other apps first).

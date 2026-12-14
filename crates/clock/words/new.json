@@ -114,6 +114,22 @@
     "clk_untitled_saved": "Stopwatch",
     "clk_delete_saved": "Delete this saved time?",
     "clk_places_loading": "Looking for that place…",
-    "clk_your_cities": "Your cities"
+    "clk_your_cities": "Your cities",
+    "clk_stored_alarms#one": "1 alarm",
+    "clk_stored_alarms#other": "%d alarms",
+    "clk_stored_groups#one": "1 group",
+    "clk_stored_groups#other": "%d groups",
+    "clk_stored_timers#one": "1 saved timer",
+    "clk_stored_timers#other": "%d saved timers",
+    "clk_stored_times#one": "1 saved time",
+    "clk_stored_times#other": "%d saved times",
+    "clk_stored_cities#one": "1 world clock",
+    "clk_stored_cities#other": "%d world clocks",
+    "clk_stored_bin#one": "1 thing in the recycle bin",
+    "clk_stored_bin#other": "%d things in the recycle bin",
+    "clk_connect_locked": "Plenty Connect details only ever go in a file locked with a password.",
+    "clk_getting_things": "Getting your things from %s…",
+    "clk_disconnected": "Clock has stopped syncing. What's on this phone stays on this phone.",
+    "clk_bin_export_name": "plenty-clock-recycle-bin-%s.json"
   }
 }

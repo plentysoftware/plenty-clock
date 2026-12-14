@@ -23,16 +23,21 @@
 pub mod editor;
 pub mod events;
 pub mod extras;
+pub mod ha;
 pub mod keep;
+pub mod othersync;
 pub mod pages;
 pub mod phone;
 pub mod plan;
 pub mod readout;
 pub mod ringing;
+pub mod sync;
 pub mod tab;
+pub mod takeover;
 pub mod timers;
 pub mod warning;
 pub mod world;
+pub mod yours;
 
 #[cfg(test)]
 pub mod fake;

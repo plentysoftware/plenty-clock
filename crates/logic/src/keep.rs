@@ -314,7 +314,9 @@ pub struct Clock {
     pub state: State,
     /// The device prefix for new ids, once joined to Plenty Connect.
     pub prefix: Option<String>,
-    store: Option<Store>,
+    store: Option<std::sync::Arc<Store>>,
+    /// What the takeover of 0.20.4's data found, when this open did it.
+    pub taken: Option<crate::takeover::Taken>,
 }
 
 impl Clock {
@@ -323,8 +325,14 @@ impl Clock {
     pub fn open(phone: &dyn Phone, dir: Option<&Path>) -> Clock {
         let store = if phone.unlocked() {
             dir.and_then(|d| Store::open(d).ok())
+                .map(std::sync::Arc::new)
         } else {
             None
+        };
+        // the first open after the update from 0.20.4: its data comes across before anything is read or planned
+        let taken = match (&store, dir) {
+            (Some(s), Some(d)) => crate::takeover::run(phone, s, d),
+            _ => None,
         };
         let mut c = Clock {
             records: Vec::new(),
@@ -332,8 +340,16 @@ impl Clock {
             state: load_state(phone),
             prefix: None,
             store,
+            taken,
         };
         c.reload(phone);
+        // new ids start with this phone's device prefix once it's joined (0.20.4 did the same)
+        c.prefix = c.store.as_ref().and_then(|s| {
+            plenty_model::source::Ledger::get(s.as_ref(), "connect.device")
+                .ok()
+                .flatten()
+                .map(|d| format!("{}.", d.chars().take(12).collect::<String>()))
+        });
         if c.store.is_some() && !c.state.rang_off.is_empty() {
             let off = std::mem::take(&mut c.state.rang_off);
             for id in off {
@@ -358,7 +374,13 @@ impl Clock {
             state: load_state(phone),
             prefix: None,
             store: None,
+            taken: None,
         }
+    }
+
+    /// The store, for the sync's background work (`None` before the first unlock).
+    pub fn store(&self) -> Option<std::sync::Arc<Store>> {
+        self.store.clone()
     }
 
     /// Whether the store is open (else only the locked copy is).

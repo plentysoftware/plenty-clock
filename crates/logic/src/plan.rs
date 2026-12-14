@@ -209,6 +209,24 @@ pub fn replan(phone: &dyn Phone, clock: &mut Clock) -> Vec<Ring> {
     crate::timers::show_note(phone, &crate::timers::load(phone));
     phone.widgets_changed(&tile_line(phone, clock, &rings));
     clock.save_state(phone);
+    // anything changed here waits to go to Plenty Connect: a sync a few seconds from now
+    if let Some(store) = clock.store() {
+        if crate::sync::wants_soon(&store) {
+            phone.run_soon(crate::sync::JOB, crate::sync::SOON_SECONDS);
+        }
+        // and to your other phones and the folder, when what they'd get changed
+        let seen = crate::othersync::fingerprint(&clock.records, &clock.settings);
+        let key = "othersync.seen";
+        if plenty_model::source::Ledger::get(store.as_ref(), key)
+            .ok()
+            .flatten()
+            .as_deref()
+            != Some(seen.as_str())
+        {
+            let _ = plenty_model::source::Ledger::put(store.as_ref(), key, &seen);
+            phone.other_sync_soon();
+        }
+    }
     phone.log(&format!("plan: {} rings", rings.len()));
     rings
 }
