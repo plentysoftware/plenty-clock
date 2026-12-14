@@ -18,6 +18,9 @@ use crate::plan::tz;
 
 /// The background job that fetches the weather ahead of an alarm.
 pub const WEATHER_JOB: &str = "weather";
+/// The background job that reads the morning out now (after a stop, or "Try it now"): away from the screen's and
+/// Android's main thread, as it may fetch the weather.
+pub const READOUT_JOB: &str = "readout";
 /// The weather, as last fetched (device storage).
 pub const WEATHER_FILE: &str = "clock-weather.json";
 /// How long fetched weather is good for.
@@ -173,7 +176,10 @@ pub fn weather(phone: &dyn Phone, clock: &Clock) -> Option<Weather> {
 
 /// Places by name for "Weather for" (Open-Meteo's search): (the place in words, latitude, longitude). The problem in
 /// plain words when it can't look.
-pub fn find_places(phone: &dyn Phone, name: &str) -> Result<Vec<(String, String, String)>, String> {
+pub fn find_places(
+    fetch: &dyn Fn(&str) -> Result<Vec<u8>, String>,
+    name: &str,
+) -> Result<Vec<(String, String, String)>, String> {
     let q: String = name
         .trim()
         .bytes()
@@ -188,9 +194,7 @@ pub fn find_places(phone: &dyn Phone, name: &str) -> Result<Vec<(String, String,
     let url = format!(
         "https://geocoding-api.open-meteo.com/v1/search?count=8&language=en&format=json&name={q}"
     );
-    let body = phone
-        .fetch(&url)
-        .map_err(|_| crate::w("clk_weather_offline"))?;
+    let body = fetch(&url).map_err(|_| crate::w("clk_weather_offline"))?;
     Ok(parse_places(&String::from_utf8_lossy(&body)))
 }
 
@@ -417,11 +421,11 @@ mod tests {
             "https://geocoding-api.open-meteo.com/".into(),
             r#"{"results":[{"name":"Canberra","admin1":"Queensland","country":"Australia","latitude":-35.23,"longitude":149.22}]}"#.into(),
         );
-        let p = find_places(&phone, "Towns ville").unwrap();
+        let p = find_places(&|u| phone.fetch(u), "Towns ville").unwrap();
         assert_eq!(p[0].0, "Canberra, Queensland, Australia");
         assert!(phone.fetched.borrow()[0].ends_with("name=Towns%20ville"));
         let phone = Fake::new();
-        assert!(find_places(&phone, "x").is_err());
+        assert!(find_places(&|u| phone.fetch(u), "x").is_err());
     }
 
     #[test]

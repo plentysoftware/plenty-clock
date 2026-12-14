@@ -1,0 +1,856 @@
+// Plenty Clock's World, Timer and Stopwatch tabs, its own ringing screen, "Are you awake?", the nightstand and the
+// list of cities (design handover 1.0.0, §5.3 to §5.6 and §5.9), made from plenty-ui pieces. The analogue clock, the
+// timer and lap cards and the slide to stop are Clock's own (no other app has them), drawn only in PlentyTheme's
+// colours and sizes.
+import { PlentyTheme, Card, Button, Chip, TextBox, SectionTitle, Row, NumberKeypad, PlentySlider, TopBar, IconButton } from "@plenty/plenty.slint";
+import { ScrollView } from "std-widgets.slint";
+
+export struct CityItem { id: string, name: string, line: string, time: string, half: string }
+export struct TimerItem { id: string, name: string, of: string, left: string, progress: float, running: bool, spoken: string }
+export struct LapItem { name: string, split: string, total: string, mark: int, spoken: string }
+export struct SavedItem { id: string, name: string, line: string, total: string }
+
+// A time with a small am or pm after it.
+component BigTime inherits HorizontalLayout {
+    in property <string> time;
+    in property <string> half;
+    in property <length> size: 3.0rem;
+    in property <color> colour: PlentyTheme.text;
+    in property <int> weight: 300;
+    alignment: LayoutAlignment.start;
+    spacing: 4px;
+    Text { text: root.time; color: root.colour; font-size: root.size; font-weight: root.weight; accessible-role: none; }
+    if root.half != "": VerticalLayout {
+        alignment: LayoutAlignment.end;
+        padding-bottom: root.size * 0.16;
+        Text { text: root.half; color: root.colour; font-size: root.size * 0.42; accessible-role: none; }
+    }
+}
+
+// A thing you can tap, or hold for more (a city, a saved timer, a saved time).
+component Holdable inherits Rectangle {
+    in property <string> spoken;
+    callback tapped();
+    callback held();
+    property <bool> was-held;
+    accessible-role: button;
+    accessible-label: root.spoken;
+    accessible-action-default => { root.tapped(); }
+    accessible-action-expand => { root.held(); }
+    @children
+    ta := TouchArea {
+        clicked => {
+            if (!root.was-held) { root.tapped(); }
+            root.was-held = false;
+        }
+    }
+    Timer {
+        interval: 550ms;
+        running: ta.pressed && !root.was-held;
+        triggered => { root.was-held = true; root.held(); }
+    }
+}
+
+// The small analogue clock on your own city's card: the hands' paths come from Rust.
+component SmallClock inherits Rectangle {
+    in property <string> hour-hand;
+    in property <string> minute-hand;
+    width: 120px;
+    height: 120px;
+    border-radius: 60px;
+    background: PlentyTheme.page;
+    accessible-role: none;
+    Path {
+        width: parent.width;
+        height: parent.height;
+        viewbox-width: 200;
+        viewbox-height: 200;
+        commands: "M 100 18 L 100 34 M 182 100 L 166 100 M 100 182 L 100 166 M 18 100 L 34 100";
+        stroke: PlentyTheme.text-accent;
+        stroke-width: 4px;
+    }
+    Path {
+        width: parent.width;
+        height: parent.height;
+        viewbox-width: 200;
+        viewbox-height: 200;
+        commands: "M 141 29 L 137 36 M 171 59 L 164 63 M 171 141 L 164 137 M 141 171 L 137 164 M 59 171 L 63 164 M 29 141 L 36 137 M 29 59 L 36 63 M 59 29 L 63 36";
+        stroke: PlentyTheme.text;
+        stroke-width: 2px;
+    }
+    Path {
+        width: parent.width;
+        height: parent.height;
+        viewbox-width: 200;
+        viewbox-height: 200;
+        commands: root.hour-hand;
+        stroke: PlentyTheme.text;
+        stroke-width: 5px;
+    }
+    Path {
+        width: parent.width;
+        height: parent.height;
+        viewbox-width: 200;
+        viewbox-height: 200;
+        commands: root.minute-hand;
+        stroke: PlentyTheme.text;
+        stroke-width: 3px;
+    }
+    Rectangle { width: 10px; height: 10px; border-radius: 5px; background: PlentyTheme.text-accent; }
+}
+
+export component WorldTab inherits ScrollView {
+    in property <bool> show-home: true;
+    in property <string> home-time;
+    in property <string> home-half;
+    in property <string> home-date;
+    in property <string> home-city;
+    in property <string> home-spoken;
+    in property <string> hour-hand;
+    in property <string> minute-hand;
+    in property <string> w-compare: "Compare times";
+    in property <string> compare-words;
+    in-out property <float> compare: 96;
+    in property <string> w-your-cities: "Your cities";
+    in property <[CityItem]> cities;
+    in property <string> w-hold-hint;
+    in property <string> w-empty;
+    callback compare-moved(float);
+    callback city-held(string);
+    VerticalLayout {
+        alignment: LayoutAlignment.start;
+        padding: PlentyTheme.gap;
+        padding-bottom: PlentyTheme.gap + 96px;
+        spacing: PlentyTheme.gap;
+        if root.show-home: Card {
+            accessible-role: text;
+            accessible-label: root.home-spoken;
+            HorizontalLayout {
+                padding: 16px;
+                spacing: 20px;
+                SmallClock { hour-hand: root.hour-hand; minute-hand: root.minute-hand; }
+                VerticalLayout {
+                    alignment: LayoutAlignment.center;
+                    spacing: 2px;
+                    BigTime { time: root.home-time; half: root.home-half; size: 3.2rem; }
+                    Text { text: root.home-date; color: PlentyTheme.quiet; font-size: 1.143rem; wrap: word-wrap; accessible-role: none; }
+                    Text { text: root.home-city; color: PlentyTheme.text-accent; font-size: 1.143rem; font-weight: 700; wrap: word-wrap; accessible-role: none; }
+                }
+            }
+        }
+        if root.cities.length > 0: Card {
+            VerticalLayout {
+                padding: 16px;
+                spacing: 8px;
+                Text { text: root.w-compare; color: PlentyTheme.text-accent; font-size: 1.286rem; font-weight: 700; }
+                Text { text: root.compare-words; color: PlentyTheme.quiet; font-size: 1.071rem; wrap: word-wrap; accessible-live-region: polite; }
+                PlentySlider {
+                    minimum: 0;
+                    maximum: 192;
+                    step: 1;
+                    value <=> root.compare;
+                    label: root.w-compare;
+                    value-text: root.compare-words;
+                    moved(v) => { root.compare-moved(v); }
+                    released(v) => { root.compare-moved(v); }
+                }
+            }
+        }
+        if root.cities.length > 0: SectionTitle { text: root.w-your-cities; }
+        for c in root.cities: Holdable {
+            spoken: c.name + ", " + c.time + " " + c.half + ", " + c.line;
+            background: PlentyTheme.card;
+            border-radius: PlentyTheme.card-corner;
+            held => { root.city-held(c.id); }
+            HorizontalLayout {
+                padding: 16px;
+                spacing: 12px;
+                VerticalLayout {
+                    horizontal-stretch: 1;
+                    alignment: LayoutAlignment.center;
+                    Text { text: c.name; color: PlentyTheme.text; font-size: 1.286rem; font-weight: 700; wrap: word-wrap; }
+                    Text { text: c.line; color: PlentyTheme.quiet; font-size: 1.071rem; wrap: word-wrap; }
+                }
+                VerticalLayout {
+                    alignment: LayoutAlignment.center;
+                    BigTime { time: c.time; half: c.half; size: 2.4rem; }
+                }
+            }
+        }
+        if root.cities.length > 0: Text { text: root.w-hold-hint; color: PlentyTheme.quiet; font-size: 1.0rem; horizontal-alignment: center; wrap: word-wrap; }
+        if root.cities.length == 0: VerticalLayout {
+            padding-top: 48px;
+            Text { text: root.w-empty; color: PlentyTheme.quiet; font-size: 1.143rem; horizontal-alignment: center; wrap: word-wrap; }
+        }
+    }
+}
+
+// A running timer's card: its name, "of 7 min", the time left big, a bar, and +1 min · Pause/Resume · Reset.
+component TimerCard inherits Rectangle {
+    in property <TimerItem> item;
+    in property <string> w-add-minute;
+    in property <string> w-pause;
+    in property <string> w-resume;
+    in property <string> w-reset;
+    in property <image> pause-icon;
+    in property <image> play-icon;
+    in property <image> reset-icon;
+    callback add-minute(string);
+    callback pause-resume(string);
+    callback reset(string);
+    callback held(string);
+    background: PlentyTheme.card;
+    border-radius: PlentyTheme.card-corner;
+    VerticalLayout {
+        padding: 16px;
+        spacing: 10px;
+        HorizontalLayout {
+            accessible-role: text;
+            accessible-label: root.item.spoken;
+            Text { text: root.item.name; color: PlentyTheme.text; font-size: 1.286rem; font-weight: 700; horizontal-stretch: 1; wrap: word-wrap; accessible-role: none; }
+            Text { text: root.item.of; color: PlentyTheme.quiet; font-size: 1.071rem; accessible-role: none; }
+        }
+        Text { text: root.item.left; color: PlentyTheme.text; font-size: 4.0rem; font-weight: 300; horizontal-alignment: center; accessible-role: none; }
+        Rectangle {
+            height: 8px;
+            border-radius: 4px;
+            background: PlentyTheme.quiet.with-alpha(0.25);
+            accessible-role: none;
+            Rectangle {
+                x: 0;
+                width: parent.width * clamp(root.item.progress, 0, 1);
+                height: parent.height;
+                border-radius: 4px;
+                background: PlentyTheme.accent;
+            }
+        }
+        HorizontalLayout {
+            spacing: 10px;
+            Button { label: root.w-add-minute; tonal: true; horizontal-stretch: 1; clicked => { root.add-minute(root.item.id); } }
+            Button {
+                label: root.item.running ? root.w-pause : root.w-resume;
+                icon: root.item.running ? root.pause-icon : root.play-icon;
+                has-icon: true;
+                icon-only: true;
+                tonal: true;
+                horizontal-stretch: 1;
+                clicked => { root.pause-resume(root.item.id); }
+            }
+            Button { label: root.w-reset; icon: root.reset-icon; has-icon: true; icon-only: true; tonal: true; horizontal-stretch: 1; clicked => { root.reset(root.item.id); } }
+        }
+    }
+}
+
+// Chips that can be tapped or held, a few to a row (saved timers).
+component HoldChips inherits VerticalLayout {
+    in property <[string]> labels;
+    in property <int> per-row: 3;
+    callback tapped(int);
+    callback held(int);
+    spacing: 8px;
+    for r in (root.labels.length + root.per-row - 1) / root.per-row: HorizontalLayout {
+        alignment: LayoutAlignment.start;
+        spacing: 8px;
+        for c in root.per-row: HorizontalLayout {
+            horizontal-stretch: 0;
+            if r * root.per-row + c < root.labels.length: Holdable {
+                spoken: root.labels[r * root.per-row + c];
+                tapped => { root.tapped(r * root.per-row + c); }
+                held => { root.held(r * root.per-row + c); }
+                Chip { label: root.labels[r * root.per-row + c]; accessible-role: none; }
+            }
+        }
+    }
+}
+
+export component TimerTab inherits ScrollView {
+    in property <string> w-running;
+    in property <[TimerItem]> timers;
+    in property <string> w-add-minute: "+1 min";
+    in property <string> w-pause: "Pause";
+    in property <string> w-resume: "Resume";
+    in property <string> w-reset: "Reset";
+    in property <string> w-set: "Set a timer";
+    in property <string> display: "00h 00m 00s";
+    in property <string> display-spoken;
+    in property <string> w-delete: "Delete";
+    in property <string> w-add-name: "Add a name";
+    in property <string> name-words;
+    in property <string> w-repeat: "Repeat";
+    in property <bool> repeat;
+    in property <string> w-save: "Save";
+    in property <string> w-start: "Start";
+    in property <string> w-saved: "Saved timers";
+    in property <[string]> presets;
+    in property <string> w-add: "Add";
+    in property <string> w-saved-hint;
+    in property <string> w-interval: "Interval timer";
+    in property <string> interval-line;
+    in property <bool> interval-on;
+    in property <string> interval-now;
+    in property <string> interval-left;
+    in property <string> w-interval-start;
+    in property <string> w-interval-stop;
+    in property <string> w-work: "Work";
+    in property <string> w-rest: "Rest";
+    in property <string> w-rounds: "Rounds";
+    in property <string> interval-work;
+    in property <string> interval-rest;
+    in property <string> interval-rounds;
+    callback add-minute(string);
+    callback pause-resume(string);
+    callback reset(string);
+    callback key(string);
+    callback key-held(string);
+    callback add-name();
+    callback toggle-repeat();
+    callback save();
+    callback start();
+    callback preset-tapped(int);
+    callback preset-held(int);
+    callback add-preset();
+    callback interval-go();
+    callback interval-part(int);
+    VerticalLayout {
+        alignment: LayoutAlignment.start;
+        padding: PlentyTheme.gap;
+        padding-bottom: PlentyTheme.gap + 24px;
+        spacing: PlentyTheme.gap;
+        if root.timers.length > 0: SectionTitle { text: root.w-running; }
+        for t in root.timers: TimerCard {
+            item: t;
+            w-add-minute: root.w-add-minute;
+            w-pause: root.w-pause;
+            w-resume: root.w-resume;
+            w-reset: root.w-reset;
+            pause-icon: @image-url("icons/pause.svg");
+            play-icon: @image-url("icons/play.svg");
+            reset-icon: @image-url("icons/reset.svg");
+            add-minute(id) => { root.add-minute(id); }
+            pause-resume(id) => { root.pause-resume(id); }
+            reset(id) => { root.reset(id); }
+        }
+        SectionTitle { text: root.w-set; }
+        Card {
+            VerticalLayout {
+                padding: 16px;
+                spacing: 10px;
+                Text {
+                    text: root.display;
+                    color: PlentyTheme.text;
+                    font-size: 3.0rem;
+                    font-weight: 300;
+                    horizontal-alignment: center;
+                    accessible-role: text;
+                    accessible-label: root.display-spoken;
+                    accessible-live-region: polite;
+                }
+                if root.name-words != "": Text { text: root.name-words; color: PlentyTheme.text-accent; font-size: 1.071rem; horizontal-alignment: center; wrap: word-wrap; }
+                NumberKeypad {
+                    delete-label: root.w-delete;
+                    pressed(k) => { root.key(k); }
+                    held(k) => { root.key-held(k); }
+                }
+                HorizontalLayout {
+                    spacing: 10px;
+                    Button { label: root.w-add-name; tonal: true; horizontal-stretch: 1; clicked => { root.add-name(); } }
+                    Button {
+                        label: root.w-repeat;
+                        tonal: !root.repeat;
+                        main: root.repeat;
+                        horizontal-stretch: 1;
+                        accessible-checkable: true;
+                        accessible-checked: root.repeat;
+                        clicked => { root.toggle-repeat(); }
+                    }
+                    Button { label: root.w-save; tonal: true; horizontal-stretch: 1; clicked => { root.save(); } }
+                }
+                Button { label: root.w-start; main: true; clicked => { root.start(); } }
+            }
+        }
+        SectionTitle { text: root.w-saved; }
+        HoldChips {
+            labels: root.presets;
+            tapped(i) => { root.preset-tapped(i); }
+            held(i) => { root.preset-held(i); }
+        }
+        HorizontalLayout {
+            alignment: LayoutAlignment.start;
+            Chip { label: "+ " + root.w-add; spoken: root.w-add; clicked => { root.add-preset(); } }
+        }
+        Text { text: root.w-saved-hint; color: PlentyTheme.quiet; font-size: 1.0rem; wrap: word-wrap; }
+        Card {
+            VerticalLayout {
+                padding: 16px;
+                spacing: 8px;
+                HorizontalLayout {
+                    spacing: 12px;
+                    Image { source: @image-url("icons/timer.svg"); colorize: PlentyTheme.text-accent; width: 28px; height: 28px; y: 4px; accessible-role: none; }
+                    VerticalLayout {
+                        horizontal-stretch: 1;
+                        Text { text: root.w-interval; color: PlentyTheme.text; font-size: 1.286rem; wrap: word-wrap; }
+                        Text { text: root.interval-on ? root.interval-now : root.interval-line; color: PlentyTheme.quiet; font-size: 1.071rem; wrap: word-wrap; accessible-live-region: polite; }
+                    }
+                }
+                if root.interval-on: Text { text: root.interval-left; color: PlentyTheme.text; font-size: 3.0rem; font-weight: 300; horizontal-alignment: center; accessible-role: none; }
+                if !root.interval-on: HorizontalLayout {
+                    spacing: 8px;
+                    Row { label: root.w-work; value: root.interval-work; horizontal-stretch: 1; clicked => { root.interval-part(0); } }
+                    Row { label: root.w-rest; value: root.interval-rest; horizontal-stretch: 1; clicked => { root.interval-part(1); } }
+                    Row { label: root.w-rounds; value: root.interval-rounds; horizontal-stretch: 1; clicked => { root.interval-part(2); } }
+                }
+                Button { label: root.interval-on ? root.w-interval-stop : root.w-interval-start; tonal: root.interval-on; main: !root.interval-on; clicked => { root.interval-go(); } }
+            }
+        }
+    }
+}
+
+export component StopwatchTab inherits ScrollView {
+    in property <string> time: "0:00";
+    in property <string> hundredths: ".00";
+    in property <string> time-spoken;
+    in property <bool> running;
+    in property <bool> has-time;
+    in property <string> w-lap: "Lap";
+    in property <string> w-start: "Start";
+    in property <string> w-pause: "Pause";
+    in property <string> w-reset: "Reset";
+    in property <string> w-laps: "Laps";
+    in property <string> w-fastest: "Fastest";
+    in property <string> w-slowest: "Slowest";
+    in property <[LapItem]> laps;
+    in property <string> w-save: "Save laps and time";
+    in property <string> w-save-line;
+    in property <string> w-saved: "Saved times";
+    in property <[SavedItem]> saved;
+    callback lap();
+    callback start-pause();
+    callback reset();
+    callback save();
+    callback saved-tapped(string);
+    VerticalLayout {
+        alignment: LayoutAlignment.start;
+        padding: PlentyTheme.gap;
+        padding-bottom: PlentyTheme.gap + 24px;
+        spacing: PlentyTheme.gap;
+        Card {
+            VerticalLayout {
+                padding: 16px;
+                spacing: 16px;
+                HorizontalLayout {
+                    alignment: LayoutAlignment.center;
+                    accessible-role: text;
+                    accessible-label: root.time-spoken;
+                    Text { text: root.time; color: PlentyTheme.text; font-size: 5.0rem; font-weight: 300; accessible-role: none; }
+                    VerticalLayout {
+                        alignment: LayoutAlignment.end;
+                        padding-bottom: 14px;
+                        Text { text: root.hundredths; color: PlentyTheme.text; font-size: 2.2rem; font-weight: 300; accessible-role: none; }
+                    }
+                }
+                HorizontalLayout {
+                    alignment: LayoutAlignment.center;
+                    spacing: 20px;
+                    VerticalLayout {
+                        alignment: LayoutAlignment.center;
+                        Button { label: root.w-lap; tonal: true; width: 110px; clicked => { root.lap(); } }
+                    }
+                    Rectangle {
+                        width: 84px;
+                        height: 84px;
+                        border-radius: 42px;
+                        background: ta.pressed ? PlentyTheme.accent.darker(0.2) : PlentyTheme.accent;
+                        accessible-role: button;
+                        accessible-label: root.running ? root.w-pause : root.w-start;
+                        accessible-action-default => { root.start-pause(); }
+                        Image { source: root.running ? @image-url("icons/pause.svg") : @image-url("icons/play.svg"); colorize: PlentyTheme.on-accent; width: 36px; height: 36px; accessible-role: none; }
+                        ta := TouchArea { clicked => { root.start-pause(); } }
+                    }
+                    VerticalLayout {
+                        alignment: LayoutAlignment.center;
+                        Button { label: root.w-reset; tonal: true; width: 110px; clicked => { root.reset(); } }
+                    }
+                }
+            }
+        }
+        if root.laps.length > 0: SectionTitle { text: root.w-laps; }
+        if root.laps.length > 0: Card {
+            for l in root.laps: Rectangle {
+                accessible-role: text;
+                accessible-label: l.spoken;
+                HorizontalLayout {
+                    padding-left: 16px;
+                    padding-right: 16px;
+                    padding-top: 12px;
+                    padding-bottom: 12px;
+                    spacing: 8px;
+                    Text { text: l.name; color: PlentyTheme.text; font-size: 1.143rem; width: 72px; accessible-role: none; }
+                    HorizontalLayout {
+                        width: 110px;
+                        spacing: 4px;
+                        if l.mark == 1: Image { source: @image-url("icons/flag.svg"); colorize: PlentyTheme.text-accent; width: 18px; height: 18px; y: 2px; accessible-role: none; }
+                        if l.mark == 1: Text { text: root.w-fastest; color: PlentyTheme.text-accent; font-size: 1.0rem; accessible-role: none; }
+                        if l.mark == 2: Text { text: root.w-slowest; color: PlentyTheme.quiet; font-size: 1.0rem; accessible-role: none; }
+                    }
+                    Text { text: l.split; color: PlentyTheme.text; font-size: 1.143rem; horizontal-stretch: 1; horizontal-alignment: right; accessible-role: none; }
+                    Text { text: l.total; color: PlentyTheme.quiet; font-size: 1.143rem; horizontal-alignment: right; min-width: 80px; accessible-role: none; }
+                }
+            }
+        }
+        if root.has-time: Card {
+            Row {
+                icon: @image-url("icons/stopwatch.svg");
+                has-icon: true;
+                label: root.w-save;
+                line: root.w-save-line;
+                opens: true;
+                clicked => { root.save(); }
+            }
+        }
+        if root.saved.length > 0: SectionTitle { text: root.w-saved; }
+        if root.saved.length > 0: Card {
+            for t in root.saved: Row {
+                label: t.name;
+                line: t.line;
+                value: t.total;
+                clicked => { root.saved-tapped(t.id); }
+            }
+        }
+    }
+}
+
+// Slide to stop: a track with the accent knob, slid most of the way across (a sleepy tap can't stop an alarm; the
+// screen reader's action stops it).
+component SlideToStop inherits Rectangle {
+    in property <string> label;
+    in property <bool> big;
+    callback done();
+    property <length> knob: self.height - 12px;
+    property <length> travel: self.width - self.height;
+    property <length> pos: 0px;
+    property <bool> finished;
+    height: root.big ? 96px : 76px;
+    border-radius: self.height / 2;
+    background: PlentyTheme.on-bar.with-alpha(0.16);
+    accessible-role: button;
+    accessible-label: root.label;
+    accessible-action-default => { root.finished = true; root.done(); }
+    Text {
+        x: root.height;
+        width: parent.width - root.height - 16px;
+        text: root.label;
+        color: PlentyTheme.on-bar.with-alpha(max(0.2, 1 - root.pos / max(1px, root.travel)));
+        font-size: root.big ? 1.6rem : 1.3rem;
+        font-weight: 700;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+        accessible-role: none;
+    }
+    Rectangle {
+        x: 6px + root.pos;
+        y: 6px;
+        width: root.knob;
+        height: root.knob;
+        border-radius: root.knob / 2;
+        background: PlentyTheme.accent;
+        Path {
+            width: parent.width * 0.4;
+            height: parent.height * 0.4;
+            viewbox-width: 20;
+            viewbox-height: 20;
+            commands: "M 7 3 L 14 10 L 7 17";
+            stroke: PlentyTheme.on-accent;
+            stroke-width: 3px;
+            fill: transparent;
+        }
+    }
+    ta := TouchArea {
+        property <length> start;
+        pointer-event(e) => {
+            if (e.kind == PointerEventKind.down) { self.start = self.mouse-x - root.pos; }
+            if (e.kind == PointerEventKind.up && !root.finished) {
+                if (root.pos >= root.travel * 0.8) { root.finished = true; root.pos = root.travel; root.done(); }
+                else { root.pos = 0px; }
+            }
+        }
+        moved => {
+            if (self.pressed && !root.finished && self.start <= root.height * 1.2) {
+                root.pos = clamp(self.mouse-x - self.start, 0px, root.travel);
+            }
+        }
+    }
+}
+
+// The ringing screen's words.
+component RingWords inherits VerticalLayout {
+    in property <string> kind;
+    in property <string> time;
+    in property <string> half;
+    in property <string> label;
+    in property <string> date;
+    in property <float> scale;
+    alignment: LayoutAlignment.center;
+    spacing: 8px;
+    Text { text: root.kind; color: PlentyTheme.on-bar.with-alpha(0.85); font-size: 1.4rem * root.scale; horizontal-alignment: center; }
+    HorizontalLayout {
+        alignment: LayoutAlignment.center;
+        accessible-role: text;
+        accessible-label: root.time + " " + root.half;
+        Text { text: root.time; color: PlentyTheme.on-bar; font-size: 6.2rem * root.scale; font-weight: 300; accessible-role: none; }
+        if root.half != "": VerticalLayout {
+            alignment: LayoutAlignment.end;
+            padding-bottom: 18px;
+            Text { text: root.half; color: PlentyTheme.on-bar; font-size: 2.6rem * root.scale; font-weight: 300; accessible-role: none; }
+        }
+    }
+    Text { text: root.label; color: PlentyTheme.on-bar; font-size: 2.0rem * root.scale; font-weight: 700; horizontal-alignment: center; wrap: word-wrap; }
+    Text { text: root.date; color: PlentyTheme.on-bar.with-alpha(0.85); font-size: 1.3rem * root.scale; horizontal-alignment: center; wrap: word-wrap; }
+}
+
+// The ringing screen's buttons: Snooze (or "+1 min"), then Slide to stop, Stop, or Prove you're awake.
+component RingButtons inherits VerticalLayout {
+    in property <string> more;
+    in property <string> no-more;
+    in property <string> stop;
+    in property <bool> slide;
+    in property <string> challenge;
+    in property <bool> proving;
+    in property <bool> big;
+    in property <float> scale;
+    in property <string> word;
+    in property <string> word-spoken;
+    in property <string> w-type-title;
+    in property <string> w-type-hint;
+    in-out property <string> typed;
+    in property <string> wrong;
+    in property <string> w-shake-title;
+    in property <string> shakes-words;
+    in property <float> shakes-done;
+    in property <string> w-stop;
+    callback snoozed();
+    callback stopped();
+    callback check-word(string);
+    alignment: LayoutAlignment.end;
+    spacing: 16px;
+    if root.proving && root.challenge == "type": VerticalLayout {
+        spacing: 8px;
+        Text { text: root.w-type-title; color: PlentyTheme.on-bar; font-size: 1.3rem * root.scale; font-weight: 700; horizontal-alignment: center; wrap: word-wrap; }
+        Text { text: root.word; color: PlentyTheme.accent; font-size: 2.6rem * root.scale; font-weight: 700; horizontal-alignment: center; accessible-label: root.word-spoken; }
+        TextBox { label: root.w-type-hint; hint: root.w-type-hint; text <=> root.typed; }
+        if root.wrong != "": Text { text: root.wrong; color: PlentyTheme.on-bar; font-size: 1.1rem * root.scale; horizontal-alignment: center; wrap: word-wrap; accessible-live-region: assertive; }
+        Button { label: root.w-stop; main: true; clicked => { root.check-word(root.typed); } }
+    }
+    if root.proving && root.challenge == "shake": VerticalLayout {
+        spacing: 10px;
+        Text { text: root.w-shake-title; color: PlentyTheme.on-bar; font-size: 1.4rem * root.scale; font-weight: 700; horizontal-alignment: center; wrap: word-wrap; }
+        Text { text: root.shakes-words; color: PlentyTheme.on-bar; font-size: 1.2rem * root.scale; horizontal-alignment: center; wrap: word-wrap; accessible-live-region: polite; }
+        Rectangle {
+            height: 16px;
+            border-radius: 8px;
+            background: PlentyTheme.on-bar.with-alpha(0.2);
+            Rectangle { x: 0; width: parent.width * clamp(root.shakes-done, 0, 1); height: parent.height; border-radius: 8px; background: PlentyTheme.accent; }
+        }
+    }
+    if root.more != "": Rectangle {
+        height: root.big ? 96px : 72px;
+        border-radius: self.height / 2;
+        border-width: 2px;
+        border-color: PlentyTheme.on-bar.with-alpha(0.85);
+        background: sta.pressed ? PlentyTheme.on-bar.with-alpha(0.12) : transparent;
+        accessible-role: button;
+        accessible-label: root.more;
+        accessible-action-default => { root.snoozed(); }
+        Text { text: root.more; color: PlentyTheme.on-bar; font-size: 1.6rem * root.scale; font-weight: 700; accessible-role: none; }
+        sta := TouchArea { clicked => { root.snoozed(); } }
+    }
+    if root.more == "" && root.no-more != "": Text { text: root.no-more; color: PlentyTheme.on-bar; font-size: 1.2rem * root.scale; horizontal-alignment: center; }
+    if !root.proving && root.slide: SlideToStop { label: root.stop; big: root.big; done => { root.stopped(); } }
+    if !root.proving && !root.slide: Rectangle {
+        height: root.big ? 96px : 76px;
+        border-radius: self.height / 2;
+        background: tta.pressed ? PlentyTheme.accent.darker(0.2) : PlentyTheme.accent;
+        accessible-role: button;
+        accessible-label: root.stop;
+        accessible-action-default => { root.stopped(); }
+        Text { text: root.stop; color: PlentyTheme.on-accent; font-size: 1.6rem * root.scale; font-weight: 700; accessible-role: none; }
+        tta := TouchArea { clicked => { root.stopped(); } }
+    }
+}
+
+// The app's own ringing screen: the app colour over the lock screen; the words, then Snooze and Slide to stop (or
+// Prove you're awake in the slider's place). Sideways, the words on the left and the buttons on the right, clear of
+// the status bar, the gesture bar and the camera cut-out.
+export component RingScreen inherits Rectangle {
+    in property <string> kind;
+    in property <string> time;
+    in property <string> half;
+    in property <string> label;
+    in property <string> date;
+    in property <string> more;
+    in property <string> no-more;
+    in property <string> stop;
+    in property <bool> slide;
+    in property <string> challenge: "off";
+    in property <bool> proving;
+    in property <bool> big;
+    in property <string> word;
+    in property <string> word-spoken;
+    in property <string> w-type-title;
+    in property <string> w-type-hint;
+    in-out property <string> typed;
+    in property <string> wrong;
+    in property <string> w-shake-title;
+    in property <string> shakes-words;
+    in property <float> shakes-done;
+    in property <string> w-stop: "Stop";
+    callback snoozed();
+    callback stopped();
+    callback check-word(string);
+    property <float> scale: root.big ? 1.3 : 1.0;
+    background: PlentyTheme.bar;
+    if root.width > root.height: HorizontalLayout {
+        padding: 24px;
+        padding-top: PlentyTheme.inset-top + 16px;
+        padding-bottom: PlentyTheme.inset-bottom + 16px;
+        padding-left: 48px;
+        padding-right: 48px;
+        spacing: 32px;
+        RingWords { horizontal-stretch: 1; kind: root.kind; time: root.time; half: root.half; label: root.label; date: root.date; scale: root.scale; }
+        RingButtons {
+            alignment: LayoutAlignment.center;
+            width: min(360px, root.width / 2);
+            more: root.more; no-more: root.no-more; stop: root.stop; slide: root.slide; challenge: root.challenge;
+            proving: root.proving; big: root.big; scale: root.scale; word: root.word; word-spoken: root.word-spoken;
+            w-type-title: root.w-type-title; w-type-hint: root.w-type-hint; typed <=> root.typed; wrong: root.wrong;
+            w-shake-title: root.w-shake-title; shakes-words: root.shakes-words; shakes-done: root.shakes-done; w-stop: root.w-stop;
+            snoozed => { root.snoozed(); }
+            stopped => { root.stopped(); }
+            check-word(t) => { root.check-word(t); }
+        }
+    }
+    if root.width <= root.height: VerticalLayout {
+        padding: 24px;
+        padding-top: PlentyTheme.inset-top + 48px;
+        padding-bottom: PlentyTheme.inset-bottom + 24px;
+        spacing: 24px;
+        RingWords { vertical-stretch: 1; alignment: LayoutAlignment.start; kind: root.kind; time: root.time; half: root.half; label: root.label; date: root.date; scale: root.scale; }
+        RingButtons {
+            more: root.more; no-more: root.no-more; stop: root.stop; slide: root.slide; challenge: root.challenge;
+            proving: root.proving; big: root.big; scale: root.scale; word: root.word; word-spoken: root.word-spoken;
+            w-type-title: root.w-type-title; w-type-hint: root.w-type-hint; typed <=> root.typed; wrong: root.wrong;
+            w-shake-title: root.w-shake-title; shakes-words: root.shakes-words; shakes-done: root.shakes-done; w-stop: root.w-stop;
+            snoozed => { root.snoozed(); }
+            stopped => { root.stopped(); }
+            check-word(t) => { root.check-word(t); }
+        }
+    }
+}
+
+// "Are you awake?": one big button, over the lock screen.
+export component AwakeScreen inherits Rectangle {
+    in property <string> title;
+    in property <string> line;
+    in property <string> left;
+    in property <string> button;
+    callback yes();
+    background: PlentyTheme.bar;
+    VerticalLayout {
+        alignment: LayoutAlignment.center;
+        padding: 28px;
+        spacing: 16px;
+        Text { text: root.title; color: PlentyTheme.on-bar; font-size: 2.2rem; horizontal-alignment: center; wrap: word-wrap; }
+        Text { text: root.line; color: PlentyTheme.on-bar; font-size: 1.2rem; horizontal-alignment: center; wrap: word-wrap; }
+        Text { text: root.left; color: PlentyTheme.on-bar; font-size: 1.2rem; horizontal-alignment: center; accessible-live-region: polite; }
+        Rectangle {
+            height: 96px;
+            border-radius: 48px;
+            background: ta.pressed ? PlentyTheme.accent.darker(0.2) : PlentyTheme.accent;
+            accessible-role: AccessibleRole.button;
+            accessible-label: root.button;
+            accessible-action-default => { root.yes(); }
+            Text { text: root.button; color: PlentyTheme.on-accent; font-size: 1.7rem; font-weight: 700; accessible-role: none; }
+            ta := TouchArea { clicked => { root.yes(); } }
+        }
+    }
+}
+
+// The nightstand: black, dim, no bars; the time very big, the date and the next alarm; it moves a little every minute
+// so it never burns in. Back leaves.
+export component Nightstand inherits Rectangle {
+    in property <string> time;
+    in property <string> half;
+    in property <string> seconds;
+    in property <string> date;
+    in property <string> next;
+    in property <bool> red: true;
+    in property <length> shift-x;
+    in property <length> shift-y;
+    in property <string> spoken;
+    property <color> ink: root.red ? #C62828 : #D8D8D8;
+    background: #000000;
+    accessible-role: text;
+    accessible-label: root.spoken;
+    VerticalLayout {
+        x: root.shift-x;
+        y: root.shift-y;
+        width: parent.width;
+        height: parent.height;
+        alignment: LayoutAlignment.center;
+        spacing: 12px;
+        HorizontalLayout {
+            alignment: LayoutAlignment.center;
+            Text { text: root.time; color: root.ink; font-size: min(root.width, root.height * 1.6) / 4.2; font-weight: 200; accessible-role: none; }
+            VerticalLayout {
+                alignment: LayoutAlignment.end;
+                padding-bottom: 14px;
+                if root.seconds != "": Text { text: root.seconds; color: root.ink; font-size: 2.2rem; font-weight: 200; accessible-role: none; }
+                if root.half != "": Text { text: root.half; color: root.ink; font-size: 2.6rem; font-weight: 200; accessible-role: none; }
+            }
+        }
+        Text { text: root.date; color: root.ink; font-size: 1.6rem; horizontal-alignment: center; accessible-role: none; }
+        if root.next != "": HorizontalLayout {
+            alignment: LayoutAlignment.center;
+            spacing: 10px;
+            Image { source: @image-url("icons/alarm.svg"); colorize: root.ink; width: 28px; height: 28px; accessible-role: none; }
+            Text { text: root.next; color: root.ink; font-size: 1.4rem; accessible-role: none; }
+        }
+    }
+}
+
+// Adding a city: the bundled list, searched by name.
+export component CityPicker inherits Rectangle {
+    in property <string> title;
+    in property <string> hint;
+    in-out property <string> query;
+    in property <[CityItem]> places;
+    callback searched(string);
+    callback picked(string);
+    callback go-back();
+    background: PlentyTheme.page;
+    VerticalLayout {
+        TopBar {
+            title: root.title;
+            back: true;
+            searchable: true;
+            search-hint: root.hint;
+            search <=> root.query;
+            searched(t) => { root.searched(t); }
+            go-back => { root.go-back(); }
+        }
+        ScrollView {
+            vertical-stretch: 1;
+            VerticalLayout {
+                alignment: LayoutAlignment.start;
+                padding: PlentyTheme.gap;
+                padding-bottom: PlentyTheme.gap + PlentyTheme.inset-bottom;
+                Card {
+                    for p in root.places: Row {
+                        label: p.name;
+                        line: p.line;
+                        clicked => { root.picked(p.id); }
+                    }
+                }
+            }
+        }
+    }
+}

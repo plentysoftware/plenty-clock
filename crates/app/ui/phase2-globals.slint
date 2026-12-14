@@ -1,0 +1,155 @@
+// The phase 2 screens' state, set from Rust (made from phase2.slint's components).
+import { CityItem, TimerItem, LapItem, SavedItem } from "phase2.slint";
+
+export global WorldG {
+    in-out property <bool> show-home: true;
+    in-out property <string> home-time;
+    in-out property <string> home-half;
+    in-out property <string> home-date;
+    in-out property <string> home-city;
+    in-out property <string> home-spoken;
+    in-out property <string> hour-hand;
+    in-out property <string> minute-hand;
+    in-out property <string> w-compare: "Compare times";
+    in-out property <string> compare-words;
+    in-out property <float> compare: 96;
+    in-out property <string> w-your-cities: "Your cities";
+    in-out property <[CityItem]> cities;
+    in-out property <string> w-hold-hint;
+    in-out property <string> w-empty;
+    callback compare-moved(float);
+    callback city-held(string);
+}
+
+export global TimerG {
+    in-out property <string> w-running;
+    in-out property <[TimerItem]> timers;
+    in-out property <string> w-add-minute: "+1 min";
+    in-out property <string> w-pause: "Pause";
+    in-out property <string> w-resume: "Resume";
+    in-out property <string> w-reset: "Reset";
+    in-out property <string> w-set: "Set a timer";
+    in-out property <string> display: "00h 00m 00s";
+    in-out property <string> display-spoken;
+    in-out property <string> w-delete: "Delete";
+    in-out property <string> w-add-name: "Add a name";
+    in-out property <string> name-words;
+    in-out property <string> w-repeat: "Repeat";
+    in-out property <bool> repeat;
+    in-out property <string> w-save: "Save";
+    in-out property <string> w-start: "Start";
+    in-out property <string> w-saved: "Saved timers";
+    in-out property <[string]> presets;
+    in-out property <string> w-add: "Add";
+    in-out property <string> w-saved-hint;
+    in-out property <string> w-interval: "Interval timer";
+    in-out property <string> interval-line;
+    in-out property <bool> interval-on;
+    in-out property <string> interval-now;
+    in-out property <string> interval-left;
+    in-out property <string> w-interval-start;
+    in-out property <string> w-interval-stop;
+    in-out property <string> w-work: "Work";
+    in-out property <string> w-rest: "Rest";
+    in-out property <string> w-rounds: "Rounds";
+    in-out property <string> interval-work;
+    in-out property <string> interval-rest;
+    in-out property <string> interval-rounds;
+    callback add-minute(string);
+    callback pause-resume(string);
+    callback reset(string);
+    callback key(string);
+    callback key-held(string);
+    callback add-name();
+    callback toggle-repeat();
+    callback save();
+    callback start();
+    callback preset-tapped(int);
+    callback preset-held(int);
+    callback add-preset();
+    callback interval-go();
+    callback interval-part(int);
+}
+
+export global WatchG {
+    in-out property <string> time: "0:00";
+    in-out property <string> hundredths: ".00";
+    in-out property <string> time-spoken;
+    in-out property <bool> running;
+    in-out property <bool> has-time;
+    in-out property <string> w-lap: "Lap";
+    in-out property <string> w-start: "Start";
+    in-out property <string> w-pause: "Pause";
+    in-out property <string> w-reset: "Reset";
+    in-out property <string> w-laps: "Laps";
+    in-out property <string> w-fastest: "Fastest";
+    in-out property <string> w-slowest: "Slowest";
+    in-out property <[LapItem]> laps;
+    in-out property <string> w-save: "Save laps and time";
+    in-out property <string> w-save-line;
+    in-out property <string> w-saved: "Saved times";
+    in-out property <[SavedItem]> saved;
+    callback lap();
+    callback start-pause();
+    callback reset();
+    callback save();
+    callback saved-tapped(string);
+}
+
+export global RingG {
+    in-out property <string> kind;
+    in-out property <string> time;
+    in-out property <string> half;
+    in-out property <string> label;
+    in-out property <string> date;
+    in-out property <string> more;
+    in-out property <string> no-more;
+    in-out property <string> stop;
+    in-out property <bool> slide;
+    in-out property <string> challenge: "off";
+    in-out property <bool> proving;
+    in-out property <bool> big;
+    in-out property <string> word;
+    in-out property <string> word-spoken;
+    in-out property <string> w-type-title;
+    in-out property <string> w-type-hint;
+    in-out property <string> typed;
+    in-out property <string> wrong;
+    in-out property <string> w-shake-title;
+    in-out property <string> shakes-words;
+    in-out property <float> shakes-done;
+    in-out property <string> w-stop: "Stop";
+    callback snoozed();
+    callback stopped();
+    callback check-word(string);
+}
+
+export global AwakeG {
+    in-out property <string> title;
+    in-out property <string> line;
+    in-out property <string> left;
+    in-out property <string> button;
+    callback yes();
+}
+
+export global NightG {
+    in-out property <string> time;
+    in-out property <string> half;
+    in-out property <string> seconds;
+    in-out property <string> date;
+    in-out property <string> next;
+    in-out property <bool> red: true;
+    in-out property <length> shift-x;
+    in-out property <length> shift-y;
+    in-out property <string> spoken;
+}
+
+export global PlacesG {
+    in-out property <string> title;
+    in-out property <string> hint;
+    in-out property <string> query;
+    in-out property <[CityItem]> places;
+    callback searched(string);
+    callback picked(string);
+    callback go-back();
+}

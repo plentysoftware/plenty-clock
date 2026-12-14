@@ -4,5 +4,8 @@
     <string name="app_name">Plenty Clock</string>
     <string name="app_home_name">Clock</string>
     <string name="clk_tile_next">Next alarm</string>
+    <string name="clk_widget_clock">Clock and next alarm</string>
+    <string name="clk_widget_world">World clock</string>
+    <string name="clk_widget_world_empty">Add cities on the World tab</string>
     <color name="clock_icon_background">#FF3B4A57</color>
 </resources>

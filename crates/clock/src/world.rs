@@ -42,8 +42,19 @@ pub fn all_places() -> Vec<Place> {
         .map(|n| n.as_str().to_string())
         .filter(|z| {
             z.contains('/')
-                && !z.starts_with("Etc/")
-                && !z.starts_with("SystemV/")
+                && [
+                    "Africa/",
+                    "America/",
+                    "Antarctica/",
+                    "Asia/",
+                    "Atlantic/",
+                    "Australia/",
+                    "Europe/",
+                    "Indian/",
+                    "Pacific/",
+                ]
+                .iter()
+                .any(|p| z.starts_with(p))
                 && z.chars().next().is_some_and(char::is_uppercase)
         })
         .map(|z| Place {

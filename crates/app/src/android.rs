@@ -3,8 +3,9 @@
 
 use std::rc::Rc;
 
-use clock_logic::phone::{Channel, Note, Phone};
-use plenty_shell::alarm::Ring;
+use clock_logic::phone::{CalEvent, Channel, Note, Phone, Rows};
+use plenty_shell::alarm::{Due, Ring};
+use plenty_shell::beeps::Beeps;
 use plenty_shell::phone::Phone as ShellPhone;
 use plenty_sync::calendar_bridge::Zone;
 
@@ -58,6 +59,68 @@ fn holidays(p: &ShellPhone, cal: i64) -> Vec<(i16, i8, i8)> {
         .collect()
 }
 
+fn show_note(p: &ShellPhone, n: &Note) {
+    let _ = plenty_shell::notify::show_notice(
+        p,
+        &plenty_shell::notify::Notice {
+            id: n.id,
+            channel: n.channel.clone(),
+            title: n.title.clone(),
+            text: n.text.clone(),
+            actions: n.actions.clone(),
+            ongoing: n.ongoing,
+            clock: n.clock,
+            open: n.open.clone(),
+            timeout_ms: n.timeout_ms,
+            full_screen: n.full_screen,
+            silent: n.silent,
+        },
+    );
+}
+
+fn cal_event(e: plenty_shell::calendar::Event) -> CalEvent {
+    CalEvent {
+        id: e.id,
+        title: e.title,
+        begin: e.begin,
+        end: e.end,
+        all_day: e.all_day,
+    }
+}
+
+/// Reads aloud with the chosen voice, or the most natural one for the phone's language (0.20.4's choice). Asking
+/// for the voices waits for the speech engine: never on the screen's or Android's main thread (the read-out runs as
+/// a background job).
+fn speak(p: &ShellPhone, lines: &[String], voice: &str, speed: f32) {
+    use plenty_shell::speech;
+    let voices = speech::voices(p);
+    let language = format!(
+        "en-{}",
+        plenty_shell::phone::country(p).unwrap_or_else(|| "AU".into())
+    );
+    let name = speech::best_voice(&voices, voice, &language)
+        .map(|v| v.name.clone())
+        .unwrap_or_default();
+    let _ = speech::speak(
+        p,
+        &speech::Reading {
+            lines: lines.to_vec(),
+            voice: name,
+            speed,
+            pause_ms: 350,
+            channel: "readout".into(),
+            title: clock_logic::w("clk_readout"),
+            stop: clock_logic::w("clk_readout_stop"),
+        },
+    );
+}
+
+fn widgets_changed(p: &ShellPhone, tile: &str) {
+    let _ = plenty_shell::widget::refresh(p, crate::widgets::CLOCK_WIDGET);
+    let _ = plenty_shell::widget::refresh(p, crate::widgets::WORLD_WIDGET);
+    let _ = plenty_shell::widget::set_tile(p, tile);
+}
+
 macro_rules! shell_phone {
     ($t:ty, $p:ident) => {
         impl Phone for $t {
@@ -83,16 +146,61 @@ macro_rules! shell_phone {
                 make_channel(self.$p(), ch);
             }
             fn notify(&self, n: &Note) {
-                let _ = plenty_shell::notify::show(
+                show_note(self.$p(), n);
+            }
+            fn plan_due(&self, dues: &[Due]) -> Result<(), String> {
+                plenty_shell::alarm::plan_due(self.$p(), dues)
+            }
+            fn ring_now(&self, ring: &Ring) {
+                let _ = plenty_shell::ring::start(self.$p(), ring);
+            }
+            fn ringing(&self) -> Option<String> {
+                plenty_shell::ring::ringing(self.$p())
+            }
+            fn beeps_start(&self, beeps: &Beeps) {
+                let _ = plenty_shell::beeps::start(self.$p(), beeps);
+            }
+            fn beeps_stop(&self) {
+                let _ = plenty_shell::beeps::stop(self.$p());
+            }
+            fn speak(&self, lines: &[String], voice: &str, speed: f32) {
+                speak(self.$p(), lines, voice, speed);
+            }
+            fn stop_speaking(&self) {
+                let _ = plenty_shell::speech::stop(self.$p());
+            }
+            fn calendar_allowed(&self) -> bool {
+                plenty_shell::calendar::allowed(self.$p())
+            }
+            fn events(&self, from: i64, to: i64) -> Vec<CalEvent> {
+                plenty_shell::calendar::events(self.$p(), from, to, None)
+                    .into_iter()
+                    .map(cal_event)
+                    .collect()
+            }
+            fn next_event(&self) -> Option<CalEvent> {
+                plenty_shell::calendar::next(self.$p(), now()).map(cal_event)
+            }
+            fn read_shared(&self, address: &str) -> Option<Rows> {
+                plenty_shell::family::read_shared(self.$p(), address, 50)
+            }
+            fn fetch(&self, url: &str) -> Result<Vec<u8>, String> {
+                plenty_sync::http::fetch(url, 512 * 1024)
+            }
+            fn run_job(&self, job: &str) {
+                let network = job == clock_logic::readout::WEATHER_JOB;
+                let _ = plenty_shell::background::schedule(
                     self.$p(),
-                    &plenty_shell::notify::Note {
-                        id: n.id,
-                        channel: n.channel.clone(),
-                        title: n.title.clone(),
-                        text: n.text.clone(),
-                        actions: vec![],
-                    },
+                    job,
+                    plenty_shell::background::When::Once(0),
+                    network,
                 );
+            }
+            fn widgets_changed(&self, tile: &str) {
+                widgets_changed(self.$p(), tile);
+            }
+            fn debug_build(&self) -> bool {
+                plenty_shell::phone::package(self.$p()).is_some_and(|p| p.ends_with(".debug"))
             }
             fn cancel_note(&self, id: i32) {
                 let _ = plenty_shell::notify::cancel(self.$p(), id);
@@ -204,8 +312,75 @@ impl crate::AppPhone for Android {
             self.0.log("sound: no picker");
         }
     }
-    fn calendar_allowed(&self) -> bool {
-        plenty_shell::calendar::allowed(self.0)
+    fn over_lock(&self, on: bool) {
+        let _ = plenty_shell::screen::over_lock(self.0, on);
+    }
+    fn keep_on(&self, on: bool) {
+        let _ = plenty_shell::screen::keep_on(self.0, on);
+    }
+    fn brightness(&self, level: Option<f32>) {
+        let _ = plenty_shell::screen::brightness(self.0, level);
+    }
+    fn share_text(&self, title: &str, words: &str) {
+        let _ = plenty_shell::files::share_text(self.0, title, words);
+    }
+    fn save_file(&self, name: &str, kind: &str, bytes: Vec<u8>) {
+        let p = self.0;
+        let r = plenty_shell::files::pick(
+            p,
+            &plenty_shell::files::Pick::Create(kind.into(), name.into()),
+            move |got| {
+                if let Some(address) = got {
+                    if plenty_shell::files::write(p, &address, &bytes).is_err() {
+                        p.log("file: not written");
+                    }
+                }
+            },
+        );
+        if r.is_err() {
+            p.log("file: no picker");
+        }
+    }
+    fn voices(&self, then: crate::Voices) {
+        let p = self.0;
+        std::thread::spawn(move || {
+            let mut list: Vec<plenty_shell::speech::Voice> = plenty_shell::speech::voices(p)
+                .into_iter()
+                .filter(|v| v.locale.to_lowercase().starts_with("en"))
+                .collect();
+            list.sort_by(|a, b| b.quality.cmp(&a.quality).then(a.name.cmp(&b.name)));
+            then(
+                list.into_iter()
+                    .map(|v| {
+                        let quality = clock_logic::w(if v.quality >= 400 {
+                            "clk_voice_natural"
+                        } else if v.quality >= 300 {
+                            "clk_voice_good"
+                        } else {
+                            "clk_voice_basic"
+                        });
+                        let mut words = format!("{} · {}", v.locale, quality);
+                        if v.network {
+                            words.push_str(&format!(" · {}", clock_logic::w("clk_voice_online")));
+                        }
+                        (v.name, words)
+                    })
+                    .collect(),
+            );
+        });
+    }
+    fn set_shortcuts(&self, list: &[(String, String, String, String)]) {
+        let l: Vec<(&str, &str, &str, &str)> = list
+            .iter()
+            .map(|(a, b, c, d)| (a.as_str(), b.as_str(), c.as_str(), d.as_str()))
+            .collect();
+        let _ = plenty_shell::widget::set_shortcuts(self.0, &l);
+    }
+    fn open_event(&self, id: i64) {
+        let _ = plenty_shell::files::open_link(
+            self.0,
+            &format!("content://com.android.calendar/events/{id}"),
+        );
     }
     fn calendars(&self) -> Vec<(i64, String)> {
         plenty_shell::calendar::calendars(self.0)
@@ -224,6 +399,29 @@ impl crate::AppPhone for Android {
             });
         });
     }
+}
+
+/// A button on one of Clock's notifications.
+fn notification_hook(action: &str, _note: i32, phone: &ShellPhone) {
+    let files = phone.files();
+    crate::notification_action(&Hook(phone), files.as_deref(), action);
+}
+
+/// Clock's background jobs (the read-out and its weather).
+fn background_hook(job: &str, phone: &ShellPhone) -> bool {
+    let files = phone.files();
+    crate::background_job(&Hook(phone), files.as_deref(), job)
+}
+
+/// Clock's two widgets.
+fn widget_hook(
+    widget: i32,
+    _tap: Option<&str>,
+    phone: &ShellPhone,
+) -> Option<plenty_shell::widget::WidgetView> {
+    let provider = plenty_shell::widget::provider_of(phone, widget).unwrap_or_default();
+    let files = phone.files();
+    crate::widgets::view(&Hook(phone), files.as_deref(), &provider)
 }
 
 /// The shell's alarm, ringing and speech events, with the app open or not, before the first unlock too.
@@ -256,7 +454,8 @@ fn android_main(app: slint::android::AndroidApp) {
         return;
     };
     let files = phone.files();
-    let opened = plenty_shell::widget::opened_at(phone, &[]);
+    // 0.20.4's pinned shortcuts said where with "do"
+    let opened = plenty_shell::widget::opened_at(phone, &["do"]);
     if let Ok(w) = ClockWindow::new() {
         crate::run(&w, files, Rc::new(Android(phone)), opened);
         let _ = slint::ComponentHandle::run(&w);
@@ -264,8 +463,9 @@ fn android_main(app: slint::android::AndroidApp) {
 }
 
 plenty_shell::app_hooks! {
-    background: plenty_shell::defaults::background,
+    background: background_hook,
     door: plenty_shell::defaults::door,
-    notification: plenty_shell::defaults::notification,
+    notification: notification_hook,
+    widget: widget_hook,
     alarm: alarm_hook,
 }
