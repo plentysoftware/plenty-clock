@@ -11,7 +11,42 @@ use plenty_shell::alarm::Event;
 
 use crate::keep::{Clock, Snooze};
 use crate::phone::{Note, Phone, MISSED_NOTE};
-use crate::plan::{alarm_id, replan, tz};
+use crate::plan::{alarm_id, replan, tz, AGAIN_SUFFIX};
+use crate::timers::timer_of;
+
+/// How a ringing alarm or timer was answered.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Answer {
+    /// Snooze (an alarm), "+1 min" or "Keep going" (a timer).
+    Snooze,
+    /// Stop (an alarm, once proved awake), Stop or "Stop repeating" (a timer).
+    Stop,
+}
+
+/// The answer to the ring `ring_id`, from the app's own ringing screen or the shell's notification (the ringing has
+/// already stopped): an alarm by the engine's snooze rules, then "Are you awake?" and the read-out after a stop; a
+/// timer a minute more, its next round, or stopped. Plans again.
+pub fn answer(phone: &dyn Phone, clock: &mut Clock, ring_id: &str, how: Answer) {
+    if let Some(t) = timer_of(ring_id) {
+        crate::timers::answered(phone, t, how == Answer::Snooze);
+        replan(phone, clock);
+        return;
+    }
+    let (aid, _) = alarm_id(ring_id);
+    let aid = aid.to_string();
+    match how {
+        Answer::Snooze => {
+            if !snooze(phone, clock, &aid) {
+                stop(phone, clock, &aid);
+            }
+        }
+        Answer::Stop => {
+            stop(phone, clock, &aid);
+            crate::extras::after_stop(phone, clock, &aid, ring_id.ends_with(AGAIN_SUFFIX));
+        }
+    }
+    replan(phone, clock);
+}
 
 /// What a ringing alarm's own "Prove you're awake" is ("off", "type" or "shake"): its own, or Settings'.
 pub fn challenge_of(clock: &Clock, id: &str) -> String {
@@ -74,6 +109,12 @@ fn snooze_or_stop(phone: &dyn Phone, clock: &mut Clock, id: &str) {
 /// Handles one event from the shell, then plans every ring again.
 pub fn handle(phone: &dyn Phone, clock: &mut Clock, event: &Event) {
     match event {
+        Event::Fired { id } if timer_of(id).is_some() => {
+            if let Some(t) = timer_of(id) {
+                crate::timers::fired(phone, t);
+            }
+            phone.log("timer: fired");
+        }
         Event::Fired { id } => {
             let (aid, was_snooze) = alarm_id(id);
             let aid = aid.to_string();
@@ -92,16 +133,29 @@ pub fn handle(phone: &dyn Phone, clock: &mut Clock, event: &Event) {
             }
             phone.log("alarm: fired");
         }
-        Event::Snooze { id } => {
-            let (aid, _) = alarm_id(id);
-            let aid = aid.to_string();
-            if !snooze(phone, clock, &aid) {
-                stop(phone, clock, &aid);
+        Event::Snooze { id } => return answer(phone, clock, id, Answer::Snooze),
+        Event::Stop { id } => return answer(phone, clock, id, Answer::Stop),
+        // a timer nobody answered: stopped at 0 already, or a repeating one's next round has started
+        Event::TimedOut { id } if timer_of(id).is_some() => {}
+        Event::Missed { id, .. } if timer_of(id).is_some() => {}
+        Event::VolumeKey { id, .. } if timer_of(id).is_some() => {
+            match clock.settings.text("volume_buttons").as_str() {
+                "snooze" | "stop" => {
+                    phone.stop_ringing();
+                    return answer(phone, clock, id, Answer::Stop);
+                }
+                _ => return,
             }
         }
-        Event::Stop { id } => {
-            let (aid, _) = alarm_id(id);
-            stop(phone, clock, aid);
+        Event::Flipped { id } | Event::Shaken { id, .. } if timer_of(id).is_some() => return,
+        Event::Due { id } => {
+            if !crate::extras::due(phone, clock, id) {
+                return;
+            }
+        }
+        Event::BeepsEnded { .. } => {
+            crate::timers::interval_stop(phone, false);
+            return;
         }
         Event::TimedOut { id } => {
             // "If nobody answers, an alarm snoozes" (0.20.4), until no snoozes are left
@@ -122,6 +176,7 @@ pub fn handle(phone: &dyn Phone, clock: &mut Clock, event: &Event) {
                     channel: "missed".into(),
                     title: crate::w("clk_missed_title"),
                     text: words,
+                    ..Note::default()
                 });
                 clock.state.snoozes.remove(&aid);
                 rang(phone, clock, &aid);
@@ -133,10 +188,12 @@ pub fn handle(phone: &dyn Phone, clock: &mut Clock, event: &Event) {
             let aid = aid.to_string();
             match clock.settings.text("volume_buttons").as_str() {
                 "snooze" => snooze_or_stop(phone, clock, &aid),
-                "stop" => {
+                // with "Prove you're awake" the volume keys never stop it
+                "stop" if challenge_of(clock, &aid) == "off" => {
                     phone.stop_ringing();
-                    stop(phone, clock, &aid);
+                    return answer(phone, clock, id, Answer::Stop);
                 }
+                "stop" => snooze_or_stop(phone, clock, &aid),
                 _ => return,
             }
         }
@@ -147,7 +204,7 @@ pub fn handle(phone: &dyn Phone, clock: &mut Clock, event: &Event) {
                 // turning it over never gets round "Prove you're awake": it snoozes instead
                 "stop" if challenge_of(clock, &aid) == "off" => {
                     phone.stop_ringing();
-                    stop(phone, clock, &aid);
+                    return answer(phone, clock, id, Answer::Stop);
                 }
                 "stop" | "snooze" => snooze_or_stop(phone, clock, &aid),
                 _ => return,

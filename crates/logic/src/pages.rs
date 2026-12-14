@@ -29,6 +29,8 @@ pub mod ids {
     pub const NIGHTSTAND: &str = "clk_nightstand";
     /// Home Assistant.
     pub const HA: &str = "clk_ha";
+    /// Morning read-out (under Waking up).
+    pub const READOUT: &str = "clk_readout_page";
 }
 
 /// The "Clock" section on the main page, with today's icons.
@@ -315,12 +317,16 @@ pub fn waking(clock: &Clock) -> Page {
             ints(&[1, 2, 3, 5, 10, 15, 30], mins),
         ));
     }
-    after.push(toggle(
-        s,
-        "clk_readout",
-        Some("clk_readout_on_info"),
-        "readout",
-    ));
+    after.push(Row::Page {
+        title: w("clk_readout"),
+        icon: "clk_sun",
+        page: ids::READOUT.into(),
+        summary: Some(w(if s.bool("readout") {
+            "clk_on_title"
+        } else {
+            "clk_off"
+        })),
+    });
     make::page(
         ids::WAKING,
         &w("clk_section_waking"),
@@ -343,14 +349,135 @@ pub fn timers(clock: &Clock) -> Page {
         vec![
             make::section(
                 None,
-                vec![toggle(
-                    s,
-                    "clk_keep_screen_on",
-                    Some("clk_keep_screen_on_info"),
-                    "keep_screen_on",
-                )],
+                vec![
+                    make::action(
+                        &w("clk_timer_sound"),
+                        None,
+                        "clk_timer_sound",
+                        Some(&timer_sound_name(s)),
+                        false,
+                    ),
+                    toggle(
+                        s,
+                        "clk_keep_screen_on",
+                        Some("clk_keep_screen_on_info"),
+                        "keep_screen_on",
+                    ),
+                ],
             ),
             make::section(None, vec![make::note(&w("clk_timers_note"))]),
+        ],
+    )
+}
+
+/// The timer sound's name (this phone's own; never Plenty Music).
+pub fn timer_sound_name(s: &Settings) -> String {
+    let name = s.text("timer_sound_name");
+    if s.text("timer_sound").is_empty() || name.trim().is_empty() {
+        w("clk_default_sound")
+    } else {
+        name
+    }
+}
+
+/// Settings › Waking up › Morning read-out (§8.5). `voice` is the chosen voice's words.
+pub fn readout(clock: &Clock, voice: &str) -> Page {
+    let s = &clock.settings;
+    let place = s.text("weather_place");
+    let name = s.text("readout_name");
+    make::page(
+        ids::READOUT,
+        &w("clk_readout"),
+        &w("clk_readout_desc"),
+        vec![
+            make::section(
+                Some(&w("clk_readout")),
+                vec![
+                    toggle(s, "clk_readout_on", Some("clk_readout_on_info"), "readout"),
+                    make::action(&w("clk_readout_try"), None, "clk_readout_try", None, false),
+                ],
+            ),
+            make::section(
+                Some(&w("clk_readout_what")),
+                vec![
+                    toggle(s, "clk_ro_part_date", None, "readout_date"),
+                    toggle(
+                        s,
+                        "clk_ro_part_weather",
+                        Some("clk_ro_part_weather_info"),
+                        "readout_weather",
+                    ),
+                    make::action(
+                        &w("clk_weather_place"),
+                        Some(&w("clk_weather_place_info")),
+                        "clk_weather_place",
+                        Some(&if place.trim().is_empty() {
+                            w("clk_weather_place_none")
+                        } else {
+                            place
+                        }),
+                        false,
+                    ),
+                    toggle(
+                        s,
+                        "clk_ro_part_events",
+                        Some("clk_ro_part_events_info"),
+                        "readout_events",
+                    ),
+                    toggle(
+                        s,
+                        "clk_ro_part_todos",
+                        Some("clk_ro_part_todos_info"),
+                        "readout_todos",
+                    ),
+                    toggle(s, "clk_ro_part_alarms", None, "readout_alarms"),
+                    toggle(
+                        s,
+                        "clk_ro_part_quote",
+                        Some("clk_ro_part_quote_info"),
+                        "readout_quote",
+                    ),
+                ],
+            ),
+            make::section(
+                Some(&w("clk_readout_voice_section")),
+                vec![
+                    make::action(
+                        &w("clk_readout_name"),
+                        Some(&w("clk_readout_name_info")),
+                        "clk_readout_name",
+                        Some(&if name.trim().is_empty() {
+                            w("clk_none")
+                        } else {
+                            name
+                        }),
+                        false,
+                    ),
+                    make::action(
+                        &w("clk_readout_voice"),
+                        Some(&w("clk_readout_voice_info")),
+                        "clk_readout_voice",
+                        Some(voice),
+                        false,
+                    ),
+                    choice(
+                        s,
+                        "clk_readout_speed",
+                        None,
+                        "readout_speed",
+                        ints(&[50, 75, 85, 95, 100, 110, 125, 150, 175, 200], |n| {
+                            format!("{n}%")
+                        }),
+                    ),
+                    make::action(
+                        &w("clk_readout_more_voices"),
+                        Some(&w("clk_readout_more_voices_info")),
+                        "clk_readout_more_voices",
+                        None,
+                        false,
+                    ),
+                ],
+            ),
         ],
     )
 }
@@ -548,6 +675,7 @@ pub fn page(phone: &dyn Phone, clock: &Clock, id: &str, calendar: bool) -> Optio
         ids::ALARMS => alarms(clock),
         ids::RINGING => ringing(clock),
         ids::WAKING => waking(clock),
+        ids::READOUT => readout(clock, &voice_words(&clock.settings.text("readout_voice"))),
         ids::TIMERS => timers(clock),
         ids::WORLD => world(clock),
         ids::NIGHTSTAND => nightstand(clock),
@@ -556,6 +684,15 @@ pub fn page(phone: &dyn Phone, clock: &Clock, id: &str, calendar: bool) -> Optio
         plenty_ui::settings::ids::PERMISSIONS => permissions(phone, calendar),
         _ => return None,
     })
+}
+
+/// A chosen voice's words ("The most natural one on the phone" for none chosen).
+pub fn voice_words(voice: &str) -> String {
+    if voice.trim().is_empty() {
+        w("clk_readout_voice_best")
+    } else {
+        voice.to_string()
+    }
 }
 
 /// A Settings value set on one of Clock's pages: kept (device storage) and the rings planned again. False when the
