@@ -428,6 +428,18 @@ pub fn sync_once(phone: &dyn Phone, client: &Client, store: &Store) -> Outcome {
     out
 }
 
+/// Joined, with changes here waiting to be sent (whatever the switches say: a kind turned off just waits).
+pub fn wants_soon(store: &Store) -> bool {
+    get(store, "connect.device").is_some()
+        && ClockSource {
+            store,
+            sends: sends(store),
+            me: None,
+        }
+        .pending(COLLECTION)
+        .is_ok_and(|p| !p.is_empty())
+}
+
 /// After leaving the server: everything here waits to go to the next one, and the pull starts again.
 pub fn forget_server(store: &Store) {
     let _ = store.send_all_again(COLLECTION);
@@ -616,6 +628,22 @@ mod tests {
             .collect();
         assert_eq!(ids, vec!["a", "g1", "old"]);
         assert_eq!(s.get(COLLECTION, "a").unwrap().unwrap().data["group"], "g1");
+    }
+
+    #[test]
+    fn a_change_here_syncs_soon_once_joined() {
+        let d = tempfile::tempdir().unwrap();
+        let phone = Fake::new();
+        let mut c = crate::keep::Clock::open(&phone, Some(d.path()));
+        let mut a = clock::record::Alarm::new(phone.now());
+        a.hour = 6;
+        c.put_alarm(&phone, "a", a);
+        crate::plan::replan(&phone, &mut c);
+        assert!(phone.jobs.borrow().is_empty());
+        let s = c.store().unwrap();
+        Ledger::put(s.as_ref(), "connect.device", "dev_12345678").unwrap();
+        crate::plan::replan(&phone, &mut c);
+        assert_eq!(phone.jobs.borrow().as_slice(), ["sync in 10"]);
     }
 
     #[test]

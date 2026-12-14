@@ -539,13 +539,103 @@ pub fn nightstand(clock: &Clock) -> Page {
     )
 }
 
-/// Settings › Home Assistant: a later phase of the rewrite.
-pub fn home_assistant() -> Page {
+/// Settings › Home Assistant (§8.9): how Clock connects (Off, through Plenty Connect, or straight with an address
+/// and a sealed token), Test the connection, the wake-up lights and when they start, and alarm events. `token` says
+/// whether a token is kept (it's never shown).
+pub fn home_assistant(clock: &Clock, token: bool) -> Page {
+    let s = &clock.settings;
+    let mode = s.text("ha");
+    let mut conn = vec![choice(
+        s,
+        "clk_ha_how",
+        Some("clk_ha_how_info"),
+        "ha",
+        texts(&[
+            ("off", "clk_off"),
+            ("server", "clk_ha_via_server"),
+            ("direct", "clk_ha_direct"),
+        ]),
+    )];
+    if mode == "direct" {
+        let address = s.text("ha_address");
+        conn.push(make::action(
+            &w("clk_ha_address"),
+            Some(&w("clk_ha_address_info")),
+            "clk_ha_address",
+            Some(&if address.is_empty() {
+                w("clk_none")
+            } else {
+                address
+            }),
+            false,
+        ));
+        conn.push(make::action(
+            &w("clk_ha_token"),
+            Some(&w("clk_ha_token_info")),
+            "clk_ha_token",
+            Some(&if token {
+                w("clk_ha_token_saved")
+            } else {
+                w("clk_none")
+            }),
+            false,
+        ));
+        conn.push(make::note(&w("clk_ha_address_note")));
+    }
+    if mode != "off" {
+        conn.push(make::action(
+            &w("clk_ha_test"),
+            None,
+            "clk_ha_test",
+            None,
+            false,
+        ));
+    }
+    let mut sections = vec![make::section(Some(&w("clk_ha_connection")), conn)];
+    if mode != "off" {
+        let lights = crate::ha::lights(s);
+        sections.push(make::section(
+            Some(&w("clk_ha_scenes")),
+            vec![make::note(&w("clk_ha_scenes_note"))],
+        ));
+        sections.push(make::section(
+            Some(&w("clk_wake_lights")),
+            vec![
+                make::action(
+                    &w("clk_wake_lights_which"),
+                    Some(&w("clk_wake_lights_which_info")),
+                    "clk_ha_lights",
+                    Some(&if lights.is_empty() {
+                        w("clk_none")
+                    } else {
+                        lights.join(", ")
+                    }),
+                    false,
+                ),
+                choice(
+                    s,
+                    "clk_wake_lights_start",
+                    None,
+                    "ha_lead",
+                    ints(&[1, 5, 10, 15, 20, 30, 45, 60, 90, 120], |n| {
+                        crate::fill("clk_min_before", &[&n.to_string()])
+                    }),
+                ),
+            ],
+        ));
+        sections.push(make::section(
+            Some(&w("clk_ha_automations")),
+            vec![
+                toggle(s, "clk_ha_events", Some("clk_ha_events_info"), "ha_events"),
+                make::note(&w("clk_ha_note")),
+            ],
+        ));
+    }
     make::page(
         ids::HA,
         &w("clk_home_assistant"),
         &w("clk_ha_desc"),
-        vec![make::section(None, vec![make::note(&w("clk_later_phase"))])],
+        sections,
     )
 }
 
@@ -679,7 +769,7 @@ pub fn page(phone: &dyn Phone, clock: &Clock, id: &str, calendar: bool) -> Optio
         ids::TIMERS => timers(clock),
         ids::WORLD => world(clock),
         ids::NIGHTSTAND => nightstand(clock),
-        ids::HA => home_assistant(),
+        ids::HA => home_assistant(clock, false),
         plenty_ui::settings::ids::NOTIFICATIONS => notifications(phone, clock),
         plenty_ui::settings::ids::PERMISSIONS => permissions(phone, calendar),
         _ => return None,
