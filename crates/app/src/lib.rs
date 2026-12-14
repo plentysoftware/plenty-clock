@@ -129,6 +129,8 @@ pub trait AppPhone: Phone {
     fn keep_on(&self, _on: bool) {}
     /// The window's brightness (0.01 to 1), or the phone's own with None.
     fn brightness(&self, _level: Option<f32>) {}
+    /// Hides the status and navigation bars (the nightstand), or shows them again.
+    fn bars(&self, _hidden: bool) {}
     /// Android's share sheet with words.
     fn share_text(&self, _title: &str, _words: &str) {}
     /// Saves a file where the person picks (Android's "save as").

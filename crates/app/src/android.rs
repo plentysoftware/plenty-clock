@@ -395,6 +395,9 @@ impl crate::AppPhone for Android {
     fn keep_on(&self, on: bool) {
         let _ = plenty_shell::screen::keep_on(self.0, on);
     }
+    fn bars(&self, hidden: bool) {
+        let _ = plenty_shell::screen::bars(self.0, hidden);
+    }
     fn brightness(&self, level: Option<f32>) {
         let _ = plenty_shell::screen::brightness(self.0, level);
     }

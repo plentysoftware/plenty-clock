@@ -481,6 +481,7 @@ pub(crate) fn open_night(win: &ClockWindow, st: &mut St, phone: &dyn AppPhone) {
     }
     let s = &st.clock.settings;
     phone.keep_on(true);
+    phone.bars(true);
     phone.brightness(Some(s.int("night_bright").clamp(1, 100) as f32 / 100.0));
     win.set_screen(12);
     show_night(win, st, phone);
@@ -493,6 +494,7 @@ pub(crate) fn open_night(win: &ClockWindow, st: &mut St, phone: &dyn AppPhone) {
 pub(crate) fn leave_night(win: &ClockWindow, st: &mut St, phone: &dyn AppPhone) {
     phone.brightness(None);
     phone.keep_on(false);
+    phone.bars(false);
     win.set_screen(st.p2.night_back);
     refresh(win, st, phone);
 }

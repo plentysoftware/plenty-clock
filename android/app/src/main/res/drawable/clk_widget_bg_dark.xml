@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget style dark: the same rounded card as Match the app, in a fixed colour -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#F2121212" />
+    <corners android:radius="24dp" />
+</shape>

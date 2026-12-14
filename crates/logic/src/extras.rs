@@ -254,6 +254,23 @@ fn ask(phone: &dyn Phone, clock: &mut Clock, id: &str) {
         .state
         .awake_again
         .insert(id.to_string(), phone.now() + ANSWER_MS);
+    // a short beep so the question is noticed (0.20.4's soft beep), through the shell's beeps; never over the
+    // interval timer's own
+    if crate::timers::interval(phone).is_none() {
+        let now = phone.now();
+        phone.beeps_start(&plenty_shell::beeps::Beeps {
+            channel: "intervals".into(),
+            title: w("clk_awake_title"),
+            stop: w("clk_stop"),
+            open: "awake".into(),
+            steps: vec![plenty_shell::beeps::Step {
+                at: now + 200,
+                beeps: 1,
+                text: fill("clk_awake_text", &[&name]),
+                until: 0,
+            }],
+        });
+    }
 }
 
 /// "I'm awake": no ringing again, no more asking for this alarm.
@@ -356,6 +373,11 @@ mod tests {
         assert!(due(&phone, &mut c, "awake:a"));
         let n = phone.notes.borrow().last().cloned().unwrap();
         assert!(n.full_screen && n.id == AWAKE_NOTE);
+        // its own short beep
+        assert_eq!(
+            phone.beeps.borrow().as_ref().map(|b| b.steps.len()),
+            Some(1)
+        );
         assert_eq!(awaiting(&phone, &c).map(|(i, _)| i), Some("a".to_string()));
         phone.now.set(d.at + ANSWER_MS);
         due(&phone, &mut c, "again:a");

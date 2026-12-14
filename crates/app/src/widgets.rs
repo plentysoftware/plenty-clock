@@ -49,8 +49,10 @@ pub fn colours(style: i32) -> (Option<u32>, u32, u32) {
 }
 
 fn with_background(v: WidgetView, bg: Option<u32>) -> WidgetView {
+    // Light and Dark: the rounded card in their colour (res/drawable/clk_widget_bg_light.xml and _dark.xml)
     match bg {
-        Some(c) => v.background("clk_widget_root", c),
+        Some(0xF2FF_FFFF) => v.background_drawable("clk_widget_root", "clk_widget_bg_light"),
+        Some(_) => v.background_drawable("clk_widget_root", "clk_widget_bg_dark"),
         None => v,
     }
 }
