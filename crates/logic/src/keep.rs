@@ -12,7 +12,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 
-use clock::record::{data, Alarm, Group, Item, Kind, Record};
+use clock::record::{data, Alarm, City, Group, Item, Kind, Record, SavedTime, TimerPreset};
 use clock::settings::Settings;
 use plenty_store::Store;
 use serde_json::{json, Map, Value};
@@ -61,6 +61,16 @@ pub struct State {
     pub first_done: bool,
     /// Times are shown on a 24-hour clock (Format, as last seen), for the ringing words.
     pub h24: bool,
+    /// Temperatures in Fahrenheit (Format, as last seen), for the read-out's weather.
+    pub fahrenheit: bool,
+    /// The first saved timers (1, 5 and 10 min) were made.
+    pub presets_made: bool,
+    /// "Are you awake?" to ask, by alarm id: when.
+    pub awake: BTreeMap<String, i64>,
+    /// How many times "Are you awake?" has asked after this alarm's last ring.
+    pub awake_count: BTreeMap<String, i64>,
+    /// "Are you awake?" asked: when the alarm rings again with no answer, by alarm id.
+    pub awake_again: BTreeMap<String, i64>,
 }
 
 impl Default for State {
@@ -75,6 +85,11 @@ impl Default for State {
             asked: false,
             first_done: false,
             h24: false,
+            fahrenheit: false,
+            presets_made: false,
+            awake: BTreeMap::new(),
+            awake_count: BTreeMap::new(),
+            awake_again: BTreeMap::new(),
         }
     }
 }
@@ -134,6 +149,27 @@ impl State {
             .and_then(Value::as_bool)
             .unwrap_or(false);
         s.h24 = o.get("h24").and_then(Value::as_bool).unwrap_or(false);
+        s.fahrenheit = o
+            .get("fahrenheit")
+            .and_then(Value::as_bool)
+            .unwrap_or(false);
+        s.presets_made = o
+            .get("presets_made")
+            .and_then(Value::as_bool)
+            .unwrap_or(false);
+        let times = |k: &str| -> BTreeMap<String, i64> {
+            o.get(k)
+                .and_then(Value::as_object)
+                .map(|m| {
+                    m.iter()
+                        .filter_map(|(id, x)| Some((id.clone(), x.as_i64().filter(|a| *a > 0)?)))
+                        .collect()
+                })
+                .unwrap_or_default()
+        };
+        s.awake = times("awake");
+        s.awake_count = times("awake_count");
+        s.awake_again = times("awake_again");
         s
     }
 
@@ -153,6 +189,11 @@ impl State {
             "asked": self.asked,
             "first_done": self.first_done,
             "h24": self.h24,
+            "fahrenheit": self.fahrenheit,
+            "presets_made": self.presets_made,
+            "awake": self.awake,
+            "awake_count": self.awake_count,
+            "awake_again": self.awake_again,
         });
         if let (Some((id, at)), Some(obj)) = (&self.missed, o.as_object_mut()) {
             obj.insert("missed".into(), json!({"id": id, "at": at}));
@@ -431,6 +472,53 @@ impl Clock {
         }
     }
 
+    /// Keeps any record (a saved timer, a city, a saved time).
+    pub fn put_item(&mut self, phone: &dyn Phone, id: &str, item: Item) {
+        self.put(phone, id, item);
+    }
+
+    /// The saved timers, in their order.
+    pub fn presets(&self) -> Vec<(&str, &TimerPreset)> {
+        let mut v: Vec<(&str, &TimerPreset)> = self
+            .records
+            .iter()
+            .filter_map(|r| match &r.item {
+                Item::Timer(t) if !r.deleted => Some((r.id.as_str(), t)),
+                _ => None,
+            })
+            .collect();
+        v.sort_by(|a, b| a.1.order.cmp(&b.1.order).then(a.0.cmp(b.0)));
+        v
+    }
+
+    /// The world clocks, in their order.
+    pub fn cities(&self) -> Vec<(&str, &City)> {
+        let mut v: Vec<(&str, &City)> = self
+            .records
+            .iter()
+            .filter_map(|r| match &r.item {
+                Item::City(c) if !r.deleted => Some((r.id.as_str(), c)),
+                _ => None,
+            })
+            .collect();
+        v.sort_by(|a, b| a.1.order.cmp(&b.1.order).then(a.0.cmp(b.0)));
+        v
+    }
+
+    /// The saved stopwatch times, newest first.
+    pub fn saved_times(&self) -> Vec<(&str, &SavedTime)> {
+        let mut v: Vec<(&str, &SavedTime)> = self
+            .records
+            .iter()
+            .filter_map(|r| match &r.item {
+                Item::Laps(t) if !r.deleted => Some((r.id.as_str(), t)),
+                _ => None,
+            })
+            .collect();
+        v.sort_by(|a, b| b.1.at.cmp(&a.1.at).then(a.0.cmp(b.0)));
+        v
+    }
+
     /// Keeps an alarm (new or changed). Plan the rings after (see [`crate::plan::replan`]).
     pub fn put_alarm(&mut self, phone: &dyn Phone, id: &str, a: Alarm) {
         self.put(phone, id, Item::Alarm(a));
@@ -527,6 +615,10 @@ mod tests {
         s.missed = Some(("b".into(), 7));
         s.rang_off.insert("c".into());
         s.asked = true;
+        s.presets_made = true;
+        s.awake.insert("a".into(), 9);
+        s.awake_count.insert("a".into(), 2);
+        s.awake_again.insert("a".into(), 11);
         assert_eq!(State::from_json(&s.to_json()), s);
         assert_eq!(State::from_json("nonsense"), State::default());
     }

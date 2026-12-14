@@ -87,6 +87,51 @@ pub enum Pin {
     Paused,
     /// The missed-alarm note: tap to clear it.
     Missed,
+    /// The next calendar event (Settings › Alarms): tap opens it in the calendar.
+    Event,
+}
+
+/// The next event's words: "Dentist · Today, 3:00 pm", "Show · Tomorrow, all day", "Tuesday, 9:30 am", "Tue 23 Dec,
+/// 9:30 am" (0.20.4's).
+pub fn event_words(
+    e: &crate::phone::CalEvent,
+    now: i64,
+    tz: &jiff::tz::TimeZone,
+    h24: bool,
+) -> String {
+    let ts = |ms: i64| jiff::Timestamp::from_millisecond(ms).unwrap_or(jiff::Timestamp::UNIX_EPOCH);
+    let today = ts(now).to_zoned(tz.clone()).date();
+    let begin = if e.all_day {
+        ts(e.begin).to_zoned(jiff::tz::TimeZone::UTC)
+    } else {
+        ts(e.begin).to_zoned(tz.clone())
+    };
+    let day = begin.date();
+    let gap = (day - today).get_days();
+    let day_words = match gap {
+        0 => crate::w("clk_today"),
+        1 => crate::w("clk_tomorrow"),
+        2..=6 => clock::format::day_full(clock::format::day_number(day)).to_string(),
+        _ => clock::format::short_date(day),
+    };
+    let time = if e.all_day {
+        crate::w("clk_all_day")
+    } else {
+        clock::format::time_text(begin.hour(), begin.minute(), h24)
+    };
+    let title = if e.title.trim().is_empty() {
+        crate::w("clk_no_title")
+    } else {
+        e.title
+            .trim()
+            .chars()
+            .take(clock::record::MAX_LABEL)
+            .collect()
+    };
+    format!(
+        "{title} · {}",
+        crate::fill("clk_event_when", &[&day_words, &time])
+    )
 }
 
 /// One pinned item.
@@ -341,6 +386,15 @@ pub fn view(
                 text: clock::schedule::missed_words(&a, *at, &tz, look.h24),
                 icon: "bell",
                 pin: Pin::Missed,
+            });
+        }
+    }
+    if clock.settings.bool("next_event") && phone.calendar_allowed() {
+        if let Some(e) = phone.next_event() {
+            pinned.push(Pinned {
+                text: event_words(&e, now, &tz, look.h24),
+                icon: "calendar",
+                pin: Pin::Event,
             });
         }
     }

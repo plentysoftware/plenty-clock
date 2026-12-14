@@ -17,6 +17,8 @@ use crate::phone::Phone;
 
 /// A snooze's ring id: the alarm's id and this.
 pub const SNOOZE_SUFFIX: &str = "#snooze";
+/// "Are you awake?" got no answer: the alarm rings again with this id (the alarm's id and this).
+pub const AGAIN_SUFFIX: &str = "#again";
 /// Get louder slowly: from 5% to full in about a minute (0.20.4: a twentieth more every 3 seconds).
 pub const FADE_SECS: u32 = 57;
 /// Where it starts.
@@ -34,9 +36,13 @@ pub fn day_of(ms: i64, tz: &TimeZone) -> Date {
         .unwrap_or(Date::constant(2026, 1, 1))
 }
 
-/// The alarm a ring id is for (a snooze's id has [`SNOOZE_SUFFIX`]).
+/// The alarm a ring id is for, and whether it's a ring again (a snooze's id has [`SNOOZE_SUFFIX`], "Are you
+/// awake?"'s [`AGAIN_SUFFIX`]).
 pub fn alarm_id(ring_id: &str) -> (&str, bool) {
-    match ring_id.strip_suffix(SNOOZE_SUFFIX) {
+    match ring_id
+        .strip_suffix(SNOOZE_SUFFIX)
+        .or_else(|| ring_id.strip_suffix(AGAIN_SUFFIX))
+    {
         Some(id) => (id, true),
         None => (ring_id, false),
     }
@@ -118,6 +124,8 @@ pub fn ring_for(ring_id: &str, a: &Alarm, at: i64, clock: &Clock, snoozes_done: 
         snoozes_done,
     );
     let louder = s.bool("louder");
+    let (aid, _) = alarm_id(ring_id);
+    let challenge = crate::events::challenge_of(clock, aid);
     Ring {
         title: crate::w("clk_alarm"),
         text,
@@ -133,12 +141,13 @@ pub fn ring_for(ring_id: &str, a: &Alarm, at: i64, clock: &Clock, snoozes_done: 
         vibration: vibration_for(a, s),
         stop_after_min: u32::try_from(s.int("silence_after")).unwrap_or(10),
         flip: s.text("flip") != "off",
-        shake: s.text("shake") == "snooze",
+        shake: s.text("shake") == "snooze" || challenge == "shake",
         background: clock.state.bar,
         accent: clock.state.accent,
         channel: "ringing".into(),
         open: "alarms".into(),
-        app_screen: false,
+        app_screen: true,
+        stop_opens: challenge != "off",
         ..Ring::new(ring_id, at)
     }
 }
@@ -166,6 +175,7 @@ pub fn rings(phone: &dyn Phone, clock: &Clock) -> Vec<Ring> {
             }
         }
     }
+    out.extend(crate::timers::rings(phone, clock));
     out.sort_by_key(|r| r.at);
     out
 }
@@ -193,9 +203,29 @@ pub fn replan(phone: &dyn Phone, clock: &mut Clock) -> Vec<Ring> {
             phone.log("plan: the locked copy wasn't written");
         }
     }
+    if phone.plan_due(&crate::extras::dues(phone, clock)).is_err() {
+        phone.log("plan: the wake-ups were refused");
+    }
+    crate::timers::show_note(phone, &crate::timers::load(phone));
+    phone.widgets_changed(&tile_line(phone, clock, &rings));
     clock.save_state(phone);
     phone.log(&format!("plan: {} rings", rings.len()));
     rings
+}
+
+/// The next alarm's ring (not a timer's), if any.
+pub fn next_alarm(rings: &[Ring]) -> Option<&Ring> {
+    rings
+        .iter()
+        .filter(|r| crate::timers::timer_of(&r.id).is_none())
+        .min_by_key(|r| r.at)
+}
+
+/// The tile's line: the next alarm ("Tue 6:00 am"), or nothing.
+pub fn tile_line(phone: &dyn Phone, clock: &Clock, rings: &[Ring]) -> String {
+    next_alarm(rings)
+        .map(|r| clock::schedule::day_and_time(r.at, &tz(phone), clock.state.h24))
+        .unwrap_or_default()
 }
 
 #[cfg(test)]

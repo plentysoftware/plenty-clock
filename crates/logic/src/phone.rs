@@ -2,10 +2,11 @@
 //! (`plenty_shell::alarm`, `device`, `notify`, `ring`); in tests, [`crate::fake`] answers and remembers what was
 //! asked. Everything has a harmless default, so a fake only writes what a test looks at.
 
-use plenty_shell::alarm::Ring;
+use plenty_shell::alarm::{Due, Ring};
+use plenty_shell::beeps::Beeps;
 
-/// A notification Clock shows (missed alarms).
-#[derive(Debug, Clone, PartialEq, Eq)]
+/// A notification Clock shows (missed alarms, timers, the stopwatch, reminders, "Are you awake?").
+#[derive(Debug, Clone, PartialEq, Eq, Default)]
 pub struct Note {
     /// Clock's own number for it (the same number replaces it).
     pub id: i32,
@@ -15,6 +16,38 @@ pub struct Note {
     pub title: String,
     /// Its words.
     pub text: String,
+    /// Up to three buttons: (id, words), coming back to the notification hook.
+    pub actions: Vec<(String, String)>,
+    /// It stays until Clock takes it away.
+    pub ongoing: bool,
+    /// A clock in it: (the moment, counting down to it when true, else up from it).
+    pub clock: Option<(i64, bool)>,
+    /// The place a tap opens Clock at (`timer`, `stopwatch`...).
+    pub open: String,
+    /// It goes by itself after this many ms (0: it stays).
+    pub timeout_ms: i64,
+    /// It fills the screen (over the lock screen).
+    pub full_screen: bool,
+    /// No sound or buzz.
+    pub silent: bool,
+}
+
+/// Another app's shared list: each row as (column, words).
+pub type Rows = Vec<Vec<(String, String)>>;
+
+/// One event in the phone's calendars.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct CalEvent {
+    /// Its id in the phone's calendar (for opening it).
+    pub id: i64,
+    /// Its title.
+    pub title: String,
+    /// When it starts (ms; an all-day one at midnight UTC, as Android keeps it).
+    pub begin: i64,
+    /// When it ends.
+    pub end: i64,
+    /// All day.
+    pub all_day: bool,
 }
 
 /// A notification channel Clock makes, with 0.20.4's ids.
@@ -86,6 +119,52 @@ pub trait Phone {
     /// The all-day days in a holidays calendar from today for a year (y, m, d), empty when it can't be read.
     fn holidays(&self, _calendar: i64) -> Vec<(i16, i8, i8)> {
         Vec::new()
+    }
+    /// Sets every quiet wake-up at once (the shell's `alarm::plan_due`).
+    fn plan_due(&self, _dues: &[Due]) -> Result<(), String> {
+        Ok(())
+    }
+    /// Rings now (the shell's `ring::start`): "Are you awake?" with no answer.
+    fn ring_now(&self, _ring: &Ring) {}
+    /// The id of what's ringing now.
+    fn ringing(&self) -> Option<String> {
+        None
+    }
+    /// Starts beeps at planned times (the interval timer).
+    fn beeps_start(&self, _beeps: &Beeps) {}
+    /// Stops them.
+    fn beeps_stop(&self) {}
+    /// Reads lines aloud with this voice ("" for the best) and speed (0.5 to 2), with a Stop reading notification.
+    fn speak(&self, _lines: &[String], _voice: &str, _speed: f32) {}
+    /// Stops reading aloud.
+    fn stop_speaking(&self) {}
+    /// Whether calendar reading is allowed.
+    fn calendar_allowed(&self) -> bool {
+        false
+    }
+    /// The events between two moments in every shown calendar (declined ones left out); empty when not allowed.
+    fn events(&self, _from: i64, _to: i64) -> Vec<CalEvent> {
+        Vec::new()
+    }
+    /// The next event (two weeks ahead: the next timed one, else the next all-day one).
+    fn next_event(&self) -> Option<CalEvent> {
+        None
+    }
+    /// Another Plenty app's shared list (Plenty Weather's today, Plenty To Do's due to-dos).
+    fn read_shared(&self, _address: &str) -> Option<Rows> {
+        None
+    }
+    /// Fetches an https address (small; for Open-Meteo).
+    fn fetch(&self, _url: &str) -> Result<Vec<u8>, String> {
+        Err("no network here".into())
+    }
+    /// Runs Clock's background job `job` soon, on a network.
+    fn run_job(&self, _job: &str) {}
+    /// Draws the home-screen widgets again and sets the tile's line.
+    fn widgets_changed(&self, _tile: &str) {}
+    /// Whether this build is a test build (reads the test builds of the other apps first).
+    fn debug_build(&self) -> bool {
+        false
     }
     /// A line in the phone's log: ids and counts only.
     fn log(&self, _line: &str) {}

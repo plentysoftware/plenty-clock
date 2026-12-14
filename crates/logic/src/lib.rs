@@ -22,12 +22,17 @@
 
 pub mod editor;
 pub mod events;
+pub mod extras;
 pub mod keep;
 pub mod pages;
 pub mod phone;
 pub mod plan;
+pub mod readout;
+pub mod ringing;
 pub mod tab;
+pub mod timers;
 pub mod warning;
+pub mod world;
 
 #[cfg(test)]
 pub mod fake;
