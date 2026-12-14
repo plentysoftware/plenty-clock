@@ -1,102 +1,133 @@
-# sizes: cancelled
+# sizes: success
 
-- commit: 12c2f74921733c77dbd97e9ada35561736478510
+- commit: 4b937ebc20db3062e315b8dea619cd1082e15b8f
 - ref: main
-- run: https://github.com/plentysoftware/plenty-clock/actions/runs/49292246637
-- time: 2026-12-14T13:02:41Z
+- run: https://github.com/plentysoftware/plenty-clock/actions/runs/49292339716
+- time: 2026-12-14T13:34:00Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
-Daemon will be stopped at the end of the build 
-Type-safe project accessors is an incubating feature.
+- small phone: prove you're awake (type): `074-small-phone-prove-you-re-awake-type.png`
+- small phone: prove you're awake (shake): `075-small-phone-prove-you-re-awake-shake.png`
+- small phone: nightstand: `076-small-phone-nightstand.png`
+- small phone: interval timer running: `077-small-phone-interval-timer-running.png`
+- small phone: stopwatch: `078-small-phone-stopwatch.png`
+- doubled saved timers: made one
+- morning read-out:
+  > Good afternoon.
+  > It's 1:19 p.m. on Monday, the 14th of December.
+  > Nothing in your calendar today.
+  > Your next alarm is tomorrow at 5:45 a.m., Up for work.
+  > Have a great day.
 
-> Configure project :app
-WARNING: The option setting 'android.enableJetifier=true' is deprecated.
-The current default is 'false'.
-It will be removed in version 10.0 of the Android Gradle plugin.
-Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+## small phone, large text, sideways
 
-> Configure project :plenty-apps:commons
-WARNING: The option setting 'android.enableJetifier=true' is deprecated.
-The current default is 'false'.
-It will be removed in version 10.0 of the Android Gradle plugin.
-Add android.sync.suppressAgpWarnings=UNSUPPORTED_PROJECT_OPTION_USE to the gradle.properties file to suppress this warning.
+- small phone, large text, sideways: alarms: `079-small-phone-large-text-sideways-alarms.png`
+- small phone, large text, sideways: world: `080-small-phone-large-text-sideways-world.png`
+- small phone, large text, sideways: timer: `081-small-phone-large-text-sideways-timer.png`
+- small phone, large text, sideways: stopwatch: `082-small-phone-large-text-sideways-stopwatch.png`
+- small phone, large text, sideways: new alarm, which kind: `083-small-phone-large-text-sideways-new-alarm-which-kind.png`
+- small phone, large text, sideways: new wake-up alarm: `084-small-phone-large-text-sideways-new-wake-up-alarm.png`
+- small phone, large text, sideways: new wake-up alarm (scrolled 1): `085-small-phone-large-text-sideways-new-wake-up-alarm-scrolled-1.png`
+- small phone, large text, sideways: new wake-up alarm (scrolled 2): `086-small-phone-large-text-sideways-new-wake-up-alarm-scrolled-2.png`
+- small phone, large text, sideways: new wake-up alarm (scrolled 3): `087-small-phone-large-text-sideways-new-wake-up-alarm-scrolled-3.png`
+- small phone, large text, sideways: new wake-up alarm (scrolled 4): `088-small-phone-large-text-sideways-new-wake-up-alarm-scrolled-4.png`
+- small phone, large text, sideways: alarm options: `089-small-phone-large-text-sideways-alarm-options.png`
+- small phone, large text, sideways: settings: `090-small-phone-large-text-sideways-settings.png`
+- small phone, large text, sideways: settings (scrolled 1): `091-small-phone-large-text-sideways-settings-scrolled-1.png`
+- small phone, large text, sideways: settings (scrolled 2): `092-small-phone-large-text-sideways-settings-scrolled-2.png`
+- small phone, large text, sideways: settings (scrolled 3): `093-small-phone-large-text-sideways-settings-scrolled-3.png`
+- small phone, large text, sideways: ringing (alarm): `094-small-phone-large-text-sideways-ringing-alarm.png`
+- small phone, large text, sideways: ringing (timer): `095-small-phone-large-text-sideways-ringing-timer.png`
 
-> Task :app:preBuild UP-TO-DATE
-> Task :plenty-apps:commons:preBuild UP-TO-DATE
-> Task :app:preFossDebugBuild UP-TO-DATE
-> Task :plenty-apps:commons:preDebugBuild UP-TO-DATE
-> Task :app:mergeFossDebugNativeDebugMetadata NO-SOURCE
-> Task :plenty-apps:commons:generateDebugResources
-> Task :app:dataBindingMergeDependencyArtifactsFossDebug
-> Task :app:generateFossDebugResources
-> Task :app:packageFossDebugResources
-> Task :app:generateFossDebugBuildConfig
-> Task :app:generateFossDebugAssets UP-TO-DATE
-> Task :app:javaPreCompileFossDebug
-> Task :plenty-apps:commons:packageDebugResources
-> Task :plenty-apps:commons:processDebugNavigationResources
-> Task :plenty-apps:commons:parseDebugLocalResources
-> Task :plenty-apps:commons:dataBindingMergeDependencyArtifactsDebug
-> Task :plenty-apps:commons:generateDebugRFile
-> Task :plenty-apps:commons:dataBindingGenBaseClassesDebug
-> Task :plenty-apps:commons:generateDebugAssets UP-TO-DATE
-> Task :plenty-apps:commons:javaPreCompileDebug
-> Task :plenty-apps:commons:mergeDebugAssets
-> Task :plenty-apps:commons:writeDebugAarMetadata
-> Task :plenty-apps:commons:extractDeepLinksDebug
-> Task :plenty-apps:commons:mapDebugSourceSetPaths
+## tablet
 
-> Task :plenty-apps:commons:processDebugManifest
-/home/runner/work/plenty-clock/plenty-clock/plenty-apps/commons/src/main/AndroidManifest.xml:67:5-69:31 Warning:
-	uses-permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION was tagged at AndroidManifest.xml:67 to remove other declarations but no other declaration present
-/home/runner/work/plenty-clock/plenty-clock/plenty-apps/commons/src/main/AndroidManifest.xml:72:5-74:31 Warning:
-	uses-permission#com.samsung.android.providers.context.permission.WRITE_USE_APP_FEATURE_SURVEY was tagged at AndroidManifest.xml:72 to remove other declarations but no other declaration present
-/home/runner/work/plenty-clock/plenty-clock/plenty-apps/commons/src/main/AndroidManifest.xml:115:9-118:57 Warning:
-	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:115 to replace other declarations but no other declaration present
+- tablet: alarms: `096-tablet-alarms.png`
+- tablet: world: `097-tablet-world.png`
+- tablet: timer: `098-tablet-timer.png`
+- tablet: stopwatch: `099-tablet-stopwatch.png`
+- tablet: new alarm, which kind: `100-tablet-new-alarm-which-kind.png`
+- tablet: new wake-up alarm: `101-tablet-new-wake-up-alarm.png`
+- tablet: new wake-up alarm (scrolled 1): `102-tablet-new-wake-up-alarm-scrolled-1.png`
+- tablet: new wake-up alarm (scrolled 2): `103-tablet-new-wake-up-alarm-scrolled-2.png`
+- tablet: new wake-up alarm (scrolled 3): `104-tablet-new-wake-up-alarm-scrolled-3.png`
+- tablet: new wake-up alarm (scrolled 4): `105-tablet-new-wake-up-alarm-scrolled-4.png`
+- tablet: alarm options: `106-tablet-alarm-options.png`
+- tablet: settings: `107-tablet-settings.png`
+- tablet: settings (scrolled 1): `108-tablet-settings-scrolled-1.png`
+- tablet: settings (scrolled 2): `109-tablet-settings-scrolled-2.png`
+- tablet: settings (scrolled 3): `110-tablet-settings-scrolled-3.png`
+- tablet: ringing (alarm): `111-tablet-ringing-alarm.png`
+- tablet: ringing (timer): `112-tablet-ringing-timer.png`
 
-> Task :app:generateFossDebugGlobalSynthetics
-> Task :plenty-apps:commons:mergeDebugJniLibFolders
-> Task :plenty-apps:commons:mergeDebugNativeLibs NO-SOURCE
-> Task :plenty-apps:commons:copyDebugJniLibsProjectOnly
-> Task :plenty-apps:commons:compileDebugLibraryResources
-> Task :app:processFossDebugNavigationResources
-> Task :app:parseFossDebugLocalResources
-> Task :app:mergeFossDebugAssets
-> Task :app:compressFossDebugAssets
-> Task :app:generateFossDebugRFile
-> Task :app:desugarFossDebugFileDependencies
-> Task :app:checkFossDebugDuplicateClasses
-> Task :app:mergeFossDebugResources
-> Task :app:checkFossDebugAarMetadata
-> Task :app:dataBindingGenBaseClassesFossDebug
-> Task :app:mapFossDebugSourceSetPaths
-> Task :app:compileFossDebugNavigationResources
-> Task :app:createFossDebugCompatibleScreenManifests
-> Task :app:extractDeepLinksFossDebug
+## tablet sideways, dark
 
-> Task :app:processFossDebugMainManifest
-/home/runner/work/plenty-clock/plenty-clock/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-/home/runner/work/plenty-clock/plenty-clock/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#com.samsung.android.providers.context.permission.WRITE_USE_APP_FEATURE_SURVEY was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
+- tablet sideways, dark: alarms: `113-tablet-sideways-dark-alarms.png`
+- tablet sideways, dark: world: `114-tablet-sideways-dark-world.png`
+- tablet sideways, dark: timer: `115-tablet-sideways-dark-timer.png`
+- tablet sideways, dark: stopwatch: `116-tablet-sideways-dark-stopwatch.png`
+- tablet sideways, dark: new alarm, which kind: `117-tablet-sideways-dark-new-alarm-which-kind.png`
+- tablet sideways, dark: new wake-up alarm: `118-tablet-sideways-dark-new-wake-up-alarm.png`
+- tablet sideways, dark: new wake-up alarm (scrolled 1): `119-tablet-sideways-dark-new-wake-up-alarm-scrolled-1.png`
+- tablet sideways, dark: new wake-up alarm (scrolled 2): `120-tablet-sideways-dark-new-wake-up-alarm-scrolled-2.png`
+- tablet sideways, dark: new wake-up alarm (scrolled 3): `121-tablet-sideways-dark-new-wake-up-alarm-scrolled-3.png`
+- tablet sideways, dark: new wake-up alarm (scrolled 4): `122-tablet-sideways-dark-new-wake-up-alarm-scrolled-4.png`
+- tablet sideways, dark: alarm options: `123-tablet-sideways-dark-alarm-options.png`
+- tablet sideways, dark: settings: `124-tablet-sideways-dark-settings.png`
+- tablet sideways, dark: settings (scrolled 1): `125-tablet-sideways-dark-settings-scrolled-1.png`
+- tablet sideways, dark: settings (scrolled 2): `126-tablet-sideways-dark-settings-scrolled-2.png`
+- tablet sideways, dark: settings (scrolled 3): `127-tablet-sideways-dark-settings-scrolled-3.png`
+- tablet sideways, dark: ringing (alarm): `128-tablet-sideways-dark-ringing-alarm.png`
+- tablet sideways, dark: ringing (timer): `129-tablet-sideways-dark-ringing-timer.png`
 
-> Task :app:processFossDebugManifest
-> Task :app:mergeFossDebugJniLibFolders
-> Task :app:processFossDebugManifestForPackage
-> Task :app:mergeFossDebugNativeLibs
+### tablet sideways, dark: extras
 
-> Task :app:stripFossDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
+- tablet sideways, dark: prove you're awake (type): `130-tablet-sideways-dark-prove-you-re-awake-type.png`
+- tablet sideways, dark: prove you're awake (shake): `131-tablet-sideways-dark-prove-you-re-awake-shake.png`
+- tablet sideways, dark: nightstand: `132-tablet-sideways-dark-nightstand.png`
+- tablet sideways, dark: interval timer running: `133-tablet-sideways-dark-interval-timer-running.png`
+- tablet sideways, dark: stopwatch: `134-tablet-sideways-dark-stopwatch.png`
+- doubled saved timers: made one
+- morning read-out:
+  > Good afternoon.
+  > It's 1:27 p.m. on Monday, the 14th of December.
+  > Nothing in your calendar today.
+  > Your next alarm is tomorrow at 5:45 a.m., Up for work.
+  > Have a great day.
 
-> Task :app:processFossDebugResources
-> Task :app:validateSigningFossDebug
-> Task :app:writeFossDebugAppMetadata
-> Task :app:writeFossDebugSigningConfigVersions
-> Task :app:mergeExtDexFossDebug
-> Task :plenty-apps:commons:kspDebugKotlin
+## phone, dark without true black
+
+- phone, dark without true black: alarms: `135-phone-dark-without-true-black-alarms.png`
+- phone, dark without true black: world: `136-phone-dark-without-true-black-world.png`
+- phone, dark without true black: timer: `137-phone-dark-without-true-black-timer.png`
+- phone, dark without true black: stopwatch: `138-phone-dark-without-true-black-stopwatch.png`
+- phone, dark without true black: new alarm, which kind: `139-phone-dark-without-true-black-new-alarm-which-kind.png`
+- phone, dark without true black: new wake-up alarm: `140-phone-dark-without-true-black-new-wake-up-alarm.png`
+- phone, dark without true black: new wake-up alarm (scrolled 1): `141-phone-dark-without-true-black-new-wake-up-alarm-scrolled-1.png`
+- phone, dark without true black: new wake-up alarm (scrolled 2): `142-phone-dark-without-true-black-new-wake-up-alarm-scrolled-2.png`
+- phone, dark without true black: new wake-up alarm (scrolled 3): `143-phone-dark-without-true-black-new-wake-up-alarm-scrolled-3.png`
+- phone, dark without true black: new wake-up alarm (scrolled 4): `144-phone-dark-without-true-black-new-wake-up-alarm-scrolled-4.png`
+- phone, dark without true black: alarm options: `145-phone-dark-without-true-black-alarm-options.png`
+- phone, dark without true black: settings: `146-phone-dark-without-true-black-settings.png`
+- phone, dark without true black: settings (scrolled 1): `147-phone-dark-without-true-black-settings-scrolled-1.png`
+- phone, dark without true black: settings (scrolled 2): `148-phone-dark-without-true-black-settings-scrolled-2.png`
+- phone, dark without true black: settings (scrolled 3): `149-phone-dark-without-true-black-settings-scrolled-3.png`
+- phone, dark without true black: ringing (alarm): `150-phone-dark-without-true-black-ringing-alarm.png`
+- phone, dark without true black: ringing (timer): `151-phone-dark-without-true-black-ringing-timer.png`
+
+## restart, still locked
+
+- alarm set for 13:33
+- restarted, not unlocked
+- restart, still locked: after the restart (locked): `152-restart-still-locked-after-the-restart-locked.png`
+- restart, still locked: the alarm ringing: `153-restart-still-locked-the-alarm-ringing.png`
+- Stop stopped it
+- restart, still locked: after Stop: `154-restart-still-locked-after-stop.png`
+- unlocked with the PIN
+- after unlocking: the one-off alarm is off, as it rang
+- restart, still locked: Alarms after unlocking: `155-restart-still-locked-alarms-after-unlocking.png`
+3 problems
 ```
