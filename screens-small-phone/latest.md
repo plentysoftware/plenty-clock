@@ -1,9 +1,9 @@
 # screens-small-phone: success
 
-- commit: 6282b65aa01e046c364c20634ea210c0e475a1dc
+- commit: 94a27af8797f9c477adeb88d70071216d137f65c
 - ref: main
-- run: https://github.com/plentysoftware/plenty-clock/actions/runs/49176057809
-- time: 2026-12-14T00:52:17Z
+- run: https://github.com/plentysoftware/plenty-clock/actions/runs/49281432790
+- time: 2026-12-14T12:28:26Z
 
 ## Errors
 ```
@@ -40,7 +40,7 @@ w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/pl
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797203946105.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797249709483.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-clock/plenty-clock/build/reports/problems/problems-report.html
 
@@ -50,7 +50,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 2s
+BUILD SUCCESSFUL in 1m 58s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: small-phone, 720x1280, text 1x
