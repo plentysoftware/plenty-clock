@@ -437,6 +437,8 @@ export component ClockWindow inherits PlentyWindow {
     in property <string> text-label;
     in property <string> text-hint;
     in-out property <string> text-text;
+    // the text dialog hides what's typed (a token)
+    in property <bool> text-hidden;
     callback text-done(string);
     // the time picker
     in property <string> tp-title;
@@ -1010,7 +1012,7 @@ export component ClockWindow inherits PlentyWindow {
     if root.dialog == 22: Dialog {
         title: root.text-title;
         main-label: root.w-use;
-        TextBox { label: root.text-label; hint: root.text-hint; text <=> root.text-text; }
+        TextBox { label: root.text-label; hint: root.text-hint; text <=> root.text-text; input-type: root.text-hidden ? InputType.password : InputType.text; }
         main => { root.dialog = 0; root.text-done(root.text-text); }
         cancel => { root.dialog = 0; }
     }

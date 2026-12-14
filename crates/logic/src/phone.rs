@@ -95,6 +95,8 @@ pub trait Phone {
     fn cancel_note(&self, _id: i32) {}
     /// Stops whatever is ringing.
     fn stop_ringing(&self) {}
+    /// Turns the alarm volume one step up or down, with Android's volume bar (Volume buttons: Change the volume).
+    fn step_alarm_volume(&self, _up: bool) {}
     /// Whether Clock may show notifications at all.
     fn notifications_allowed(&self) -> bool {
         true
@@ -170,6 +172,8 @@ pub trait Phone {
     fn run_soon(&self, _job: &str, _seconds: i64) {}
     /// Runs Clock's background job `job` soon, on a network.
     fn run_job(&self, _job: &str) {}
+    /// Something Clock keeps changed here: Sync with another device and through a folder try a short round soon.
+    fn other_sync_soon(&self) {}
     /// Draws the home-screen widgets again and sets the tile's line.
     fn widgets_changed(&self, _tile: &str) {}
     /// Whether this build is a test build (reads the test builds of the other apps first).

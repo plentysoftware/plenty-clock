@@ -25,6 +25,7 @@ pub mod events;
 pub mod extras;
 pub mod ha;
 pub mod keep;
+pub mod othersync;
 pub mod pages;
 pub mod phone;
 pub mod plan;

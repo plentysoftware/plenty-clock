@@ -72,7 +72,7 @@ pub(crate) struct P3 {
     /// Home Assistant's things to choose from.
     ha_entities: Vec<(String, String)>,
     /// What the Send once dialog's "another way" shares.
-    share_words: Option<(String, String)>,
+    pub(crate) share_words: Option<(String, String)>,
 }
 
 /// The state and the phone, for work that finishes later on the screen's thread.
@@ -83,7 +83,7 @@ thread_local! {
 }
 
 /// Runs `f` on the screen's thread with the window, the state and the phone (after background work).
-fn later(
+pub(crate) fn later(
     w: slint::Weak<ClockWindow>,
     f: impl FnOnce(&ClockWindow, &Rc<RefCell<St>>, &dyn AppPhone) + Send + 'static,
 ) {
@@ -112,8 +112,8 @@ pub(crate) fn soon(
 }
 
 /// A phone that only reads and writes Clock's device files (for the sync's background thread).
-struct DeviceOnly {
-    dir: Option<PathBuf>,
+pub(crate) struct DeviceOnly {
+    pub(crate) dir: Option<PathBuf>,
 }
 
 impl Phone for DeviceOnly {
@@ -155,6 +155,10 @@ pub(crate) fn start(win: &ClockWindow, st: &Rc<RefCell<St>>, phone: Rc<dyn AppPh
     {
         phone.run_every(BACKUP_JOB, 24 * 60);
     }
+    // Sync with another device and through a folder: the next round at the next whole interval
+    if let (Some(keep), Some(store)) = (phone.sync_keep(), s.clock.store()) {
+        crate::othersync::schedule(phone.as_ref(), &keep, sync::minutes(&store));
+    }
     words(win);
     drop(s);
     wire(win, st, phone);
@@ -190,15 +194,6 @@ pub(crate) fn page(st: &St, phone: &dyn AppPhone, id: &str) -> Option<Page> {
     match id {
         ids::CONNECT => Some(connect_page(st, phone)),
         ids::BACKUPS => Some(backups_page(st, phone)),
-        ids::OTHER_SYNC => Some(settings::make::page(
-            id,
-            &w("plenty_other_sync"),
-            word("plenty_core_other_sync_desc"),
-            vec![settings::make::section(
-                None,
-                vec![settings::make::note(&w("clk_other_sync_later"))],
-            )],
-        )),
         clock_logic::pages::ids::HA => Some(clock_logic::pages::home_assistant(
             &st.clock,
             phone.ha_token().is_some(),
@@ -266,7 +261,7 @@ fn backup_keep(st: &St) -> usize {
 }
 
 /// A picked folder's name, from its address (`…/tree/primary%3ADocuments%2FBackups` is "Backups").
-fn folder_name(tree: &str) -> String {
+pub(crate) fn folder_name(tree: &str) -> String {
     let id = tree.rsplit('/').next().unwrap_or(tree);
     let id = id
         .replace("%3A", ":")
@@ -1285,13 +1280,21 @@ fn take_shared(win: &ClockWindow, st: &Rc<RefCell<St>>, phone: &dyn AppPhone, te
     show_tab(win, &mut s, phone);
 }
 
-fn ask_password(win: &ClockWindow, st: &Rc<RefCell<St>>, purpose: &str) {
+pub(crate) fn ask_password(win: &ClockWindow, st: &Rc<RefCell<St>>, purpose: &str) {
     st.borrow_mut().p3.pw_for = Some(purpose.to_string());
     let g = win.global::<P3G>();
     g.set_pw_pass("".into());
     g.set_pw_again("".into());
     g.set_pw_pass_problem("".into());
     g.set_pw_again_problem("".into());
+    if purpose == "folder_pw" {
+        g.set_pw_title(w("plenty_sync_password_title").into());
+        g.set_pw_body(w("plenty_sync_password_body").into());
+        g.set_pw_cancel(w("cancel").into());
+        g.set_pw_main(w("plenty_sync_password_set").into());
+        win.set_dialog(31);
+        return;
+    }
     if purpose == "backup" {
         g.set_pw_title(word("plenty_backup_password").into());
         g.set_pw_body(word("plenty_backup_password_info").into());
@@ -1344,6 +1347,7 @@ fn pw_done(win: &ClockWindow, st: &Rc<RefCell<St>>, phone: &dyn AppPhone) {
             }
             show_settings(win, &st.borrow(), phone);
         }
+        "folder_pw" => crate::othersync::folder_password(win, &st.borrow(), phone, &pass),
         "export" => {
             let parts = st.borrow().p3.export_parts.clone();
             export(win, st, phone, &parts, Some(&pass), false);
@@ -1481,7 +1485,7 @@ fn move_scan(win: &ClockWindow, phone: &dyn AppPhone) {
     );
 }
 
-fn show_code(win: &ClockWindow, title: &str, text: &str, label: &str, line: &str) {
+pub(crate) fn show_code(win: &ClockWindow, title: &str, text: &str, label: &str, line: &str) {
     let g = win.global::<P3G>();
     g.set_so_title(title.into());
     match plenty_ui::qr::rgba(text, 6) {
@@ -1907,9 +1911,11 @@ fn wire(win: &ClockWindow, st: &Rc<RefCell<St>>, phone: Rc<dyn AppPhone>) {
         if let Some((title, words)) = words {
             phone.share_text(&title, &words);
         }
+        crate::othersync::code_closed();
         win.set_dialog(0);
     });
     g_on!(on_so_closed, |_win, st, _phone| {
+        crate::othersync::code_closed();
         st.borrow_mut().p3.share_words = None;
     });
 }

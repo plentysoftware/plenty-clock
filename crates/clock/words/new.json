@@ -127,7 +127,6 @@
     "clk_stored_cities#other": "%d world clocks",
     "clk_stored_bin#one": "1 thing in the recycle bin",
     "clk_stored_bin#other": "%d things in the recycle bin",
-    "clk_other_sync_later": "Sync with another device and Sync through a folder come in the next update of Plenty Clock. Until then, Plenty Connect keeps your phones the same.",
     "clk_connect_locked": "Plenty Connect details only ever go in a file locked with a password.",
     "clk_getting_things": "Getting your things from %s…",
     "clk_disconnected": "Clock has stopped syncing. What's on this phone stays on this phone.",
