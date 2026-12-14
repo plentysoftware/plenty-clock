@@ -137,6 +137,9 @@ impl Phone for Fake {
         self.plans.borrow_mut().push(rings.to_vec());
         Ok(())
     }
+    fn run_soon(&self, job: &str, seconds: i64) {
+        self.jobs.borrow_mut().push(format!("{job} in {seconds}"));
+    }
     fn device_dir(&self) -> Option<std::path::PathBuf> {
         self.device.clone()
     }

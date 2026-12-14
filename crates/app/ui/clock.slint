@@ -5,8 +5,10 @@ import { PlentyTheme, PlentyWindow, ColourPicker, LockScreen, SwitchRow, SelectB
 import { ScrollView } from "std-widgets.slint";
 import { WorldTab, TimerTab, StopwatchTab, RingScreen, AwakeScreen, Nightstand, CityPicker, CityItem, TimerItem, LapItem, SavedItem } from "phase2.slint";
 import { WorldG, TimerG, WatchG, RingG, AwakeG, NightG, PlacesG } from "phase2-globals.slint";
+import { P3G, PickItem, JoinPage, PickDialog, PasswordDialog, OpenLockedDialog, SendOnce } from "phase3.slint";
 export { PlentyTheme, SettingsSectionData, SettingsRowData, Point, BinItem, PinnedItem, DayData, MenuItem, Tab }
 export { WorldG, TimerG, WatchG, RingG, AwakeG, NightG, PlacesG, CityItem, TimerItem, LapItem, SavedItem }
+export { P3G, PickItem }
 
 // A line on the Alarms tab: kind 0 a group's label (with its switch when `switch`), 1 an alarm's card.
 export struct AlarmLine {
@@ -265,6 +267,7 @@ export component ClockWindow inherits PlentyWindow {
         // Back does nothing while it rings or asks: Snooze, Stop or I'm awake
         else if (root.screen == 10 || root.screen == 11) { }
         else if (root.screen == 13) { root.screen = 0; }
+        else if (root.screen == 14) { P3G.j-back(); }
         else { root.screen = 0; }
     }
     in-out property <int> screen: 2; // 0 the tabs, 1 settings, 2 first open, 3 the alarm editor, 5 the bin, 9 blocked for privacy, 10 ringing, 11 are you awake?, 12 the nightstand, 13 adding a city
@@ -394,6 +397,9 @@ export component ClockWindow inherits PlentyWindow {
     in property <string> fo-second;
     in property <string> fo-third;
     in property <string> fo-link;
+    in property <string> fo-tagline;
+    in property <string> fo-card-title;
+    in property <[string]> fo-card-lines;
     callback fo-start();
     callback fo-backup();
     callback fo-join();
@@ -915,6 +921,9 @@ export component ClockWindow inherits PlentyWindow {
         second: root.fo-second;
         third: root.fo-third;
         link: root.fo-link;
+        tagline: root.fo-tagline;
+        card-title: root.fo-card-title;
+        card-lines: root.fo-card-lines;
         steps: 1;
         main-pressed => { root.fo-start(); }
         second-pressed => { root.fo-backup(); }
@@ -981,6 +990,13 @@ export component ClockWindow inherits PlentyWindow {
         picked(i) => { root.menu-picked(i); }
         closed => { root.menu = 0; }
     }
+
+    if root.screen == 14: JoinPage { }
+
+    if root.dialog == 30: PickDialog { closed => { root.dialog = 0; } }
+    if root.dialog == 31: PasswordDialog { closed => { root.dialog = 0; } }
+    if root.dialog == 32: OpenLockedDialog { closed => { root.dialog = 0; } }
+    if root.dialog == 33: SendOnce { closed => { root.dialog = 0; } }
 
     if root.dialog == 1: Dialog {
         title: root.choice-title;

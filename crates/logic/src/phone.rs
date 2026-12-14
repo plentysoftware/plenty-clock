@@ -166,6 +166,8 @@ pub trait Phone {
     fn fetch(&self, _url: &str) -> Result<Vec<u8>, String> {
         Err("no network here".into())
     }
+    /// Runs Clock's background job `job` in `seconds`, on a network (replacing one of the same name not yet run).
+    fn run_soon(&self, _job: &str, _seconds: i64) {}
     /// Runs Clock's background job `job` soon, on a network.
     fn run_job(&self, _job: &str) {}
     /// Draws the home-screen widgets again and sets the tile's line.
