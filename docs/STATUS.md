@@ -2,7 +2,7 @@
 
 ## Version
 
-Released: 0.20.4 (beta), Kotlin. Ready, not released: **0.21.0** (`VERSION_CODE` 14), rewritten in Rust, branch `rust` (phases 1 to 4 built, 14 Dec). Release note, README and `docs/REWRITE.md` (all ticked or explained) are done. Plenty Core: branch `core-0120-clock4` (1c20ca1, from `core-0120-clock3`; not merged).
+**0.21.0 (beta), released 15 Dec 2026** (`VERSION_CODE` 14, tag `v0.21.0` at f19e7d7): rewritten in Rust on Plenty Core 0.12.0 (released), `main` = `rust`. 0.20.4 (Kotlin) is the fallback release. Workflows cache Rust builds. Still Kotlin-era: the Screens and Household workflows (to move to the Rust app).
 
 - Engine (`crates/clock`), app logic (`crates/logic`, tested on the computer through a fake phone), Slint app (`crates/app`), `android/` (manifest, stubs). Every screen and feature of 0.20.4; the takeover of 0.20.4's data inside `Clock::open`.
 - Phase 4: Sync with another device and Sync through a folder on Core's new runner (`plenty_sync::phone::{runner, keep}`); the week starts where the phone's calendar says (Australia: Monday); the Home Assistant token hidden as it's typed; volume keys on the app's own ringing screen (the shell's `PlentyActivity`); the alarm volume's Fix it opens Android's Sound settings.
