@@ -230,212 +230,163 @@ Settings > Alarms > About Snooze limit
 
 - Settings > Alarms > About Snooze limit: opened a dialog
 
-- Settings > Alarms > Shorter each time: opened another app (com.google.android.apps.nexuslauncher)
+- Settings > Alarms > Shorter each time: changed something on the page
 
-![Settings > Alarms > Ringing](shots/048-settings-alarms-ringing.png)  
-Settings > Alarms > Ringing
+![Settings > Alarms > Shorter each time (changed)](shots/048-settings-alarms-shorter-each-time-changed.png)  
+Settings > Alarms > Shorter each time (changed)
 
-- Settings > Alarms > Ringing: opened a new screen
+![Settings > Alarms > About Shorter each time](shots/049-settings-alarms-about-shorter-each-time.png)  
+Settings > Alarms > About Shorter each time
 
-![Settings > Alarms > Waking up](shots/049-settings-alarms-waking-up.png)  
-Settings > Alarms > Waking up
+- Settings > Alarms > About Shorter each time: opened a dialog
 
-- Settings > Alarms > Waking up: opened a new screen
+![Settings > Alarms > Holidays calendar, None](shots/050-settings-alarms-holidays-calendar-none.png)  
+Settings > Alarms > Holidays calendar, None
 
-![Settings > Alarms > Timer and stopwatch](shots/050-settings-alarms-timer-and-stopwatch.png)  
-Settings > Alarms > Timer and stopwatch
+- Settings > Alarms > Holidays calendar, None: opened a dialog
 
-- Settings > Alarms > Timer and stopwatch: opened a new screen
+![Settings > Alarms > About Holidays calendar](shots/051-settings-alarms-about-holidays-calendar.png)  
+Settings > Alarms > About Holidays calendar
 
-![Settings > Alarms > World](shots/051-settings-alarms-world.png)  
-Settings > Alarms > World
+- Settings > Alarms > About Holidays calendar: opened a dialog
 
-- Settings > Alarms > World: opened a new screen
+![Settings > Alarms > Paused, Not paused](shots/052-settings-alarms-paused-not-paused.png)  
+Settings > Alarms > Paused, Not paused
 
-![Settings > Alarms > Nightstand](shots/052-settings-alarms-nightstand.png)  
-Settings > Alarms > Nightstand
-
-- Settings > Alarms > Nightstand: opened a new screen
-
-![Settings > Alarms > Home Assistant](shots/053-settings-alarms-home-assistant.png)  
-Settings > Alarms > Home Assistant
-
-- Settings > Alarms > Home Assistant: opened a new screen
-
-![Settings > Alarms > Notifications](shots/054-settings-alarms-notifications.png)  
-Settings > Alarms > Notifications
-
-- Settings > Alarms > Notifications: opened a new screen
-
-![Settings > Alarms > Permissions](shots/055-settings-alarms-permissions.png)  
-Settings > Alarms > Permissions
-
-- Settings > Alarms > Permissions: opened a new screen
-
-![Settings > Alarms > Make it yours](shots/056-settings-alarms-make-it-yours.png)  
-Settings > Alarms > Make it yours
-
-- Settings > Alarms > Make it yours: opened a new screen
-
-![Settings > Alarms > Accessibility](shots/057-settings-alarms-accessibility.png)  
-Settings > Alarms > Accessibility
-
-- Settings > Alarms > Accessibility: opened a new screen
-
-![Settings > Alarms > Language and region](shots/058-settings-alarms-language-and-region.png)  
-Settings > Alarms > Language and region
-
-- Settings > Alarms > Language and region: opened a new screen
-
-![Settings > Alarms > Format](shots/059-settings-alarms-format.png)  
-Settings > Alarms > Format
-
-- Settings > Alarms > Format: opened a new screen
-
-![Settings > Alarms > Privacy and security](shots/060-settings-alarms-privacy-and-security.png)  
-Settings > Alarms > Privacy and security
-
-- Settings > Alarms > Privacy and security: opened a new screen
-
-- Settings > Alarms > Help: opened another app (com.android.chrome)
-
-![Settings > Alarms > About](shots/061-settings-alarms-about.png)  
-Settings > Alarms > About
-
-- Settings > Alarms > About: opened a new screen
+- Settings > Alarms > Paused, Not paused: opened a new screen
 
 
 ## dark (true black)
 
 
-![dark (true black): first open 1](shots/062-dark-true-black-first-open-1.png)  
+![dark (true black): first open 1](shots/053-dark-true-black-first-open-1.png)  
 dark (true black): first open 1
 
-![dark (true black): first open 2](shots/063-dark-true-black-first-open-2.png)  
+![dark (true black): first open 2](shots/054-dark-true-black-first-open-2.png)  
 dark (true black): first open 2
 
-![dark (true black): first open 3](shots/064-dark-true-black-first-open-3.png)  
+![dark (true black): first open 3](shots/055-dark-true-black-first-open-3.png)  
 dark (true black): first open 3
 
-![dark (true black): first open 4](shots/065-dark-true-black-first-open-4.png)  
+![dark (true black): first open 4](shots/056-dark-true-black-first-open-4.png)  
 dark (true black): first open 4
 
-![dark (true black): main screen](shots/066-dark-true-black-main-screen.png)  
+![dark (true black): main screen](shots/057-dark-true-black-main-screen.png)  
 dark (true black): main screen
 
-![dark (true black): tab Alarms, tab 1 of 4](shots/067-dark-true-black-tab-alarms-tab-1-of-4.png)  
+![dark (true black): tab Alarms, tab 1 of 4](shots/058-dark-true-black-tab-alarms-tab-1-of-4.png)  
 dark (true black): tab Alarms, tab 1 of 4
 
-![dark (true black): tab World, tab 2 of 4](shots/068-dark-true-black-tab-world-tab-2-of-4.png)  
+![dark (true black): tab World, tab 2 of 4](shots/059-dark-true-black-tab-world-tab-2-of-4.png)  
 dark (true black): tab World, tab 2 of 4
 
-![dark (true black): tab Timer, tab 3 of 4](shots/069-dark-true-black-tab-timer-tab-3-of-4.png)  
+![dark (true black): tab Timer, tab 3 of 4](shots/060-dark-true-black-tab-timer-tab-3-of-4.png)  
 dark (true black): tab Timer, tab 3 of 4
 
-![dark (true black): tab Stopwatch, tab 4 of 4](shots/070-dark-true-black-tab-stopwatch-tab-4-of-4.png)  
+![dark (true black): tab Stopwatch, tab 4 of 4](shots/061-dark-true-black-tab-stopwatch-tab-4-of-4.png)  
 dark (true black): tab Stopwatch, tab 4 of 4
 
-![dark (true black): settings](shots/071-dark-true-black-settings.png)  
+![dark (true black): settings](shots/062-dark-true-black-settings.png)  
 dark (true black): settings
 
-![Settings > Plenty Connect](shots/072-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/063-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen
 
-![Settings > Other ways to sync](shots/073-settings-other-ways-to-sync.png)  
+![Settings > Other ways to sync](shots/064-settings-other-ways-to-sync.png)  
 Settings > Other ways to sync
 
 - Settings > Other ways to sync: opened a new screen
 
-![Settings > Your data](shots/074-settings-your-data.png)  
+![Settings > Your data](shots/065-settings-your-data.png)  
 Settings > Your data
 
 - Settings > Your data: opened a new screen
 
-![Settings > Backups](shots/075-settings-backups.png)  
+![Settings > Backups](shots/066-settings-backups.png)  
 Settings > Backups
 
 - Settings > Backups: opened a new screen
 
-![Settings > Recycle bin](shots/076-settings-recycle-bin.png)  
+![Settings > Recycle bin](shots/067-settings-recycle-bin.png)  
 Settings > Recycle bin
 
 - Settings > Recycle bin: opened a new screen
 
-![Settings > Alarms](shots/077-settings-alarms.png)  
+![Settings > Alarms](shots/068-settings-alarms.png)  
 Settings > Alarms
 
 - Settings > Alarms: opened a new screen
 
-![Settings > Ringing](shots/078-settings-ringing.png)  
+![Settings > Ringing](shots/069-settings-ringing.png)  
 Settings > Ringing
 
 - Settings > Ringing: opened a new screen
 
-![Settings > Waking up](shots/079-settings-waking-up.png)  
+![Settings > Waking up](shots/070-settings-waking-up.png)  
 Settings > Waking up
 
 - Settings > Waking up: opened a new screen
 
-![Settings > Timer and stopwatch](shots/080-settings-timer-and-stopwatch.png)  
+![Settings > Timer and stopwatch](shots/071-settings-timer-and-stopwatch.png)  
 Settings > Timer and stopwatch
 
 - Settings > Timer and stopwatch: opened a new screen
 
-![Settings > World](shots/081-settings-world.png)  
+![Settings > World](shots/072-settings-world.png)  
 Settings > World
 
 - Settings > World: opened a new screen
 
-![Settings > Nightstand](shots/082-settings-nightstand.png)  
+![Settings > Nightstand](shots/073-settings-nightstand.png)  
 Settings > Nightstand
 
 - Settings > Nightstand: opened a new screen
 
-![Settings > Home Assistant](shots/083-settings-home-assistant.png)  
+![Settings > Home Assistant](shots/074-settings-home-assistant.png)  
 Settings > Home Assistant
 
 - Settings > Home Assistant: opened a new screen
 
-![Settings > Notifications](shots/084-settings-notifications.png)  
+![Settings > Notifications](shots/075-settings-notifications.png)  
 Settings > Notifications
 
 - Settings > Notifications: opened a new screen
 
-![Settings > Permissions](shots/085-settings-permissions.png)  
+![Settings > Permissions](shots/076-settings-permissions.png)  
 Settings > Permissions
 
 - Settings > Permissions: opened a new screen
 
-![Settings > Make it yours](shots/086-settings-make-it-yours.png)  
+![Settings > Make it yours](shots/077-settings-make-it-yours.png)  
 Settings > Make it yours
 
 - Settings > Make it yours: opened a new screen
 
-![Settings > Accessibility](shots/087-settings-accessibility.png)  
+![Settings > Accessibility](shots/078-settings-accessibility.png)  
 Settings > Accessibility
 
 - Settings > Accessibility: opened a new screen
 
-![Settings > Language and region](shots/088-settings-language-and-region.png)  
+![Settings > Language and region](shots/079-settings-language-and-region.png)  
 Settings > Language and region
 
 - Settings > Language and region: opened a new screen
 
-![Settings > Format](shots/089-settings-format.png)  
+![Settings > Format](shots/080-settings-format.png)  
 Settings > Format
 
 - Settings > Format: opened a new screen
 
-![Settings > Privacy and security](shots/090-settings-privacy-and-security.png)  
+![Settings > Privacy and security](shots/081-settings-privacy-and-security.png)  
 Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen
 
 - Settings > Help: opened another app (com.android.chrome)
 
-![Settings > About](shots/091-settings-about.png)  
+![Settings > About](shots/082-settings-about.png)  
 Settings > About
 
 - Settings > About: opened a new screen
@@ -444,5 +395,5 @@ Settings > About
 ## The icon on the home screen
 
 
-![app drawer](shots/092-app-drawer.png)  
+![app drawer](shots/083-app-drawer.png)  
 app drawer
