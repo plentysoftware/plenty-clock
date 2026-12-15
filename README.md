@@ -414,15 +414,23 @@ Still stuck? [Open an issue](https://github.com/plentysoftware/plenty-clock/issu
 
 ## Build
 
+Plenty Clock is written in Rust on [Plenty Core](https://github.com/plentysoftware/plenty-core) (its screens in
+[Slint](https://slint.dev)). GitHub Actions builds every APK (`.github/workflows/build.yml`); to build one yourself:
+
 ```
 git clone --recurse-submodules https://github.com/plentysoftware/plenty-clock
 cd plenty-clock
-./gradlew :app:assembleFossDebug
+cargo test --workspace
+(cd crates/app && cargo ndk --platform 26 -t arm64-v8a -o jniLibs build --release)
+./gradlew -p android assembleDebug
 ```
 
 ## Credits
 
-Built on [Fossify Commons](https://github.com/FossifyOrg/Commons) (GPL-3.0). Thank you to the Fossify team and everyone who worked on Simple Mobile Tools before them.
+| Also uses | Licence |
+|---|---|
+| [Plenty Core](https://github.com/plentysoftware/plenty-core) | GPL-3.0 |
+| [Slint](https://slint.dev/) | GPL-3.0 |
 
 And the libraries in every Plenty app (Android Jetpack, Material Components, Glide, ZXing and more): [every one, with its licence](https://plentysoftware.org/apps/credits/).
 
