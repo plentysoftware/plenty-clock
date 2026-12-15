@@ -1,9 +1,9 @@
 # household-release: success
 
-- commit: 4b937ebc20db3062e315b8dea619cd1082e15b8f
+- commit: c27c8e5addf1ce03bca91d352cd7a98d11ddf5a4
 - ref: main
-- run: https://github.com/plentysoftware/plenty-clock/actions/runs/49292340248
-- time: 2026-12-14T13:33:27Z
+- run: https://github.com/plentysoftware/plenty-clock/actions/runs/49510184610
+- time: 2026-12-15T10:33:34Z
 
 ## Errors
 ```
@@ -26,7 +26,7 @@ w: file:///home/runner/work/plenty-clock/plenty-clock/.household/plenty-connect/
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797253536689.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797329083607.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-clock/plenty-clock/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -36,7 +36,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 36s
+BUILD SUCCESSFUL in 3m 9s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
@@ -81,7 +81,7 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 - Settings > Your data > Move to a new phone > About Send to a phone nearby: opened a dialog
 - Settings > Your data > Move to a new phone > From a file: opened another app (com.google.android.documentsui)
 - Settings > Your data > Move to a new phone > About From a file: opened a dialog
-- Settings > Your data > Move to a new phone > Scan another phone's code: opened another app (com.google.android.apps.nexuslauncher)
+- Settings > Your data > Move to a new phone > Scan another phone's code: opened a dialog
 - Settings > Your data > Move to a new phone > About Scan another phone's code: opened a dialog
 - Settings > Your data > About Move to a new phone: opened a dialog
 - Settings > Your data > What's stored: opened a dialog
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:PhX2apka5kclBLCG9pMFHn1zfP12pn3dX2vdS7InLPONDiVN2g", "dev_iEfE92R2.", "removed", null], ["s1:yU-hP21DnA02RF07wC2H06_wo_d07Yhf8sWqDD23-1P2NDKnmYI", "dev_l0mDRHWT.", "on", null], ["s1:vl8b0qWOJKIyoR1VwAcxP8Sc3jWTXKlw3uAf2fyrQQKW8A62gqoOvivnhKjmfquE5Ju5cGDX", "dev_DZQVTwzi.", "on", null]], "records": {"alarms": {"(other)": 5, "dev_DZQVTwzi.": 1, "dev_l0mDRHWT.": 1}}}
-- uninstalled and installed again: {"devices": [["s1:PhX2apka5kclBLCG9pMFHn1zfP12pn3dX2vdS7InLPONDiVN2g", "dev_iEfE92R2.", "removed", null], ["s1:yU-hP21DnA02RF07wC2H06_wo_d07Yhf8sWqDD23-1P2NDKnmYI", "dev_l0mDRHWT.", "on", null], ["s1:vl8b0qWOJKIyoR1VwAcxP8Sc3jWTXKlw3uAf2fyrQQKW8A62gqoOvivnhKjmfquE5Ju5cGDX", "dev_DZQVTwzi.", "removed", "dev_2dEgtZ5kACVF"], ["s1:vl8b0qWOJKIyoR1VwAcxP8Sc3jWTXKlw3uAf2fyrQQKW8A62gqoOvivnhKjmfquE5Ju5cGDX", "dev_2dEgtZ5k.", "on", null]], "records": {"alarms": {"(other)": 5, "dev_2dEgtZ5k.": 1, "dev_l0mDRHWT.": 1}}}
-- left and joined again: {"devices": [["s1:PhX2apka5kclBLCG9pMFHn1zfP12pn3dX2vdS7InLPONDiVN2g", "dev_iEfE92R2.", "removed", null], ["s1:yU-hP21DnA02RF07wC2H06_wo_d07Yhf8sWqDD23-1P2NDKnmYI", "dev_l0mDRHWT.", "on", null], ["s1:vl8b0qWOJKIyoR1VwAcxP8Sc3jWTXKlw3uAf2fyrQQKW8A62gqoOvivnhKjmfquE5Ju5cGDX", "dev_DZQVTwzi.", "removed", "dev_2dEgtZ5kACVF"], ["s1:vl8b0qWOJKIyoR1VwAcxP8Sc3jWTXKlw3uAf2fyrQQKW8A62gqoOvivnhKjmfquE5Ju5cGDX", "dev_2dEgtZ5k.", "on", null]], "records": {"alarms": {"(other)": 5, "dev_2dEgtZ5k.": 1, "dev_l0mDRHWT.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:aVA9oXMOn8yfhj5aHsxX_0h-gXu4SOf3LnNsT3vjXHKJCJiu0w", "dev_ykx8KeZV.", "removed", null], ["s1:CloI_nfbYbhY5-4zH7OyG12Ycc10lVcluD_hOCxek6Fg6OE6qh4", "dev_bCGBIP39.", "on", null], ["s1:kZriXm1Fku6pYlrrk0Wr_KWMavnm6P4UlcX0Tz2Gskrw5Y-ElFcthpQFnR11IfMF6Pu3uZUP", "dev_EF6dz3Np.", "on", null]], "records": {"alarms": {"(other)": 5, "dev_EF6dz3Np.": 1, "dev_bCGBIP39.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:aVA9oXMOn8yfhj5aHsxX_0h-gXu4SOf3LnNsT3vjXHKJCJiu0w", "dev_ykx8KeZV.", "removed", null], ["s1:CloI_nfbYbhY5-4zH7OyG12Ycc10lVcluD_hOCxek6Fg6OE6qh4", "dev_bCGBIP39.", "on", null], ["s1:kZriXm1Fku6pYlrrk0Wr_KWMavnm6P4UlcX0Tz2Gskrw5Y-ElFcthpQFnR11IfMF6Pu3uZUP", "dev_EF6dz3Np.", "removed", "dev_yEw7MxewqV79"], ["s1:kZriXm1Fku6pYlrrk0Wr_KWMavnm6P4UlcX0Tz2Gskrw5Y-ElFcthpQFnR11IfMF6Pu3uZUP", "dev_yEw7Mxew.", "on", null]], "records": {"alarms": {"(other)": 5, "dev_bCGBIP39.": 1, "dev_yEw7Mxew.": 1}}}
+- left and joined again: {"devices": [["s1:aVA9oXMOn8yfhj5aHsxX_0h-gXu4SOf3LnNsT3vjXHKJCJiu0w", "dev_ykx8KeZV.", "removed", null], ["s1:CloI_nfbYbhY5-4zH7OyG12Ycc10lVcluD_hOCxek6Fg6OE6qh4", "dev_bCGBIP39.", "on", null], ["s1:kZriXm1Fku6pYlrrk0Wr_KWMavnm6P4UlcX0Tz2Gskrw5Y-ElFcthpQFnR11IfMF6Pu3uZUP", "dev_EF6dz3Np.", "removed", "dev_yEw7MxewqV79"], ["s1:kZriXm1Fku6pYlrrk0Wr_KWMavnm6P4UlcX0Tz2Gskrw5Y-ElFcthpQFnR11IfMF6Pu3uZUP", "dev_yEw7Mxew.", "on", null]], "records": {"alarms": {"(other)": 5, "dev_bCGBIP39.": 1, "dev_yEw7Mxew.": 1}}}
 0 problems
 ```

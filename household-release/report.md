@@ -209,203 +209,206 @@ Settings > Your data > Move to a new phone > About From a file
 
 - Settings > Your data > Move to a new phone > About From a file: opened a dialog
 
-- Settings > Your data > Move to a new phone > Scan another phone's code: opened another app (com.google.android.apps.nexuslauncher)
+![Settings > Your data > Move to a new phone > Scan another phone's code](shots/043-settings-your-data-move-to-a-new-phone-scan-another-phone-s-.png)  
+Settings > Your data > Move to a new phone > Scan another phone's code
 
-![Settings > Your data > Move to a new phone > About Scan another phone's code](shots/043-settings-your-data-move-to-a-new-phone-about-scan-another-ph.png)  
+- Settings > Your data > Move to a new phone > Scan another phone's code: opened a dialog
+
+![Settings > Your data > Move to a new phone > About Scan another phone's code](shots/044-settings-your-data-move-to-a-new-phone-about-scan-another-ph.png)  
 Settings > Your data > Move to a new phone > About Scan another phone's code
 
 - Settings > Your data > Move to a new phone > About Scan another phone's code: opened a dialog
 
-![Settings > Your data > About Move to a new phone](shots/044-settings-your-data-about-move-to-a-new-phone.png)  
+![Settings > Your data > About Move to a new phone](shots/045-settings-your-data-about-move-to-a-new-phone.png)  
 Settings > Your data > About Move to a new phone
 
 - Settings > Your data > About Move to a new phone: opened a dialog
 
-![Settings > Your data > What's stored](shots/045-settings-your-data-what-s-stored.png)  
+![Settings > Your data > What's stored](shots/046-settings-your-data-what-s-stored.png)  
 Settings > Your data > What's stored
 
 - Settings > Your data > What's stored: opened a dialog
 
-![Settings > Your data > About What's stored](shots/046-settings-your-data-about-what-s-stored.png)  
+![Settings > Your data > About What's stored](shots/047-settings-your-data-about-what-s-stored.png)  
 Settings > Your data > About What's stored
 
 - Settings > Your data > About What's stored: opened a dialog
 
-![Settings > Backups](shots/047-settings-backups.png)  
+![Settings > Backups](shots/048-settings-backups.png)  
 Settings > Backups
 
 - Settings > Backups: opened a new screen
 
 - Settings > Backups > Backup folder, Not chosen: opened another app (com.google.android.documentsui)
 
-![Settings > Backups > About Backup folder](shots/048-settings-backups-about-backup-folder.png)  
+![Settings > Backups > About Backup folder](shots/049-settings-backups-about-backup-folder.png)  
 Settings > Backups > About Backup folder
 
 - Settings > Backups > About Backup folder: opened a dialog
 
-![Settings > Backups > Back up, Off](shots/049-settings-backups-back-up-off.png)  
+![Settings > Backups > Back up, Off](shots/050-settings-backups-back-up-off.png)  
 Settings > Backups > Back up, Off
 
 - Settings > Backups > Back up, Off: opened a dialog
 
-![Settings > Backups > About Back up](shots/050-settings-backups-about-back-up.png)  
+![Settings > Backups > About Back up](shots/051-settings-backups-about-back-up.png)  
 Settings > Backups > About Back up
 
 - Settings > Backups > About Back up: opened a dialog
 
-![Settings > Backups > Password for backups](shots/051-settings-backups-password-for-backups.png)  
+![Settings > Backups > Password for backups](shots/052-settings-backups-password-for-backups.png)  
 Settings > Backups > Password for backups
 
 - Settings > Backups > Password for backups: opened a dialog
 
-![Settings > Backups > About Password for backups](shots/052-settings-backups-about-password-for-backups.png)  
+![Settings > Backups > About Password for backups](shots/053-settings-backups-about-password-for-backups.png)  
 Settings > Backups > About Password for backups
 
 - Settings > Backups > About Password for backups: opened a dialog
 
 - Settings > Backups > Also keep a copy on Plenty Connect: changed something on the page
 
-![Settings > Backups > Also keep a copy on Plenty Connect (changed)](shots/053-settings-backups-also-keep-a-copy-on-plenty-connect-changed.png)  
+![Settings > Backups > Also keep a copy on Plenty Connect (changed)](shots/054-settings-backups-also-keep-a-copy-on-plenty-connect-changed.png)  
 Settings > Backups > Also keep a copy on Plenty Connect (changed)
 
-![Settings > Backups > About Also keep a copy on Plenty Connect](shots/054-settings-backups-about-also-keep-a-copy-on-plenty-connect.png)  
+![Settings > Backups > About Also keep a copy on Plenty Connect](shots/055-settings-backups-about-also-keep-a-copy-on-plenty-connect.png)  
 Settings > Backups > About Also keep a copy on Plenty Connect
 
 - Settings > Backups > About Also keep a copy on Plenty Connect: opened a dialog
 
 - Settings > Backups > Back up now, Never: changed something on the page
 
-![Settings > Backups > Back up now, Never (changed)](shots/055-settings-backups-back-up-now-never-changed.png)  
+![Settings > Backups > Back up now, Never (changed)](shots/056-settings-backups-back-up-now-never-changed.png)  
 Settings > Backups > Back up now, Never (changed)
 
-![Settings > Backups > About Back up now](shots/056-settings-backups-about-back-up-now.png)  
+![Settings > Backups > About Back up now](shots/057-settings-backups-about-back-up-now.png)  
 Settings > Backups > About Back up now
 
 - Settings > Backups > About Back up now: opened a dialog
 
-![Settings > Recycle bin](shots/057-settings-recycle-bin.png)  
+![Settings > Recycle bin](shots/058-settings-recycle-bin.png)  
 Settings > Recycle bin
 
 - Settings > Recycle bin: opened a new screen
 
-![Settings > Alarms](shots/058-settings-alarms.png)  
+![Settings > Alarms](shots/059-settings-alarms.png)  
 Settings > Alarms
 
 - Settings > Alarms: opened a new screen
 
 - Settings > Alarms > Sound, Phone's sound: opened another app (com.google.android.soundpicker)
 
-![Settings > Alarms > About Sound](shots/059-settings-alarms-about-sound.png)  
+![Settings > Alarms > About Sound](shots/060-settings-alarms-about-sound.png)  
 Settings > Alarms > About Sound
 
 - Settings > Alarms > About Sound: opened a dialog
 
 - Settings > Alarms > Get louder slowly: changed something on the page
 
-![Settings > Alarms > Get louder slowly (changed)](shots/060-settings-alarms-get-louder-slowly-changed.png)  
+![Settings > Alarms > Get louder slowly (changed)](shots/061-settings-alarms-get-louder-slowly-changed.png)  
 Settings > Alarms > Get louder slowly (changed)
 
-![Settings > Alarms > About Get louder slowly](shots/061-settings-alarms-about-get-louder-slowly.png)  
+![Settings > Alarms > About Get louder slowly](shots/062-settings-alarms-about-get-louder-slowly.png)  
 Settings > Alarms > About Get louder slowly
 
 - Settings > Alarms > About Get louder slowly: opened a dialog
 
-![Settings > Alarms > Vibration pattern, Pulse](shots/062-settings-alarms-vibration-pattern-pulse.png)  
+![Settings > Alarms > Vibration pattern, Pulse](shots/063-settings-alarms-vibration-pattern-pulse.png)  
 Settings > Alarms > Vibration pattern, Pulse
 
 - Settings > Alarms > Vibration pattern, Pulse: opened a dialog
 
-![Settings > Alarms > About Vibration pattern](shots/063-settings-alarms-about-vibration-pattern.png)  
+![Settings > Alarms > About Vibration pattern](shots/064-settings-alarms-about-vibration-pattern.png)  
 Settings > Alarms > About Vibration pattern
 
 - Settings > Alarms > About Vibration pattern: opened a dialog
 
-![Settings > Alarms > Stop ringing after, 10 min](shots/064-settings-alarms-stop-ringing-after-10-min.png)  
+![Settings > Alarms > Stop ringing after, 10 min](shots/065-settings-alarms-stop-ringing-after-10-min.png)  
 Settings > Alarms > Stop ringing after, 10 min
 
 - Settings > Alarms > Stop ringing after, 10 min: opened a dialog
 
-![Settings > Alarms > About Stop ringing after](shots/065-settings-alarms-about-stop-ringing-after.png)  
+![Settings > Alarms > About Stop ringing after](shots/066-settings-alarms-about-stop-ringing-after.png)  
 Settings > Alarms > About Stop ringing after
 
 - Settings > Alarms > About Stop ringing after: opened a dialog
 
-![Settings > Alarms > Snooze for, 10 min](shots/066-settings-alarms-snooze-for-10-min.png)  
+![Settings > Alarms > Snooze for, 10 min](shots/067-settings-alarms-snooze-for-10-min.png)  
 Settings > Alarms > Snooze for, 10 min
 
 - Settings > Alarms > Snooze for, 10 min: opened a dialog
 
-![Settings > Alarms > Snooze limit, No limit](shots/067-settings-alarms-snooze-limit-no-limit.png)  
+![Settings > Alarms > Snooze limit, No limit](shots/068-settings-alarms-snooze-limit-no-limit.png)  
 Settings > Alarms > Snooze limit, No limit
 
 - Settings > Alarms > Snooze limit, No limit: opened a dialog
 
-![Settings > Alarms > About Snooze limit](shots/068-settings-alarms-about-snooze-limit.png)  
+![Settings > Alarms > About Snooze limit](shots/069-settings-alarms-about-snooze-limit.png)  
 Settings > Alarms > About Snooze limit
 
 - Settings > Alarms > About Snooze limit: opened a dialog
 
 - Settings > Alarms > Shorter each time: changed something on the page
 
-![Settings > Alarms > Shorter each time (changed)](shots/069-settings-alarms-shorter-each-time-changed.png)  
+![Settings > Alarms > Shorter each time (changed)](shots/070-settings-alarms-shorter-each-time-changed.png)  
 Settings > Alarms > Shorter each time (changed)
 
-![Settings > Alarms > About Shorter each time](shots/070-settings-alarms-about-shorter-each-time.png)  
+![Settings > Alarms > About Shorter each time](shots/071-settings-alarms-about-shorter-each-time.png)  
 Settings > Alarms > About Shorter each time
 
 - Settings > Alarms > About Shorter each time: opened a dialog
 
-![Settings > Alarms > Holidays calendar, None](shots/071-settings-alarms-holidays-calendar-none.png)  
+![Settings > Alarms > Holidays calendar, None](shots/072-settings-alarms-holidays-calendar-none.png)  
 Settings > Alarms > Holidays calendar, None
 
 - Settings > Alarms > Holidays calendar, None: opened a dialog
 
-![Settings > Alarms > About Holidays calendar](shots/072-settings-alarms-about-holidays-calendar.png)  
+![Settings > Alarms > About Holidays calendar](shots/073-settings-alarms-about-holidays-calendar.png)  
 Settings > Alarms > About Holidays calendar
 
 - Settings > Alarms > About Holidays calendar: opened a dialog
 
-![Settings > Alarms > Paused, Not paused](shots/073-settings-alarms-paused-not-paused.png)  
+![Settings > Alarms > Paused, Not paused](shots/074-settings-alarms-paused-not-paused.png)  
 Settings > Alarms > Paused, Not paused
 
 - Settings > Alarms > Paused, Not paused: opened a new screen
 
-![Settings > Alarms > Paused, Not paused > Options](shots/074-settings-alarms-paused-not-paused-options.png)  
+![Settings > Alarms > Paused, Not paused > Options](shots/075-settings-alarms-paused-not-paused-options.png)  
 Settings > Alarms > Paused, Not paused > Options
 
 - Settings > Alarms > Paused, Not paused > Options: opened a dialog
 
-![Settings > Alarms > Paused, Not paused > Settings](shots/075-settings-alarms-paused-not-paused-settings.png)  
+![Settings > Alarms > Paused, Not paused > Settings](shots/076-settings-alarms-paused-not-paused-settings.png)  
 Settings > Alarms > Paused, Not paused > Settings
 
 - Settings > Alarms > Paused, Not paused > Settings: opened a new screen
 
-![Settings > Alarms > Paused, Not paused > From your old phone (alarm)](shots/076-settings-alarms-paused-not-paused-from-your-old-phone-alarm.png)  
+![Settings > Alarms > Paused, Not paused > From your old phone (alarm)](shots/077-settings-alarms-paused-not-paused-from-your-old-phone-alarm.png)  
 Settings > Alarms > Paused, Not paused > From your old phone (alarm)
 
 - Settings > Alarms > Paused, Not paused > From your old phone (alarm): opened a new screen
 
 - Settings > Alarms > Paused, Not paused > Alarm From your old phone (alarm) on: changed something on the page
 
-![Settings > Alarms > Paused, Not paused > Alarm From your old phone (alarm) on (changed)](shots/077-settings-alarms-paused-not-paused-alarm-from-your-old-phone-.png)  
+![Settings > Alarms > Paused, Not paused > Alarm From your old phone (alarm) on (changed)](shots/078-settings-alarms-paused-not-paused-alarm-from-your-old-phone-.png)  
 Settings > Alarms > Paused, Not paused > Alarm From your old phone (alarm) on (changed)
 
-![Settings > Alarms > Paused, Not paused > From your other phone (alarm)](shots/078-settings-alarms-paused-not-paused-from-your-other-phone-alar.png)  
+![Settings > Alarms > Paused, Not paused > From your other phone (alarm)](shots/079-settings-alarms-paused-not-paused-from-your-other-phone-alar.png)  
 Settings > Alarms > Paused, Not paused > From your other phone (alarm)
 
 - Settings > Alarms > Paused, Not paused > From your other phone (alarm): opened a new screen
 
 - Settings > Alarms > Paused, Not paused > Alarm From your other phone (alarm) on: changed something on the page
 
-![Settings > Alarms > Paused, Not paused > Alarm From your other phone (alarm) on (changed)](shots/079-settings-alarms-paused-not-paused-alarm-from-your-other-phon.png)  
+![Settings > Alarms > Paused, Not paused > Alarm From your other phone (alarm) on (changed)](shots/080-settings-alarms-paused-not-paused-alarm-from-your-other-phon.png)  
 Settings > Alarms > Paused, Not paused > Alarm From your other phone (alarm) on (changed)
 
-![Settings > Alarms > Paused, Not paused > New alarm](shots/080-settings-alarms-paused-not-paused-new-alarm.png)  
+![Settings > Alarms > Paused, Not paused > New alarm](shots/081-settings-alarms-paused-not-paused-new-alarm.png)  
 Settings > Alarms > Paused, Not paused > New alarm
 
 - Settings > Alarms > Paused, Not paused > New alarm: opened a dialog
 
-![Settings > Alarms > Paused, Not paused > World, tab 2 of 4](shots/081-settings-alarms-paused-not-paused-world-tab-2-of-4.png)  
+![Settings > Alarms > Paused, Not paused > World, tab 2 of 4](shots/082-settings-alarms-paused-not-paused-world-tab-2-of-4.png)  
 Settings > Alarms > Paused, Not paused > World, tab 2 of 4
 
 - Settings > Alarms > Paused, Not paused > World, tab 2 of 4: opened a new screen
@@ -414,35 +417,35 @@ Settings > Alarms > Paused, Not paused > World, tab 2 of 4
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:PhX2apka5kclBLCG9pMFHn1zfP12pn3dX2vdS7InLPONDiVN2g", "dev_iEfE92R2.", "removed", null], ["s1:yU-hP21DnA02RF07wC2H06_wo_d07Yhf8sWqDD23-1P2NDKnmYI", "dev_l0mDRHWT.", "on", null], ["s1:vl8b0qWOJKIyoR1VwAcxP8Sc3jWTXKlw3uAf2fyrQQKW8A62gqoOvivnhKjmfquE5Ju5cGDX", "dev_DZQVTwzi.", "on", null]], "records": {"alarms": {"(other)": 5, "dev_DZQVTwzi.": 1, "dev_l0mDRHWT.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:aVA9oXMOn8yfhj5aHsxX_0h-gXu4SOf3LnNsT3vjXHKJCJiu0w", "dev_ykx8KeZV.", "removed", null], ["s1:CloI_nfbYbhY5-4zH7OyG12Ycc10lVcluD_hOCxek6Fg6OE6qh4", "dev_bCGBIP39.", "on", null], ["s1:kZriXm1Fku6pYlrrk0Wr_KWMavnm6P4UlcX0Tz2Gskrw5Y-ElFcthpQFnR11IfMF6Pu3uZUP", "dev_EF6dz3Np.", "on", null]], "records": {"alarms": {"(other)": 5, "dev_EF6dz3Np.": 1, "dev_bCGBIP39.": 1}}}
 
-![reinstalled: first open 1](shots/082-reinstalled-first-open-1.png)  
+![reinstalled: first open 1](shots/083-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-![reinstalled: first open 2](shots/083-reinstalled-first-open-2.png)  
+![reinstalled: first open 2](shots/084-reinstalled-first-open-2.png)  
 reinstalled: first open 2
 
-![reinstalled: first open 3](shots/084-reinstalled-first-open-3.png)  
+![reinstalled: first open 3](shots/085-reinstalled-first-open-3.png)  
 reinstalled: first open 3
 
-![reinstalled: after Use Plenty Connect](shots/085-reinstalled-after-use-plenty-connect.png)  
+![reinstalled: after Use Plenty Connect](shots/086-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:PhX2apka5kclBLCG9pMFHn1zfP12pn3dX2vdS7InLPONDiVN2g", "dev_iEfE92R2.", "removed", null], ["s1:yU-hP21DnA02RF07wC2H06_wo_d07Yhf8sWqDD23-1P2NDKnmYI", "dev_l0mDRHWT.", "on", null], ["s1:vl8b0qWOJKIyoR1VwAcxP8Sc3jWTXKlw3uAf2fyrQQKW8A62gqoOvivnhKjmfquE5Ju5cGDX", "dev_DZQVTwzi.", "removed", "dev_2dEgtZ5kACVF"], ["s1:vl8b0qWOJKIyoR1VwAcxP8Sc3jWTXKlw3uAf2fyrQQKW8A62gqoOvivnhKjmfquE5Ju5cGDX", "dev_2dEgtZ5k.", "on", null]], "records": {"alarms": {"(other)": 5, "dev_2dEgtZ5k.": 1, "dev_l0mDRHWT.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:aVA9oXMOn8yfhj5aHsxX_0h-gXu4SOf3LnNsT3vjXHKJCJiu0w", "dev_ykx8KeZV.", "removed", null], ["s1:CloI_nfbYbhY5-4zH7OyG12Ycc10lVcluD_hOCxek6Fg6OE6qh4", "dev_bCGBIP39.", "on", null], ["s1:kZriXm1Fku6pYlrrk0Wr_KWMavnm6P4UlcX0Tz2Gskrw5Y-ElFcthpQFnR11IfMF6Pu3uZUP", "dev_EF6dz3Np.", "removed", "dev_yEw7MxewqV79"], ["s1:kZriXm1Fku6pYlrrk0Wr_KWMavnm6P4UlcX0Tz2Gskrw5Y-ElFcthpQFnR11IfMF6Pu3uZUP", "dev_yEw7Mxew.", "on", null]], "records": {"alarms": {"(other)": 5, "dev_bCGBIP39.": 1, "dev_yEw7Mxew.": 1}}}
 
-![reinstalled: main screen](shots/086-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/087-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/087-plenty-connect-page.png)  
+![Plenty Connect page](shots/088-plenty-connect-page.png)  
 Plenty Connect page
 
-![left Plenty Connect](shots/088-left-plenty-connect.png)  
+![left Plenty Connect](shots/089-left-plenty-connect.png)  
 left Plenty Connect
 
-![join screen](shots/089-join-screen.png)  
+![join screen](shots/090-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:PhX2apka5kclBLCG9pMFHn1zfP12pn3dX2vdS7InLPONDiVN2g", "dev_iEfE92R2.", "removed", null], ["s1:yU-hP21DnA02RF07wC2H06_wo_d07Yhf8sWqDD23-1P2NDKnmYI", "dev_l0mDRHWT.", "on", null], ["s1:vl8b0qWOJKIyoR1VwAcxP8Sc3jWTXKlw3uAf2fyrQQKW8A62gqoOvivnhKjmfquE5Ju5cGDX", "dev_DZQVTwzi.", "removed", "dev_2dEgtZ5kACVF"], ["s1:vl8b0qWOJKIyoR1VwAcxP8Sc3jWTXKlw3uAf2fyrQQKW8A62gqoOvivnhKjmfquE5Ju5cGDX", "dev_2dEgtZ5k.", "on", null]], "records": {"alarms": {"(other)": 5, "dev_2dEgtZ5k.": 1, "dev_l0mDRHWT.": 1}}}
+- left and joined again: {"devices": [["s1:aVA9oXMOn8yfhj5aHsxX_0h-gXu4SOf3LnNsT3vjXHKJCJiu0w", "dev_ykx8KeZV.", "removed", null], ["s1:CloI_nfbYbhY5-4zH7OyG12Ycc10lVcluD_hOCxek6Fg6OE6qh4", "dev_bCGBIP39.", "on", null], ["s1:kZriXm1Fku6pYlrrk0Wr_KWMavnm6P4UlcX0Tz2Gskrw5Y-ElFcthpQFnR11IfMF6Pu3uZUP", "dev_EF6dz3Np.", "removed", "dev_yEw7MxewqV79"], ["s1:kZriXm1Fku6pYlrrk0Wr_KWMavnm6P4UlcX0Tz2Gskrw5Y-ElFcthpQFnR11IfMF6Pu3uZUP", "dev_yEw7Mxew.", "on", null]], "records": {"alarms": {"(other)": 5, "dev_bCGBIP39.": 1, "dev_yEw7Mxew.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -460,5 +463,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.31.0 on port 8787, data in /tmp/household-5NFc57
+Plenty Connect 0.31.0 on port 8787, data in /tmp/household-GuS9GD
 ```
