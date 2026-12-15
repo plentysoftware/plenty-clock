@@ -1,15 +1,25 @@
 # screens-small-phone: success
 
-- commit: 12c2f74921733c77dbd97e9ada35561736478510
+- commit: c27c8e5addf1ce03bca91d352cd7a98d11ddf5a4
 - ref: main
-- run: https://github.com/plentysoftware/plenty-clock/actions/runs/49292248449
-- time: 2026-12-14T13:31:45Z
+- run: https://github.com/plentysoftware/plenty-clock/actions/runs/49510184576
+- time: 2026-12-15T11:27:27Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/ClockStore.kt:451:9 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'ClockStore.Held?'.
+w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/ClockStore.kt:455:13 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'ClockStore.Held?'.
+w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/ClockStore.kt:456:17 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'ClockStore.Held?'.
+w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/ClockStore.kt:456:33 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'ClockStore.Held?'.
+w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/ClockStore.kt:457:30 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'ClockStore.Held?'.
+w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/ClockStore.kt:458:17 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'ClockStore.Held?'.
+w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/ClockStore.kt:459:17 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'ClockStore.Held?'.
+w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/ClockStore.kt:467:13 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'ClockStore.Held?'.
+w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/ClockStore.kt:468:13 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'ClockStore.Held?'.
+w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/ClockStore.kt:469:13 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'ClockStore.Held?'.
 w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/ClockStore.kt:469:24 Only safe (?.) or non-null asserted (!!.) calls are allowed on a nullable receiver of type 'ClockStore.Held?'.
 w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/MainActivity.kt:681:13 Expression is unused.
 w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/plentysoftware/clock/MainActivity.kt:692:13 Expression is unused.
@@ -30,7 +40,7 @@ w: file:///home/runner/work/plenty-clock/plenty-clock/app/src/main/kotlin/org/pl
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797253336667.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797328742450.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-clock/plenty-clock/build/reports/problems/problems-report.html
 
@@ -40,7 +50,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 52s
+BUILD SUCCESSFUL in 2m 23s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: small-phone, 720x1280, text 1x
@@ -75,33 +85,23 @@ Screen: small-phone, 720x1280, text 1x
 - Settings > Backups > Back up now, Never: changed something on the page
 - Settings > Backups > About Back up now: opened a dialog
 - Settings > Recycle bin: opened a new screen
-- Settings > Alarms: opened another app (com.google.android.apps.nexuslauncher)
-- Settings > Ringing: opened a new screen
-- Settings > Ringing > Stopping an alarm, Slide to stop: opened a dialog
-- Settings > Ringing > About Stopping an alarm: opened a dialog
-- Settings > Ringing > Big words and buttons: changed something on the page
-- Settings > Ringing > About Big words and buttons: opened a dialog
-- Settings > Ringing > Volume buttons, Snooze: opened a dialog
-- Settings > Ringing > About Volume buttons: opened a dialog
-- Settings > Ringing > Turn the phone over, Off: opened a dialog
-- Settings > Ringing > About Turn the phone over: opened a dialog
-- Settings > Ringing > Shake to snooze, Off: opened a dialog
-- Settings > Ringing > About Shake to snooze: opened a dialog
-- Settings > Waking up: opened a new screen
-- Settings > Waking up > Prove you're awake, Off: opened a dialog
-- Settings > Waking up > About Prove you're awake: opened a dialog
-- Settings > Waking up > Are you awake?: changed something on the page
-- Settings > Waking up > About Are you awake?: opened a dialog
-- Settings > Waking up > Morning read-out, Off: opened a new screen
-- Settings > Timer and stopwatch: opened a new screen
-- Settings > Timer and stopwatch > Timer sound, Phone's sound: opened another app (com.google.android.soundpicker)
-- Settings > Timer and stopwatch > Keep the screen on: changed something on the page
-- Settings > Timer and stopwatch > About Keep the screen on: opened a dialog
-- Settings > World: opened a new screen
-- Settings > World > Show your own city: changed something on the page
-- Settings > World > About Show your own city: opened a dialog
-- Settings > Nightstand: opened a new screen
-- Settings > Nightstand > Open nightstand: opened a new screen
+- Settings > Alarms: opened a new screen
+- Settings > Alarms > Sound, Phone's sound: opened another app (com.google.android.soundpicker)
+- Settings > Alarms > About Sound: opened a dialog
+- Settings > Alarms > Get louder slowly: changed something on the page
+- Settings > Alarms > About Get louder slowly: opened a dialog
+- Settings > Alarms > Vibration pattern, Pulse: opened a dialog
+- Settings > Alarms > About Vibration pattern: opened a dialog
+- Settings > Alarms > Stop ringing after, 10 min: opened a dialog
+- Settings > Alarms > About Stop ringing after: opened a dialog
+- Settings > Alarms > Snooze for, 10 min: opened a dialog
+- Settings > Alarms > Snooze limit, No limit: opened a dialog
+- Settings > Alarms > About Snooze limit: opened a dialog
+- Settings > Alarms > Shorter each time: changed something on the page
+- Settings > Alarms > About Shorter each time: opened a dialog
+- Settings > Alarms > Holidays calendar, None: opened a dialog
+- Settings > Alarms > About Holidays calendar: opened a dialog
+- Settings > Alarms > Paused, Not paused: opened a new screen
 
 ## dark (true black)
 

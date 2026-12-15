@@ -173,267 +173,220 @@ Settings > Recycle bin
 
 - Settings > Recycle bin: opened a new screen
 
-- Settings > Alarms: opened another app (com.google.android.apps.nexuslauncher)
+![Settings > Alarms](shots/037-settings-alarms.png)  
+Settings > Alarms
 
-![Settings > Ringing](shots/037-settings-ringing.png)  
-Settings > Ringing
+- Settings > Alarms: opened a new screen
 
-- Settings > Ringing: opened a new screen
+- Settings > Alarms > Sound, Phone's sound: opened another app (com.google.android.soundpicker)
 
-![Settings > Ringing > Stopping an alarm, Slide to stop](shots/038-settings-ringing-stopping-an-alarm-slide-to-stop.png)  
-Settings > Ringing > Stopping an alarm, Slide to stop
+![Settings > Alarms > About Sound](shots/038-settings-alarms-about-sound.png)  
+Settings > Alarms > About Sound
 
-- Settings > Ringing > Stopping an alarm, Slide to stop: opened a dialog
+- Settings > Alarms > About Sound: opened a dialog
 
-![Settings > Ringing > About Stopping an alarm](shots/039-settings-ringing-about-stopping-an-alarm.png)  
-Settings > Ringing > About Stopping an alarm
+- Settings > Alarms > Get louder slowly: changed something on the page
 
-- Settings > Ringing > About Stopping an alarm: opened a dialog
+![Settings > Alarms > Get louder slowly (changed)](shots/039-settings-alarms-get-louder-slowly-changed.png)  
+Settings > Alarms > Get louder slowly (changed)
 
-- Settings > Ringing > Big words and buttons: changed something on the page
+![Settings > Alarms > About Get louder slowly](shots/040-settings-alarms-about-get-louder-slowly.png)  
+Settings > Alarms > About Get louder slowly
 
-![Settings > Ringing > Big words and buttons (changed)](shots/040-settings-ringing-big-words-and-buttons-changed.png)  
-Settings > Ringing > Big words and buttons (changed)
+- Settings > Alarms > About Get louder slowly: opened a dialog
 
-![Settings > Ringing > About Big words and buttons](shots/041-settings-ringing-about-big-words-and-buttons.png)  
-Settings > Ringing > About Big words and buttons
+![Settings > Alarms > Vibration pattern, Pulse](shots/041-settings-alarms-vibration-pattern-pulse.png)  
+Settings > Alarms > Vibration pattern, Pulse
 
-- Settings > Ringing > About Big words and buttons: opened a dialog
+- Settings > Alarms > Vibration pattern, Pulse: opened a dialog
 
-![Settings > Ringing > Volume buttons, Snooze](shots/042-settings-ringing-volume-buttons-snooze.png)  
-Settings > Ringing > Volume buttons, Snooze
+![Settings > Alarms > About Vibration pattern](shots/042-settings-alarms-about-vibration-pattern.png)  
+Settings > Alarms > About Vibration pattern
 
-- Settings > Ringing > Volume buttons, Snooze: opened a dialog
+- Settings > Alarms > About Vibration pattern: opened a dialog
 
-![Settings > Ringing > About Volume buttons](shots/043-settings-ringing-about-volume-buttons.png)  
-Settings > Ringing > About Volume buttons
+![Settings > Alarms > Stop ringing after, 10 min](shots/043-settings-alarms-stop-ringing-after-10-min.png)  
+Settings > Alarms > Stop ringing after, 10 min
 
-- Settings > Ringing > About Volume buttons: opened a dialog
+- Settings > Alarms > Stop ringing after, 10 min: opened a dialog
 
-![Settings > Ringing > Turn the phone over, Off](shots/044-settings-ringing-turn-the-phone-over-off.png)  
-Settings > Ringing > Turn the phone over, Off
+![Settings > Alarms > About Stop ringing after](shots/044-settings-alarms-about-stop-ringing-after.png)  
+Settings > Alarms > About Stop ringing after
 
-- Settings > Ringing > Turn the phone over, Off: opened a dialog
+- Settings > Alarms > About Stop ringing after: opened a dialog
 
-![Settings > Ringing > About Turn the phone over](shots/045-settings-ringing-about-turn-the-phone-over.png)  
-Settings > Ringing > About Turn the phone over
+![Settings > Alarms > Snooze for, 10 min](shots/045-settings-alarms-snooze-for-10-min.png)  
+Settings > Alarms > Snooze for, 10 min
 
-- Settings > Ringing > About Turn the phone over: opened a dialog
+- Settings > Alarms > Snooze for, 10 min: opened a dialog
 
-![Settings > Ringing > Shake to snooze, Off](shots/046-settings-ringing-shake-to-snooze-off.png)  
-Settings > Ringing > Shake to snooze, Off
+![Settings > Alarms > Snooze limit, No limit](shots/046-settings-alarms-snooze-limit-no-limit.png)  
+Settings > Alarms > Snooze limit, No limit
 
-- Settings > Ringing > Shake to snooze, Off: opened a dialog
+- Settings > Alarms > Snooze limit, No limit: opened a dialog
 
-![Settings > Ringing > About Shake to snooze](shots/047-settings-ringing-about-shake-to-snooze.png)  
-Settings > Ringing > About Shake to snooze
+![Settings > Alarms > About Snooze limit](shots/047-settings-alarms-about-snooze-limit.png)  
+Settings > Alarms > About Snooze limit
 
-- Settings > Ringing > About Shake to snooze: opened a dialog
+- Settings > Alarms > About Snooze limit: opened a dialog
 
-![Settings > Waking up](shots/048-settings-waking-up.png)  
-Settings > Waking up
+- Settings > Alarms > Shorter each time: changed something on the page
 
-- Settings > Waking up: opened a new screen
+![Settings > Alarms > Shorter each time (changed)](shots/048-settings-alarms-shorter-each-time-changed.png)  
+Settings > Alarms > Shorter each time (changed)
 
-![Settings > Waking up > Prove you're awake, Off](shots/049-settings-waking-up-prove-you-re-awake-off.png)  
-Settings > Waking up > Prove you're awake, Off
+![Settings > Alarms > About Shorter each time](shots/049-settings-alarms-about-shorter-each-time.png)  
+Settings > Alarms > About Shorter each time
 
-- Settings > Waking up > Prove you're awake, Off: opened a dialog
+- Settings > Alarms > About Shorter each time: opened a dialog
 
-![Settings > Waking up > About Prove you're awake](shots/050-settings-waking-up-about-prove-you-re-awake.png)  
-Settings > Waking up > About Prove you're awake
+![Settings > Alarms > Holidays calendar, None](shots/050-settings-alarms-holidays-calendar-none.png)  
+Settings > Alarms > Holidays calendar, None
 
-- Settings > Waking up > About Prove you're awake: opened a dialog
+- Settings > Alarms > Holidays calendar, None: opened a dialog
 
-- Settings > Waking up > Are you awake?: changed something on the page
+![Settings > Alarms > About Holidays calendar](shots/051-settings-alarms-about-holidays-calendar.png)  
+Settings > Alarms > About Holidays calendar
 
-![Settings > Waking up > Are you awake? (changed)](shots/051-settings-waking-up-are-you-awake-changed.png)  
-Settings > Waking up > Are you awake? (changed)
+- Settings > Alarms > About Holidays calendar: opened a dialog
 
-![Settings > Waking up > About Are you awake?](shots/052-settings-waking-up-about-are-you-awake.png)  
-Settings > Waking up > About Are you awake?
+![Settings > Alarms > Paused, Not paused](shots/052-settings-alarms-paused-not-paused.png)  
+Settings > Alarms > Paused, Not paused
 
-- Settings > Waking up > About Are you awake?: opened a dialog
-
-![Settings > Waking up > Morning read-out, Off](shots/053-settings-waking-up-morning-read-out-off.png)  
-Settings > Waking up > Morning read-out, Off
-
-- Settings > Waking up > Morning read-out, Off: opened a new screen
-
-![Settings > Timer and stopwatch](shots/054-settings-timer-and-stopwatch.png)  
-Settings > Timer and stopwatch
-
-- Settings > Timer and stopwatch: opened a new screen
-
-- Settings > Timer and stopwatch > Timer sound, Phone's sound: opened another app (com.google.android.soundpicker)
-
-- Settings > Timer and stopwatch > Keep the screen on: changed something on the page
-
-![Settings > Timer and stopwatch > Keep the screen on (changed)](shots/055-settings-timer-and-stopwatch-keep-the-screen-on-changed.png)  
-Settings > Timer and stopwatch > Keep the screen on (changed)
-
-![Settings > Timer and stopwatch > About Keep the screen on](shots/056-settings-timer-and-stopwatch-about-keep-the-screen-on.png)  
-Settings > Timer and stopwatch > About Keep the screen on
-
-- Settings > Timer and stopwatch > About Keep the screen on: opened a dialog
-
-![Settings > World](shots/057-settings-world.png)  
-Settings > World
-
-- Settings > World: opened a new screen
-
-- Settings > World > Show your own city: changed something on the page
-
-![Settings > World > Show your own city (changed)](shots/058-settings-world-show-your-own-city-changed.png)  
-Settings > World > Show your own city (changed)
-
-![Settings > World > About Show your own city](shots/059-settings-world-about-show-your-own-city.png)  
-Settings > World > About Show your own city
-
-- Settings > World > About Show your own city: opened a dialog
-
-![Settings > Nightstand](shots/060-settings-nightstand.png)  
-Settings > Nightstand
-
-- Settings > Nightstand: opened a new screen
-
-![Settings > Nightstand > Open nightstand](shots/061-settings-nightstand-open-nightstand.png)  
-Settings > Nightstand > Open nightstand
-
-- Settings > Nightstand > Open nightstand: opened a new screen
+- Settings > Alarms > Paused, Not paused: opened a new screen
 
 
 ## dark (true black)
 
 
-![dark (true black): first open 1](shots/062-dark-true-black-first-open-1.png)  
+![dark (true black): first open 1](shots/053-dark-true-black-first-open-1.png)  
 dark (true black): first open 1
 
-![dark (true black): first open 2](shots/063-dark-true-black-first-open-2.png)  
+![dark (true black): first open 2](shots/054-dark-true-black-first-open-2.png)  
 dark (true black): first open 2
 
-![dark (true black): first open 3](shots/064-dark-true-black-first-open-3.png)  
+![dark (true black): first open 3](shots/055-dark-true-black-first-open-3.png)  
 dark (true black): first open 3
 
-![dark (true black): first open 4](shots/065-dark-true-black-first-open-4.png)  
+![dark (true black): first open 4](shots/056-dark-true-black-first-open-4.png)  
 dark (true black): first open 4
 
-![dark (true black): main screen](shots/066-dark-true-black-main-screen.png)  
+![dark (true black): main screen](shots/057-dark-true-black-main-screen.png)  
 dark (true black): main screen
 
-![dark (true black): tab Alarms, tab 1 of 4](shots/067-dark-true-black-tab-alarms-tab-1-of-4.png)  
+![dark (true black): tab Alarms, tab 1 of 4](shots/058-dark-true-black-tab-alarms-tab-1-of-4.png)  
 dark (true black): tab Alarms, tab 1 of 4
 
-![dark (true black): tab World, tab 2 of 4](shots/068-dark-true-black-tab-world-tab-2-of-4.png)  
+![dark (true black): tab World, tab 2 of 4](shots/059-dark-true-black-tab-world-tab-2-of-4.png)  
 dark (true black): tab World, tab 2 of 4
 
-![dark (true black): tab Timer, tab 3 of 4](shots/069-dark-true-black-tab-timer-tab-3-of-4.png)  
+![dark (true black): tab Timer, tab 3 of 4](shots/060-dark-true-black-tab-timer-tab-3-of-4.png)  
 dark (true black): tab Timer, tab 3 of 4
 
-![dark (true black): tab Stopwatch, tab 4 of 4](shots/070-dark-true-black-tab-stopwatch-tab-4-of-4.png)  
+![dark (true black): tab Stopwatch, tab 4 of 4](shots/061-dark-true-black-tab-stopwatch-tab-4-of-4.png)  
 dark (true black): tab Stopwatch, tab 4 of 4
 
-![dark (true black): settings](shots/071-dark-true-black-settings.png)  
+![dark (true black): settings](shots/062-dark-true-black-settings.png)  
 dark (true black): settings
 
-![Settings > Plenty Connect](shots/072-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/063-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen
 
-![Settings > Other ways to sync](shots/073-settings-other-ways-to-sync.png)  
+![Settings > Other ways to sync](shots/064-settings-other-ways-to-sync.png)  
 Settings > Other ways to sync
 
 - Settings > Other ways to sync: opened a new screen
 
-![Settings > Your data](shots/074-settings-your-data.png)  
+![Settings > Your data](shots/065-settings-your-data.png)  
 Settings > Your data
 
 - Settings > Your data: opened a new screen
 
-![Settings > Backups](shots/075-settings-backups.png)  
+![Settings > Backups](shots/066-settings-backups.png)  
 Settings > Backups
 
 - Settings > Backups: opened a new screen
 
-![Settings > Recycle bin](shots/076-settings-recycle-bin.png)  
+![Settings > Recycle bin](shots/067-settings-recycle-bin.png)  
 Settings > Recycle bin
 
 - Settings > Recycle bin: opened a new screen
 
-![Settings > Alarms](shots/077-settings-alarms.png)  
+![Settings > Alarms](shots/068-settings-alarms.png)  
 Settings > Alarms
 
 - Settings > Alarms: opened a new screen
 
-![Settings > Ringing](shots/078-settings-ringing.png)  
+![Settings > Ringing](shots/069-settings-ringing.png)  
 Settings > Ringing
 
 - Settings > Ringing: opened a new screen
 
-![Settings > Waking up](shots/079-settings-waking-up.png)  
+![Settings > Waking up](shots/070-settings-waking-up.png)  
 Settings > Waking up
 
 - Settings > Waking up: opened a new screen
 
-![Settings > Timer and stopwatch](shots/080-settings-timer-and-stopwatch.png)  
+![Settings > Timer and stopwatch](shots/071-settings-timer-and-stopwatch.png)  
 Settings > Timer and stopwatch
 
 - Settings > Timer and stopwatch: opened a new screen
 
-![Settings > World](shots/081-settings-world.png)  
+![Settings > World](shots/072-settings-world.png)  
 Settings > World
 
 - Settings > World: opened a new screen
 
-![Settings > Nightstand](shots/082-settings-nightstand.png)  
+![Settings > Nightstand](shots/073-settings-nightstand.png)  
 Settings > Nightstand
 
 - Settings > Nightstand: opened a new screen
 
-![Settings > Home Assistant](shots/083-settings-home-assistant.png)  
+![Settings > Home Assistant](shots/074-settings-home-assistant.png)  
 Settings > Home Assistant
 
 - Settings > Home Assistant: opened a new screen
 
-![Settings > Notifications](shots/084-settings-notifications.png)  
+![Settings > Notifications](shots/075-settings-notifications.png)  
 Settings > Notifications
 
 - Settings > Notifications: opened a new screen
 
-![Settings > Permissions](shots/085-settings-permissions.png)  
+![Settings > Permissions](shots/076-settings-permissions.png)  
 Settings > Permissions
 
 - Settings > Permissions: opened a new screen
 
-![Settings > Make it yours](shots/086-settings-make-it-yours.png)  
+![Settings > Make it yours](shots/077-settings-make-it-yours.png)  
 Settings > Make it yours
 
 - Settings > Make it yours: opened a new screen
 
-![Settings > Accessibility](shots/087-settings-accessibility.png)  
+![Settings > Accessibility](shots/078-settings-accessibility.png)  
 Settings > Accessibility
 
 - Settings > Accessibility: opened a new screen
 
-![Settings > Language and region](shots/088-settings-language-and-region.png)  
+![Settings > Language and region](shots/079-settings-language-and-region.png)  
 Settings > Language and region
 
 - Settings > Language and region: opened a new screen
 
-![Settings > Format](shots/089-settings-format.png)  
+![Settings > Format](shots/080-settings-format.png)  
 Settings > Format
 
 - Settings > Format: opened a new screen
 
-![Settings > Privacy and security](shots/090-settings-privacy-and-security.png)  
+![Settings > Privacy and security](shots/081-settings-privacy-and-security.png)  
 Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen
 
 - Settings > Help: opened another app (com.android.chrome)
 
-![Settings > About](shots/091-settings-about.png)  
+![Settings > About](shots/082-settings-about.png)  
 Settings > About
 
 - Settings > About: opened a new screen
@@ -442,5 +395,5 @@ Settings > About
 ## The icon on the home screen
 
 
-![app drawer](shots/092-app-drawer.png)  
+![app drawer](shots/083-app-drawer.png)  
 app drawer
