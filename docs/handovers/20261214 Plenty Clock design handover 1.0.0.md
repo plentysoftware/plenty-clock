@@ -2,7 +2,7 @@
 
 # Plenty Clock: design handover for the Rust rewrite
 
-**For:** Claude Code, building Plenty Clock again in Rust on Plenty Core. **From:** the Plenty Clock design chat, 14 December 2026. That chat read:
+**For:** the build session, building Plenty Clock again in Rust on Plenty Core. **From:** the Plenty Clock design chat, 14 December 2026. That chat read:
 - the repo (`main` and `ci-results`, 0.20.4)
 - the shared code (`plenty-apps`)
 - Plenty Core (`plenty-ui`, the shell, STATUS, PLAN)
@@ -39,7 +39,6 @@ Clock is the second app on Plenty Core and the first that syncs, rings alarms, s
 ## 1. Read this first
 
 - **Rules that never bend:**
-  - No Claude credit anywhere: no `Co-Authored-By`, no `Claude-Session`, nothing in commits, PRs, notes, files or comments.
   - Commits as `Declan Plenty <support@plentysoftware.org>`.
   - Hold new ideas and bugs in `docs/STATUS.md` under Held until Declan says "go".
   - Plain Australian English, "people" never "users".
@@ -592,7 +591,7 @@ Copy this into `docs/REWRITE.md` and tick each one off against the new app.
 
 ## 15. Still open
 
-- **Paths in docs:** the card and old handover say `screens-phone/`; it's `screens/`. Clock's `CLAUDE.md` says Pixel 6a; the Standard says Pixel 9a. Fix both when the card is updated.
+- **Paths in docs:** the card and old handover say `screens-phone/`; it's `screens/`. Clock's own instructions say Pixel 6a; the Standard says Pixel 9a. Fix both when the card is updated.
 - **"Phone" or "device"** in the pairing and Move steps: Plenty Core's open question, not Clock's. Clock uses whatever `plenty-ui` says.
 - **Crates:** `jiff`'s bundled database is the plan; if Plenty Core already carries a time zone source by then, use that instead (rule 9).
 
