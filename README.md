@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/plentysoftware/plenty-clock/releases/latest"><img alt="Download the APK from GitHub" src="docs/badge-download-apk.svg" height="54"></a>
+  <a href="https://github.com/plentysoftware/plenty-clock/releases"><img alt="Download the APK from GitHub" src="docs/badge-download-apk.svg" height="54"></a>
   <a href="https://plentysoftware.org/apps/clock/#install"><img alt="Get it on F-Droid from the Plenty Apps repo" src="docs/badge-fdroid.svg" height="54"></a>
   <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/plentysoftware/plenty-clock"><img alt="Get it on Obtainium" src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" height="62"></a>
 </p>
@@ -77,7 +77,7 @@ Plenty Clock has your alarms, timers, stopwatch and world clocks in one simple a
 |---|---|
 | **F-Droid** (recommended) | Add the Plenty Apps repo: on your phone, open [https://plentysoftware.org/apps/clock/](https://plentysoftware.org/apps/clock/) and tap **Add the Plenty Apps repo**, or in F-Droid go to Settings → Repositories → + and paste the link below. Then search for Plenty Clock. |
 | **Obtainium** | [Add Plenty Clock to Obtainium](https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/plentysoftware/plenty-clock), or add `https://github.com/plentysoftware/plenty-clock`. |
-| **APK** | Download it from [Releases](https://github.com/plentysoftware/plenty-clock/releases/latest). |
+| **APK** | Download it from [Releases](https://github.com/plentysoftware/plenty-clock/releases). |
 
 ```
 https://apps.plentysoftware.org/repo?fingerprint=DA44D65827E471D60B6237021C0DF362D208F990466E1C71A360FDCD469E2A87
@@ -432,7 +432,7 @@ cargo test --workspace
 | [Plenty Core](https://github.com/plentysoftware/plenty-core) | GPL-3.0 |
 | [Slint](https://slint.dev/) | GPL-3.0 |
 
-And the libraries in every Plenty app (Android Jetpack, Material Components, Glide, ZXing and more): [every one, with its licence](https://plentysoftware.org/apps/credits/).
+Every library it uses, with its licence: [the credits page](https://plentysoftware.org/apps/credits/).
 
 ## Privacy
 
