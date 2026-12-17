@@ -2,7 +2,7 @@
 
 ## Version
 
-**0.21.0 (beta), released 15 Dec 2026** (`VERSION_CODE` 14, tag `v0.21.0` at f19e7d7): rewritten in Rust on Plenty Core 0.12.0 (released), `main` = `rust`. 0.20.4 (Kotlin) is the fallback release. Workflows cache Rust builds. Still Kotlin-era: the Screens and Household workflows (to move to the Rust app).
+**0.21.0 (beta), released 15 Dec 2026** (`VERSION_CODE` 14, tag `v0.21.0` at f19e7d7): rewritten in Rust on Plenty Core 0.12.0 (released), `main` = `rust`. 0.20.4 (Kotlin) is the fallback release. Workflows cache Rust builds. Screens runs on the Rust app (since 17 Dec, c46a3a7); Household is still the Kotlin-era workflow.
 
 - Engine (`crates/clock`), app logic (`crates/logic`, tested on the computer through a fake phone), Slint app (`crates/app`), `android/` (manifest, stubs). Every screen and feature of 0.20.4; the takeover of 0.20.4's data inside `Clock::open`.
 - Phase 4: Sync with another device and Sync through a folder on Core's new runner (`plenty_sync::phone::{runner, keep}`); the week starts where the phone's calendar says (Australia: Monday); the Home Assistant token hidden as it's typed; volume keys on the app's own ringing screen (the shell's `PlentyActivity`); the alarm volume's Fix it opens Android's Sound settings.
@@ -11,6 +11,7 @@
 
 - 14 Dec (engine, phases 1 to 3): Kotlin's words kept; ids a plain UUID until joined; settings and Clock's state in device storage; ring id = alarm id (`<id>#snooze`); "Stop ringing after" snoozes; louder 5% to full in 57 s; bin off marks deletes past 30 days; timers ring through `alarm::plan`; quiet wake-ups for the extras; stopwatch on wall-clock time; Clock's settings travel as 0.20.4's `settings` records in `alarms`; one "send alarms" off became all four off; a sync is 0.20.4's order; 0.20.4's files read, never changed; the HA token stays sealed where 0.20.4 kept it; `VERSION_CODE` 14, the release key from `PLENTY_KEY_ALIAS`.
 - 14 Dec (phase 4): Plenty Music waits until after 0.21.0; a `plentymusic:` alarm rings the phone's alarm sound (said in the release note).
+- 18 Dec (alignment round): the README no longer says wake-up music from Plenty Music "is coming back soon" (and its FAQ no longer says yes): the app doesn't offer it, so nothing about it is shown until Clock's Plenty Music door is built. The website's and F-Droid's words still say "soon": for the listings batch.
 - Other ways to sync's state stays in 0.20.4's own place (`no_backup/plenty_sync`: `me`, `pairs`, `folderpw`, `folderkeys` sealed by the Keystore's `plenty_sync_keys`, `ledger.json`); its status settings (`plenty_connect_othersync.xml`) are taken over once into `status.json` there. Pairings and the folder carry over on update (not checked on the phone from a real 0.20.4 install).
 - The four "What this app sends" switches also apply to Sync with another device and the folder (new: 0.20.4 sent everything that way). A kind that's off is neither sent nor taken, nor deleted on the other phone.
 - A round runs at the next whole interval (Plenty Connect's, as 0.20.4) and 10 s after a change, only when what Clock would send changed (a hash kept in the store).
