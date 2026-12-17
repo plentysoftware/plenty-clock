@@ -40,8 +40,8 @@ None.
 - `016.png` large-text: Settings › Your data › Transfer between devices › Share (over the page)
   - Share: changed the page
   - Send to a device nearby: did nothing on screen
-  - Protect it: did nothing on screen
-- `017.png` large-text: Settings › Your data › Transfer between devices › From a file (over the page)
-  - From a file: changed the page
+- `017.png` large-text: Settings › Your data › Transfer between devices › Protect it (over the page)
+  - Protect it: changed the page
+  - From a file: did nothing on screen
   - (came back to Move your data, not Your data)
-  - (came back to Move your data, not Settings)
+  - (came back to Your data, not Settings)
