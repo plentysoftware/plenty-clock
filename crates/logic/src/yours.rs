@@ -504,6 +504,7 @@ pub fn bin_file(binned: &[Record], settings: &Settings) -> Vec<u8> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::phone::Phone;
     use clock::record::{Alarm, City, Item, TimerPreset};
 
     fn records() -> Vec<Record> {
