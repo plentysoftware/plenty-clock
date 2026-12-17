@@ -79,77 +79,78 @@ None.
   - Stop ringing after, 10 min: did nothing on screen
 - `033.png` small-phone: Settings › Alarms › Long (switched)
   - Long: switched on, then back
-- `034.png` small-phone: Settings › Alarms › Rapid (switched)
-  - Rapid: switched on, then back
-  - Snooze for, 10 min: did nothing on screen
-- `035.png` small-phone: Settings › Alarms › Snooze limit, No limit (over the page)
+- `034.png` small-phone: Settings › Alarms › Snooze for, 10 min (over the page)
+  - Snooze for, 10 min: changed the page
+- `035.png` small-phone: Settings › Alarms › Rapid (switched)
+  - Rapid: switched (no change shown), then back
+- `036.png` small-phone: Settings › Alarms › Snooze limit, No limit (over the page)
   - Snooze limit, No limit: changed the page
-- `036.png` small-phone: Settings › Alarms › Rising (switched)
+- `037.png` small-phone: Settings › Alarms › Rising (switched)
   - Rising: switched (no change shown), then back
-- `037.png` small-phone: Settings › Alarms › Shorter each time (switched)
+- `038.png` small-phone: Settings › Alarms › Shorter each time (switched)
   - Shorter each time: switched on, then back
   - Holidays calendar, None: opened another app or Android's own screen
-- `038.png` small-phone: Settings › Alarms › Paused, Not paused (over the page)
+- `039.png` small-phone: Settings › Alarms › Paused, Not paused (over the page)
   - Paused, Not paused: opened a dialog
   - Next calendar event: opened another app or Android's own screen
-- `039.png` small-phone: Settings › Ringing
+- `040.png` small-phone: Settings › Ringing
   - Ringing: opened Ringing
-- `040.png` small-phone: Settings › Ringing › Stopping an alarm, Slide to stop (over the page)
+- `041.png` small-phone: Settings › Ringing › Stopping an alarm, Slide to stop (over the page)
   - Stopping an alarm, Slide to stop: opened a dialog
-- `041.png` small-phone: Settings › Ringing › Big words and buttons (switched)
+- `042.png` small-phone: Settings › Ringing › Big words and buttons (switched)
   - Big words and buttons: switched on, then back
-- `042.png` small-phone: Settings › Ringing › Volume buttons, Snooze (over the page)
+- `043.png` small-phone: Settings › Ringing › Volume buttons, Snooze (over the page)
   - Volume buttons, Snooze: opened a dialog
-- `043.png` small-phone: Settings › Ringing › Turn the phone over, Off (over the page)
+- `044.png` small-phone: Settings › Ringing › Turn the phone over, Off (over the page)
   - Turn the phone over, Off: opened a dialog
-- `044.png` small-phone: Settings › Ringing › Shake to snooze, Off (over the page)
+- `045.png` small-phone: Settings › Ringing › Shake to snooze, Off (over the page)
   - Shake to snooze, Off: opened a dialog
-- `045.png` small-phone: Settings › Waking up
+- `046.png` small-phone: Settings › Waking up
   - Waking up: opened Waking up
-- `046.png` small-phone: Settings › Waking up › Prove you're awake, Off (over the page)
+- `047.png` small-phone: Settings › Waking up › Prove you're awake, Off (over the page)
   - Prove you're awake, Off: opened a dialog
-- `047.png` small-phone: Settings › Waking up › Are you awake? (switched)
+- `048.png` small-phone: Settings › Waking up › Are you awake? (switched)
   - Are you awake?: switched on, then back
-- `048.png` small-phone: Settings › Waking up › Morning read-out. Off
+- `049.png` small-phone: Settings › Waking up › Morning read-out. Off
   - Morning read-out. Off: opened Morning read-out
-- `049.png` small-phone: Settings › Waking up › Morning read-out. Off › For wake-up alarms (switched)
+- `050.png` small-phone: Settings › Waking up › Morning read-out. Off › For wake-up alarms (switched)
   - For wake-up alarms: switched on, then back
-- `050.png` small-phone: Settings › Waking up › Morning read-out. Off › Try it now (over the page)
+- `051.png` small-phone: Settings › Waking up › Morning read-out. Off › Try it now (over the page)
   - Try it now: changed the page
-- `051.png` small-phone: Settings › Waking up › Morning read-out. Off › The time and date (switched)
+- `052.png` small-phone: Settings › Waking up › Morning read-out. Off › The time and date (switched)
   - The time and date: switched on, then back
-- `052.png` small-phone: Settings › Waking up › Morning read-out. Off › Today's weather (switched)
+- `053.png` small-phone: Settings › Waking up › Morning read-out. Off › Today's weather (switched)
   - Today's weather: switched on, then back
-- `053.png` small-phone: Settings › Waking up › Morning read-out. Off › Weather for, Plenty Weather's place (over the page)
+- `054.png` small-phone: Settings › Waking up › Morning read-out. Off › Weather for, Plenty Weather's place (over the page)
   - Weather for, Plenty Weather's place: opened a dialog
-- `054.png` small-phone: Settings › Waking up › Morning read-out. Off › Today's calendar (switched)
+- `055.png` small-phone: Settings › Waking up › Morning read-out. Off › Today's calendar (switched)
   - Today's calendar: switched on, then back
-- `055.png` small-phone: Settings › Waking up › Morning read-out. Off › To-dos due today (switched)
+- `056.png` small-phone: Settings › Waking up › Morning read-out. Off › To-dos due today (switched)
   - To-dos due today: switched on, then back
-- `056.png` small-phone: Settings › Waking up › Morning read-out. Off › Your next alarm (switched)
+- `057.png` small-phone: Settings › Waking up › Morning read-out. Off › Your next alarm (switched)
   - Your next alarm: switched on, then back
-- `057.png` small-phone: Settings › Waking up › Morning read-out. Off › A thought for the day (switched)
+- `058.png` small-phone: Settings › Waking up › Morning read-out. Off › A thought for the day (switched)
   - A thought for the day: switched on, then back
-- `058.png` small-phone: Settings › Waking up › Morning read-out. Off › Your name, None (over the page)
+- `059.png` small-phone: Settings › Waking up › Morning read-out. Off › Your name, None (over the page)
   - Your name, None: opened a dialog
-- `059.png` small-phone: Settings › Waking up › Morning read-out. Off › Voice, The most natural one on the phone (over the page)
+- `060.png` small-phone: Settings › Waking up › Morning read-out. Off › Voice, The most natural one on the phone (over the page)
   - Voice, The most natural one on the phone: opened a dialog
-- `060.png` small-phone: Settings › Waking up › Morning read-out. Off › Speed, 95% (a list of 9)
+- `061.png` small-phone: Settings › Waking up › Morning read-out. Off › Speed, 95% (a list of 9)
   - Speed, 95%: opened a list of 9 choices
   - Get more voices: opened another app or Android's own screen
-- `061.png` small-phone: Settings › Timer and stopwatch
+- `062.png` small-phone: Settings › Timer and stopwatch
   - Timer and stopwatch: opened Timer and stopwatch
-- `062.png` small-phone: Settings › Timer and stopwatch › Timer sound, The phone's alarm sound (over the page)
+- `063.png` small-phone: Settings › Timer and stopwatch › Timer sound, The phone's alarm sound (over the page)
   - Timer sound, The phone's alarm sound: opened a dialog
-- `063.png` small-phone: Settings › Timer and stopwatch › Keep the screen on (switched)
+- `064.png` small-phone: Settings › Timer and stopwatch › Keep the screen on (switched)
   - Keep the screen on: switched on, then back
-- `064.png` small-phone: Settings › World
+- `065.png` small-phone: Settings › World
   - World: opened World
-- `065.png` small-phone: Settings › World › Show your own city (switched)
+- `066.png` small-phone: Settings › World › Show your own city (switched)
   - Show your own city: switched on, then back
-- `066.png` small-phone: Settings › Nightstand
+- `067.png` small-phone: Settings › Nightstand
   - Nightstand: opened Nightstand
-- `067.png` small-phone: Settings › Nightstand › Open nightstand
+- `068.png` small-phone: Settings › Nightstand › Open nightstand
   - Open nightstand: opened 
   - (came back to , not Nightstand)
   - (came back to , not Settings)
