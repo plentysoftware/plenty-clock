@@ -15,6 +15,8 @@ use clock::settings::Settings;
 use plenty_backup::everything::{self, Entry, Info, Part};
 use serde_json::{json, Map, Value};
 
+use crate::keep::Binned;
+
 /// The app's id in the file (without `.debug`).
 pub const APP: &str = "org.plentysoftware.clock";
 /// The file's kind in its name (0.20.4's `ClockData.kind`): `plenty-alarms-everything-2026-12-14.plenty`.
@@ -131,6 +133,9 @@ pub struct ExportFrom<'a> {
     pub now: i64,
     /// This version.
     pub version: &'a str,
+    /// What's in the recycle bin: it goes in with its kinds' data (Declan, 17 December 2026: every app's backup
+    /// carries the bin).
+    pub bin: Vec<Binned>,
 }
 
 /// The file with only the parts ticked; None when nothing could go in.
@@ -149,6 +154,16 @@ pub fn export(from: &ExportFrom<'_>, ticked: &[String]) -> Option<Vec<u8>> {
         if let Some(o) = v.as_object_mut() {
             if !ticked.iter().any(|p| p == everything::SETTINGS) {
                 o.remove("settings");
+            }
+            // the bin, in a list of its own that 0.20.4 leaves out: each thing with when it was deleted
+            let bin: Vec<Value> = from
+                .bin
+                .iter()
+                .filter(|b| kinds.contains(&b.record.kind()) && b.record.kind() != Kind::Settings)
+                .map(|b| json!({"at": b.at, "item": b.record.to_json(false)}))
+                .collect();
+            if !bin.is_empty() {
+                o.insert("bin".into(), Value::Array(bin));
             }
         }
         let name = format!("data/{}", clock::data::file_name(from.local));
@@ -333,11 +348,49 @@ pub struct Brought {
     pub prefs: Option<Map<String, Value>>,
     /// The Plenty Connect details, when ticked: what to say and the interval.
     pub connect: Option<plenty_backup::everything::ConnectAfter>,
+    /// What's to go back in the recycle bin (never live), with when each was deleted ([`crate::keep::Clock::put_in_bin`]).
+    pub binned: Vec<Binned>,
     /// What happened, in words.
     pub said: Vec<String>,
 }
 
-/// Brings in the parts ticked from an opened file (`existing`: what's here, so nothing is doubled).
+/// The file's bin: each thing of the kinds ticked that isn't here already (`existing`, `added`: the same id, or the
+/// same thing) and hasn't waited 30 days.
+fn binned_in(
+    d: &Map<String, Value>,
+    existing: &[Record],
+    added: &[Record],
+    kinds: &[Kind],
+    now: i64,
+) -> Vec<Binned> {
+    let mut out: Vec<Binned> = Vec::new();
+    for e in d.get("bin").and_then(Value::as_array).into_iter().flatten() {
+        let at = e.get("at").and_then(Value::as_i64);
+        let record = e.get("item").and_then(|i| Record::from_json(i, now));
+        let (Some(at), Some(record)) = (at, record) else {
+            continue;
+        };
+        let kind = record.kind();
+        if !kinds.contains(&kind) || kind == Kind::Settings || now - at >= 30 * 86_400_000 {
+            continue;
+        }
+        let here = existing
+            .iter()
+            .chain(added)
+            .chain(out.iter().map(|b| &b.record))
+            .any(|o| {
+                o.id == record.id
+                    || (!o.deleted && clock::record::same_thing(&o.item, &record.item))
+            });
+        if !here {
+            out.push(Binned { record, at });
+        }
+    }
+    out
+}
+
+/// Brings in the parts ticked from an opened file (`existing`: what's here, so nothing is doubled; with what's in
+/// the bin, so nothing binned comes back live). The file's bin goes back to the bin ([`Brought::binned`]).
 pub fn bring_in(
     o: &Opened,
     ticked: &[String],
@@ -353,6 +406,7 @@ pub fn bring_in(
                 .into_iter()
                 .filter(|r| kinds.contains(&r.kind()))
                 .collect();
+            b.binned = binned_in(d, existing, &b.added, &kinds, now);
             b.said
                 .push(crate::fill("clk_imported", &[&b.added.len().to_string()]));
         }
@@ -479,6 +533,7 @@ mod tests {
             local: jiff::civil::date(2026, 12, 14).at(9, 30, 0, 0),
             now: 5,
             version: "0.21.0",
+            bin: Vec::new(),
         }
     }
 
@@ -562,6 +617,45 @@ mod tests {
         assert_eq!(b.clock_settings.unwrap().get("snooze"), Some(&json!(4)));
         assert_eq!(b.prefs.unwrap().get("plenty_bold"), Some(&json!(true)));
         assert!(open(b"rubbish").is_err());
+    }
+
+    #[test]
+    fn the_bin_goes_in_the_backup_and_comes_back_to_the_bin() {
+        let phone = crate::fake::Fake::new();
+        let dir = tempfile::tempdir().unwrap();
+        let mut c = crate::keep::Clock::open(&phone, Some(dir.path()));
+        let mut a = Alarm::new(phone.now());
+        a.hour = 6;
+        c.put_alarm(&phone, "a1", a);
+        let t = TimerPreset::new(61, "Binned tea", 0);
+        c.put_item(&phone, "t1", Item::Timer(t));
+        c.delete(&phone, "t1", true);
+        let at = c.bin(&phone)[0].at;
+        let (s, p) = (Settings::new(), Map::new());
+        let mut f = from(&c.records, &s, &p);
+        f.bin = c.bin(&phone);
+        let file = export(&f, &parts()).unwrap();
+        let dir2 = tempfile::tempdir().unwrap();
+        let mut fresh = crate::keep::Clock::open(&phone, Some(dir2.path()));
+        let o = open(&file).unwrap();
+        let bring = |fresh: &crate::keep::Clock| {
+            let mut here = fresh.records.clone();
+            here.extend(fresh.bin(&phone).into_iter().map(|b| b.record));
+            bring_in(&o, &parts(), &here, phone.now(), false)
+        };
+        let b = bring(&fresh);
+        for r in &b.added {
+            fresh.put_item(&phone, &r.id, r.item.clone());
+        }
+        assert_eq!(fresh.put_in_bin(&phone, &b.binned), 1);
+        assert!(fresh.alarm("a1").is_some(), "the live one is live");
+        assert!(fresh.records.iter().all(|r| r.id != "t1"), "not live");
+        let bin = fresh.bin(&phone);
+        assert_eq!(bin.len(), 1, "back in the bin");
+        assert_eq!((bin[0].record.id.as_str(), bin[0].at), ("t1", at));
+        // again: nothing more
+        let b = bring(&fresh);
+        assert!(b.added.is_empty() && b.binned.is_empty());
     }
 
     #[test]

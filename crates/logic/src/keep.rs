@@ -581,7 +581,11 @@ impl Clock {
 
     /// What's in the recycle bin (Clock's things deleted in the last 30 days), newest first.
     pub fn bin(&self, phone: &dyn Phone) -> Vec<Binned> {
-        let now = phone.now();
+        self.bin_at(phone.now())
+    }
+
+    /// [`Clock::bin`] at `now` (ms).
+    pub fn bin_at(&self, now: i64) -> Vec<Binned> {
         let Some(s) = &self.store else {
             return Vec::new();
         };
@@ -597,6 +601,34 @@ impl Clock {
                 Some(Binned { record, at })
             })
             .collect()
+    }
+
+    /// Puts things from a backup's bin back in the recycle bin, each with when it was deleted (never live). One the
+    /// store already has, live or binned, stays out. How many.
+    pub fn put_in_bin(&mut self, phone: &dyn Phone, binned: &[Binned]) -> usize {
+        let Some(s) = self.store.clone() else {
+            return 0;
+        };
+        let now = phone.now();
+        let mut n = 0;
+        for b in binned {
+            let id = b.record.id.as_str();
+            if s.get(COLLECTION, id).ok().flatten().is_some() {
+                continue;
+            }
+            if s.put(COLLECTION, id, Value::Object(data(&b.record.item)), now)
+                .is_ok()
+                && s.delete(COLLECTION, id, b.at).is_ok()
+            {
+                n += 1;
+            } else {
+                phone.log("store: a binned record wasn't kept");
+            }
+        }
+        if !binned.is_empty() {
+            self.reload(phone);
+        }
+        n
     }
 
     /// Empties the recycle bin of Clock's things for good.
