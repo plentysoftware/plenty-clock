@@ -1120,6 +1120,7 @@ fn export_from<'a>(
         local,
         now,
         version: env!("CARGO_PKG_VERSION"),
+        bin: s.clock.bin_at(now),
     }
 }
 
@@ -1245,10 +1246,14 @@ fn bring_in(
 ) {
     let mut s = st.borrow_mut();
     let joined = s.clock.store().as_deref().is_some_and(joined);
-    let b = yours::bring_in(o, parts, &s.clock.records, phone.now(), joined);
+    // what's in the bin here stays there: nothing binned comes back live
+    let mut here = s.clock.records.clone();
+    here.extend(s.clock.bin(phone).into_iter().map(|b| b.record));
+    let b = yours::bring_in(o, parts, &here, phone.now(), joined);
     for r in &b.added {
         s.clock.put_item(phone, &r.id, r.item.clone());
     }
+    s.clock.put_in_bin(phone, &b.binned);
     if let Some(c) = &b.clock_settings {
         s.clock.settings.apply(c);
         s.clock.save_settings(phone);
@@ -1669,6 +1674,7 @@ pub(crate) fn backup_run(
         local: local_dt,
         now,
         version: env!("CARGO_PKG_VERSION"),
+        bin: clock.bin_at(now),
     };
     let Some(export) = yours::export(&from, &yours::parts()) else {
         return word("plenty_move_failed").to_string();
