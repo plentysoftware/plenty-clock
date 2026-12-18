@@ -153,7 +153,7 @@ Made-up content: tools/screens-before.sh (done).
 - `069.png` tablet: Settings › Nightstand
   - Nightstand: opened Nightstand
 - `070.png` tablet: Settings › Nightstand › Open nightstand
-  - Open nightstand: opened 9:19 pm, Friday 18 December.
+  - Open nightstand: opened 11:10 pm, Friday 18 December.
 - `071.png` tablet: Settings › Nightstand › Red numbers (switched)
   - Red numbers: switched on, then back
 - `072.png` tablet: Settings › Nightstand › Brightness, 30% (a list of 9)
