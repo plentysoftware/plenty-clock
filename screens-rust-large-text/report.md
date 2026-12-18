@@ -2,45 +2,53 @@
 
 ## Problems
 
-None.
+- large-text: Settings › About was never opened
+- large-text: Settings › Privacy and security was never opened
+- large-text: the walk ended before Settings' last row: never reached Backups, Recycle bin, Alarms, Ringing, Waking up and 14 more
+
+The app's language: en-AU.
+Made-up content: tools/screens-before.sh (done).
 
 ## large-text
 
 - `001.png` large-text: first open 1
-- `002.png` large-text: main screen
-- `003.png` large-text: Settings
-- `004.png` large-text: Settings › Plenty Connect
+- `002.png` large-text: first open 2
+- `003.png` large-text: main screen
+- `004.png` large-text: the World tab
+  - World tab: pictured
+- `005.png` large-text: the Timer tab
+  - Timer tab: pictured
+- `006.png` large-text: the Stopwatch tab
+  - Stopwatch tab: pictured
+- `007.png` large-text: Settings
+- `008.png` large-text: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-  - Scan the QR code: opened another app or Android's own screen
-- `005.png` large-text: Settings › Plenty Connect › OK (over the page)
-  - OK: changed the page
-- `006.png` large-text: Settings › Plenty Connect › Paste a join link (over the page)
+- `009.png` large-text: Settings › Plenty Connect › Paste a join link (over the page)
   - Paste a join link: opened a dialog
-- `007.png` large-text: Settings › Other ways to sync
+- `010.png` large-text: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `008.png` large-text: Settings › Other ways to sync › Sync with another device, Off
+- `011.png` large-text: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `009.png` large-text: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `012.png` large-text: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `010.png` large-text: Settings › Other ways to sync › Sync through a folder, Off
+- `013.png` large-text: Settings › Other ways to sync › Sync through a folder, Off
   - Sync through a folder, Off: opened Sync through a folder
   - Choose folder, None: opened another app or Android's own screen
-- `011.png` large-text: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+- `014.png` large-text: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
   - Lock the sync files, With the backup password: opened a dialog
-- `012.png` large-text: Settings › Your data
+- `015.png` large-text: Settings › Your data
   - Your data: opened Your data
-- `013.png` large-text: Settings › Your data › Choose what to export (over the page)
+- `016.png` large-text: Settings › Your data › Choose what to export (over the page)
   - Choose what to export: opened a dialog
   - Choose what to import: opened another app or Android's own screen
-- `014.png` large-text: Settings › Your data › Transfer between devices
+- `017.png` large-text: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
-- `015.png` large-text: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+- `018.png` large-text: Settings › Your data › Transfer between devices › Save to a folder (over the page)
   - Save to a folder: changed the page
   - No password: opened another app or Android's own screen
-- `016.png` large-text: Settings › Your data › Transfer between devices › Share (over the page)
+- `019.png` large-text: Settings › Your data › Transfer between devices › Share (over the page)
   - Share: changed the page
-  - Send to a device nearby: did nothing on screen
-- `017.png` large-text: Settings › Your data › Transfer between devices › Protect it (over the page)
+- `020.png` large-text: Settings › Your data › Transfer between devices › Protect it (over the page)
   - Protect it: changed the page
   - From a file: did nothing on screen
   - (came back to Move your data, not Your data)
