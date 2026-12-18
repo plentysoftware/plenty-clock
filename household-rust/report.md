@@ -70,31 +70,25 @@ light: tab Stopwatch: Start > Settings (changed)
 ![light: tab Stopwatch: Start > Pause (changed)](shots/015-light-tab-stopwatch-start-pause-changed.png)  
 light: tab Stopwatch: Start > Pause (changed)
 
-![light: top bar Options](shots/016-light-top-bar-options.png)  
-light: top bar Options
-
-![light: top bar 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off](shots/017-light-top-bar-6-30-am-from-your-old-phone-alarm-monday-tuesd.png)  
-light: top bar 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off
-
-![light: settings](shots/018-light-settings.png)  
+![light: settings](shots/016-light-settings.png)  
 light: settings
 
 - Settings > Options: changed something on the page
 
-![Settings > Options (changed)](shots/019-settings-options-changed.png)  
+![Settings > Options (changed)](shots/017-settings-options-changed.png)  
 Settings > Options (changed)
 
-![Settings > 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off](shots/020-settings-6-30-am-from-your-old-phone-alarm-monday-tuesday-we.png)  
+![Settings > 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off](shots/018-settings-6-30-am-from-your-old-phone-alarm-monday-tuesday-we.png)  
 Settings > 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off
 
 - Settings > 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off: opened a new screen
 
-![Settings > 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm](shots/021-settings-6-30-am-from-your-old-phone-alarm-monday-tuesday-we.png)  
+![Settings > 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm](shots/019-settings-6-30-am-from-your-old-phone-alarm-monday-tuesday-we.png)  
 Settings > 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm
 
 - Settings > 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm: opened a new screen
 
-![Settings > 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm > Standard alarm](shots/022-settings-6-30-am-from-your-old-phone-alarm-monday-tuesday-we.png)  
+![Settings > 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm > Standard alarm](shots/020-settings-6-30-am-from-your-old-phone-alarm-monday-tuesday-we.png)  
 Settings > 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm > Standard alarm
 
 - Settings > 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm > Standard alarm: opened a new screen
@@ -103,19 +97,19 @@ Settings > 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thu
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:LNy42YkrTJJUf7dxu3oxPJR_jnAQz8LFH5DzsnkMuQa4ol1zPA", "dev__uQpsUiK.", "removed", null], ["s1:hfXbM3xt04TdNkZGl8Sp_WlkkY95tkPHf3UasBVgoHMCIvIaz-w", "dev_Uv0luCZM.", "on", null], ["s1:OMTg3vVc8oSBQQDBsn7-hYHnS8_ltfNGVIxXB9j_dNosUUWuS6Od2TTXW_8KgmQzdSnrsM3x", "dev_Txao6Ty0.", "on", null], ["s1:OMTg3vVc8oSBQQDBsn7-hYHnS8_ltfNGVIxXB9j_dNosUUWuS6Od2TTXW_8KgmQzdSnrsM3x", "dev_-QA9XO4C.", "on", null]], "records": {"alarms": {"dev_Txao6Ty0.": 5, "dev_Uv0luCZM.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:JwJJP-zZVdjITpUaUzhAxqYkPAvDszFNyIY3zqMyOdD3yIb1rQ", "dev_fpW8uO6I.", "removed", null], ["s1:BggbMNgy9w3WFz2-n0uzFdgj2yB1sq1Wl9uJ9MCv-HFvz1UX-54", "dev_i7ZM9ppc.", "on", null], ["s1:lGsANTesycT1Twj6RdItuITRkqtLZsqcxlwH8sz45vVkgAocf_T_Qjr0d2sgGftrpqE3uAob", "dev_RKxYtThb.", "on", null], ["s1:lGsANTesycT1Twj6RdItuITRkqtLZsqcxlwH8sz45vVkgAocf_T_Qjr0d2sgGftrpqE3uAob", "dev_yMbsKt4Y.", "on", null]], "records": {"alarms": {"dev_RKxYtThb.": 5, "dev_i7ZM9ppc.": 1}}}
 
 - screenshots allowed in org.plentysoftware.clock.debug before its first start (run-as)
 
-![reinstalled: first open 1](shots/023-reinstalled-first-open-1.png)  
+![reinstalled: first open 1](shots/021-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-![reinstalled: after Use Plenty Connect](shots/024-reinstalled-after-use-plenty-connect.png)  
+![reinstalled: after Use Plenty Connect](shots/022-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:LNy42YkrTJJUf7dxu3oxPJR_jnAQz8LFH5DzsnkMuQa4ol1zPA", "dev__uQpsUiK.", "removed", null], ["s1:hfXbM3xt04TdNkZGl8Sp_WlkkY95tkPHf3UasBVgoHMCIvIaz-w", "dev_Uv0luCZM.", "on", null], ["s1:OMTg3vVc8oSBQQDBsn7-hYHnS8_ltfNGVIxXB9j_dNosUUWuS6Od2TTXW_8KgmQzdSnrsM3x", "dev_Txao6Ty0.", "removed", "dev_-e-uBwBsojpA"], ["s1:OMTg3vVc8oSBQQDBsn7-hYHnS8_ltfNGVIxXB9j_dNosUUWuS6Od2TTXW_8KgmQzdSnrsM3x", "dev_-QA9XO4C.", "removed", "dev_-e-uBwBsojpA"], ["s1:OMTg3vVc8oSBQQDBsn7-hYHnS8_ltfNGVIxXB9j_dNosUUWuS6Od2TTXW_8KgmQzdSnrsM3x", "dev_-e-uBwBs.", "on", null]], "records": {"alarms": {"dev_-e-uBwBs.": 5, "dev_Uv0luCZM.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:JwJJP-zZVdjITpUaUzhAxqYkPAvDszFNyIY3zqMyOdD3yIb1rQ", "dev_fpW8uO6I.", "removed", null], ["s1:BggbMNgy9w3WFz2-n0uzFdgj2yB1sq1Wl9uJ9MCv-HFvz1UX-54", "dev_i7ZM9ppc.", "on", null], ["s1:lGsANTesycT1Twj6RdItuITRkqtLZsqcxlwH8sz45vVkgAocf_T_Qjr0d2sgGftrpqE3uAob", "dev_RKxYtThb.", "removed", "dev_JxzVdZ4zpk4r"], ["s1:lGsANTesycT1Twj6RdItuITRkqtLZsqcxlwH8sz45vVkgAocf_T_Qjr0d2sgGftrpqE3uAob", "dev_yMbsKt4Y.", "removed", "dev_JxzVdZ4zpk4r"], ["s1:lGsANTesycT1Twj6RdItuITRkqtLZsqcxlwH8sz45vVkgAocf_T_Qjr0d2sgGftrpqE3uAob", "dev_JxzVdZ4z.", "on", null]], "records": {"alarms": {"dev_JxzVdZ4z.": 5, "dev_i7ZM9ppc.": 1}}}
 
-![reinstalled: main screen](shots/025-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/023-reinstalled-main-screen.png)  
 reinstalled: main screen
 # The test household
 
@@ -134,5 +128,5 @@ reinstalled: main screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.34.0 on port 8787, data in /tmp/household-JPHUj7
+Plenty Connect 0.34.0 on port 8787, data in /tmp/household-PPtUMJ
 ```

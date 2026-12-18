@@ -1,9 +1,9 @@
 # household-rust: success
 
-- commit: 1965427550cf3ab01b9b764e6ecca44e24a2e40b
+- commit: 313a1b8829c653aea073a9840d705b7c5c4a710f
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-clock/actions/runs/50245121173
-- time: 2026-12-18T07:23:53Z
+- run: https://github.com/plentysoftware/plenty-clock/actions/runs/50262213464
+- time: 2026-12-18T09:24:24Z
 
 ## Errors
 ```
@@ -93,7 +93,7 @@ w: file:///home/runner/work/plenty-clock/plenty-clock/.household/plenty-connect/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797577858479.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797585067312.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-clock/plenty-clock/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -103,7 +103,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 2s
+BUILD SUCCESSFUL in 2m 33s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 - screenshots allowed in org.plentysoftware.clock.debug before its first start (run-as)
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:LNy42YkrTJJUf7dxu3oxPJR_jnAQz8LFH5DzsnkMuQa4ol1zPA", "dev__uQpsUiK.", "removed", null], ["s1:hfXbM3xt04TdNkZGl8Sp_WlkkY95tkPHf3UasBVgoHMCIvIaz-w", "dev_Uv0luCZM.", "on", null], ["s1:OMTg3vVc8oSBQQDBsn7-hYHnS8_ltfNGVIxXB9j_dNosUUWuS6Od2TTXW_8KgmQzdSnrsM3x", "dev_Txao6Ty0.", "on", null], ["s1:OMTg3vVc8oSBQQDBsn7-hYHnS8_ltfNGVIxXB9j_dNosUUWuS6Od2TTXW_8KgmQzdSnrsM3x", "dev_-QA9XO4C.", "on", null]], "records": {"alarms": {"dev_Txao6Ty0.": 5, "dev_Uv0luCZM.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:JwJJP-zZVdjITpUaUzhAxqYkPAvDszFNyIY3zqMyOdD3yIb1rQ", "dev_fpW8uO6I.", "removed", null], ["s1:BggbMNgy9w3WFz2-n0uzFdgj2yB1sq1Wl9uJ9MCv-HFvz1UX-54", "dev_i7ZM9ppc.", "on", null], ["s1:lGsANTesycT1Twj6RdItuITRkqtLZsqcxlwH8sz45vVkgAocf_T_Qjr0d2sgGftrpqE3uAob", "dev_RKxYtThb.", "on", null], ["s1:lGsANTesycT1Twj6RdItuITRkqtLZsqcxlwH8sz45vVkgAocf_T_Qjr0d2sgGftrpqE3uAob", "dev_yMbsKt4Y.", "on", null]], "records": {"alarms": {"dev_RKxYtThb.": 5, "dev_i7ZM9ppc.": 1}}}
 - screenshots allowed in org.plentysoftware.clock.debug before its first start (run-as)
-- uninstalled and installed again: {"devices": [["s1:LNy42YkrTJJUf7dxu3oxPJR_jnAQz8LFH5DzsnkMuQa4ol1zPA", "dev__uQpsUiK.", "removed", null], ["s1:hfXbM3xt04TdNkZGl8Sp_WlkkY95tkPHf3UasBVgoHMCIvIaz-w", "dev_Uv0luCZM.", "on", null], ["s1:OMTg3vVc8oSBQQDBsn7-hYHnS8_ltfNGVIxXB9j_dNosUUWuS6Od2TTXW_8KgmQzdSnrsM3x", "dev_Txao6Ty0.", "removed", "dev_-e-uBwBsojpA"], ["s1:OMTg3vVc8oSBQQDBsn7-hYHnS8_ltfNGVIxXB9j_dNosUUWuS6Od2TTXW_8KgmQzdSnrsM3x", "dev_-QA9XO4C.", "removed", "dev_-e-uBwBsojpA"], ["s1:OMTg3vVc8oSBQQDBsn7-hYHnS8_ltfNGVIxXB9j_dNosUUWuS6Od2TTXW_8KgmQzdSnrsM3x", "dev_-e-uBwBs.", "on", null]], "records": {"alarms": {"dev_-e-uBwBs.": 5, "dev_Uv0luCZM.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:JwJJP-zZVdjITpUaUzhAxqYkPAvDszFNyIY3zqMyOdD3yIb1rQ", "dev_fpW8uO6I.", "removed", null], ["s1:BggbMNgy9w3WFz2-n0uzFdgj2yB1sq1Wl9uJ9MCv-HFvz1UX-54", "dev_i7ZM9ppc.", "on", null], ["s1:lGsANTesycT1Twj6RdItuITRkqtLZsqcxlwH8sz45vVkgAocf_T_Qjr0d2sgGftrpqE3uAob", "dev_RKxYtThb.", "removed", "dev_JxzVdZ4zpk4r"], ["s1:lGsANTesycT1Twj6RdItuITRkqtLZsqcxlwH8sz45vVkgAocf_T_Qjr0d2sgGftrpqE3uAob", "dev_yMbsKt4Y.", "removed", "dev_JxzVdZ4zpk4r"], ["s1:lGsANTesycT1Twj6RdItuITRkqtLZsqcxlwH8sz45vVkgAocf_T_Qjr0d2sgGftrpqE3uAob", "dev_JxzVdZ4z.", "on", null]], "records": {"alarms": {"dev_JxzVdZ4z.": 5, "dev_i7ZM9ppc.": 1}}}
 1 problems
 ```
