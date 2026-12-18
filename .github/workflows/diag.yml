@@ -19,8 +19,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p apks out
-          gh release download v0.21.1 -R plentysoftware/plenty-camera -p '*x86_64.apk' -D apks
-          gh run download 50074759402 -R plentysoftware/plenty-camera -n plenty-camera-debug -D apks/cameradbg
+          gh run download 50245120876 -R plentysoftware/plenty-clock -n plenty-clock-debug -D apks/clock022
+          gh run download 50252380118 -R plentysoftware/plenty-camera -n plenty-camera-debug -D apks/camera022
           find apks -name '*.apk' | sort
       - name: Let the emulator use KVM
         run: |
@@ -38,6 +38,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: diag-camera-api${{ matrix.api }}
+          name: diag-022-api${{ matrix.api }}
           path: out
           retention-days: 5

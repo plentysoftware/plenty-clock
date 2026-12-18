@@ -4,7 +4,7 @@
 pkg="$1"; label="$2"; out="out/$label"; mkdir -p "$out"
 adb logcat -c
 adb shell monkey -p "$pkg" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
-sleep 12
+sleep 30
 pid1=$(adb shell pidof "$pkg" | tr -d '\r')
 adb shell uiautomator dump /sdcard/a.xml >/dev/null 2>&1; adb pull /sdcard/a.xml "$out/before.xml" >/dev/null 2>&1
 adb exec-out screencap -p > "$out/before.png"
