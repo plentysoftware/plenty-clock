@@ -1,15 +1,19 @@
 # household-rust: success
 
-- commit: 313a1b8829c653aea073a9840d705b7c5c4a710f
+- commit: 455839a1da01b03d421bcc627ae16b5229df7b4b
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-clock/actions/runs/50262213464
-- time: 2026-12-18T09:24:24Z
+- run: https://github.com/plentysoftware/plenty-clock/actions/runs/50373706033
+- time: 2026-12-18T19:55:48Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+w: file:///home/runner/work/plenty-clock/plenty-clock/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1344:50 'static field PROTOCOL: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-clock/plenty-clock/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1345:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-clock/plenty-clock/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1345:50 'static field CUSTOM_PROTOCOL: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-clock/plenty-clock/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/Converters.kt:41:34 Condition is always 'false'.
 w: file:///home/runner/work/plenty-clock/plenty-clock/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:21:97 Unchecked cast of 'MutableList<Contact?>' to 'ArrayList<Contact>'.
 w: file:///home/runner/work/plenty-clock/plenty-clock/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:78:46 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-clock/plenty-clock/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:150:67 Unchecked cast of 'MutableList<Long?>' to 'ArrayList<Long>'.
@@ -93,7 +97,7 @@ w: file:///home/runner/work/plenty-clock/plenty-clock/.household/plenty-connect/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797585067312.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797623178017.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-clock/plenty-clock/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -103,7 +107,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 33s
+BUILD SUCCESSFUL in 1m 57s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 - screenshots allowed in org.plentysoftware.clock.debug before its first start (run-as)
@@ -116,18 +120,14 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## light
 
-- light: main screen: opened 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off
-- light: tab Alarms: opened 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off
 - light: tab Stopwatch: opened Start
 - Settings > Options: changed something on the page
-- Settings > 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off: opened a new screen
-- Settings > 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm: opened a new screen
-- Settings > 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm > Standard alarm: opened a new screen
+- Settings > New alarm: opened a new screen
+- Settings > New alarm > Wake-up alarm: opened a new screen
+- Settings > New alarm > Wake-up alarm > Standard alarm: opened a new screen
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:JwJJP-zZVdjITpUaUzhAxqYkPAvDszFNyIY3zqMyOdD3yIb1rQ", "dev_fpW8uO6I.", "removed", null], ["s1:BggbMNgy9w3WFz2-n0uzFdgj2yB1sq1Wl9uJ9MCv-HFvz1UX-54", "dev_i7ZM9ppc.", "on", null], ["s1:lGsANTesycT1Twj6RdItuITRkqtLZsqcxlwH8sz45vVkgAocf_T_Qjr0d2sgGftrpqE3uAob", "dev_RKxYtThb.", "on", null], ["s1:lGsANTesycT1Twj6RdItuITRkqtLZsqcxlwH8sz45vVkgAocf_T_Qjr0d2sgGftrpqE3uAob", "dev_yMbsKt4Y.", "on", null]], "records": {"alarms": {"dev_RKxYtThb.": 5, "dev_i7ZM9ppc.": 1}}}
-- screenshots allowed in org.plentysoftware.clock.debug before its first start (run-as)
-- uninstalled and installed again: {"devices": [["s1:JwJJP-zZVdjITpUaUzhAxqYkPAvDszFNyIY3zqMyOdD3yIb1rQ", "dev_fpW8uO6I.", "removed", null], ["s1:BggbMNgy9w3WFz2-n0uzFdgj2yB1sq1Wl9uJ9MCv-HFvz1UX-54", "dev_i7ZM9ppc.", "on", null], ["s1:lGsANTesycT1Twj6RdItuITRkqtLZsqcxlwH8sz45vVkgAocf_T_Qjr0d2sgGftrpqE3uAob", "dev_RKxYtThb.", "removed", "dev_JxzVdZ4zpk4r"], ["s1:lGsANTesycT1Twj6RdItuITRkqtLZsqcxlwH8sz45vVkgAocf_T_Qjr0d2sgGftrpqE3uAob", "dev_yMbsKt4Y.", "removed", "dev_JxzVdZ4zpk4r"], ["s1:lGsANTesycT1Twj6RdItuITRkqtLZsqcxlwH8sz45vVkgAocf_T_Qjr0d2sgGftrpqE3uAob", "dev_JxzVdZ4z.", "on", null]], "records": {"alarms": {"dev_JxzVdZ4z.": 5, "dev_i7ZM9ppc.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:GgxVVnCxINnI2Ql_aSKQo1CjYfKFp1OFlh1hZ2aOAv6CxzbKHA", "dev_5B3wUOqi.", "removed", null], ["s1:TI862hq8dAI9TV7ID37ZCzwGe7eB0P--G9XnIls1c77YDKTvpdA", "dev_KytS_vJE.", "on", null]], "records": {"alarms": {"dev_5B3wUOqi.": 1, "dev_KytS_vJE.": 1}}}
 1 problems
 ```
