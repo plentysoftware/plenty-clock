@@ -48,7 +48,7 @@ Plenty Clock has your alarms, timers, stopwatch and world clocks in one simple a
 ## What it does
 
 - **Wake-up and standard alarms**: A wake-up alarm has a colourful sleep wheel (green for 7 to 9 hours, yellow a bit under, red well under), bedtimes between sleep cycles and a bedtime reminder. A standard alarm is for everything else.
-- **Alarms your way**: Repeat on the days you pick, or ring on a set date. Your own sound (wake-up music from Plenty Music is coming back soon: until then such an alarm rings with the phone's alarm sound), getting louder slowly, five vibration patterns, snooze length, a snooze limit and snoozes that get shorter.
+- **Alarms your way**: Repeat on the days you pick, or ring on a set date. Your own sound (one of the phone's or a file of your own), getting louder slowly, five vibration patterns, snooze length, a snooze limit and snoozes that get shorter.
 - **Groups and pausing**: Put alarms in groups ("Work week", "Night shift") and turn a whole group on or off. Pause every alarm until a day you pick, skip public holidays, or turn off just the next ring from the "upcoming alarm" notice.
 - **Prove you're awake**: Type a word (or shake the phone) before an alarm stops, slide to stop so a sleepy tap can't, and "Are you awake?" a few minutes later.
 - **Morning read-out**: After a wake-up alarm, a good morning read aloud: the date, the weather, today's calendar and to-dos, your next alarm and a thought for the day.
@@ -110,7 +110,7 @@ In **Settings › Permissions**, allow **exact alarms** (rings at exactly the ri
 <details>
 <summary><b>Can I wake up to my music?</b></summary>
 
-Yes, with Plenty Music installed: pick a playlist as the alarm's sound.
+Yes, with a song file on your phone: pick it as the alarm's sound. Playlists from Plenty Music aren't in this version.
 
 </details>
 
