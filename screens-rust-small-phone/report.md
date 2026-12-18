@@ -130,7 +130,7 @@ Made-up content: tools/screens-before.sh (done).
 - `057.png` small-phone: Settings › Waking up › Morning read-out. Off › Your next alarm (switched)
   - Your next alarm: switched on, then back
 - `058.png` small-phone: Settings › Waking up › Morning read-out. Off › A thought for the day (switched)
-  - A thought for the day: switched on, then back
+  - A thought for the day: switched (no change shown), then back
 - `059.png` small-phone: Settings › Waking up › Morning read-out. Off › Your name, None (over the page)
   - Your name, None: opened a dialog
 - `060.png` small-phone: Settings › Waking up › Morning read-out. Off › Voice, The most natural one on the phone (over the page)
@@ -148,7 +148,7 @@ Made-up content: tools/screens-before.sh (done).
 - `065.png` small-phone: Settings › Nightstand
   - Nightstand: opened Nightstand
 - `066.png` small-phone: Settings › Nightstand › Open nightstand
-  - Open nightstand: opened 9:42 pm, Friday 18 December.
+  - Open nightstand: opened 11:13 pm, Friday 18 December.
 - `067.png` small-phone: Settings › Nightstand › Red numbers (switched)
   - Red numbers: switched on, then back
 - `068.png` small-phone: Settings › Nightstand › Brightness, 30% (a list of 9)
@@ -172,9 +172,10 @@ Made-up content: tools/screens-before.sh (done).
   - Bedtime reminders: opened another app or Android's own screen
   - Missed alarms: opened another app or Android's own screen
   - Interval timer: opened another app or Android's own screen
-  - Morning read-out: opened another app or Android's own screen
+- `075.png` small-phone: Settings › Notifications › Morning read-out (switched)
+  - Morning read-out: switched (no change shown), then back
   - Notification settings: opened another app or Android's own screen
-- `075.png` small-phone: Settings › Permissions
+- `076.png` small-phone: Settings › Permissions
   - Permissions: opened Permissions
   - Notifications, Allowed. Alarms and timers ring through a notification: opened another app or Android's own screen
   - Alarms over the lock screen, Allowed. So a ringing alarm fills the screen: opened another app or Android's own screen
@@ -182,70 +183,70 @@ Made-up content: tools/screens-before.sh (done).
   - Battery, Not allowed. So battery saving never holds an alarm back: opened another app or Android's own screen
   - Calendar, Not allowed. The next event, skipping holidays and the read-out: opened another app or Android's own screen
   - App permissions: opened another app or Android's own screen
-- `076.png` small-phone: Settings › Make it yours
+- `077.png` small-phone: Settings › Make it yours
   - Make it yours: opened Make it yours
-- `077.png` small-phone: Settings › Make it yours › Theme, Follow phone (over the page)
+- `078.png` small-phone: Settings › Make it yours › Theme, Follow phone (over the page)
   - Theme, Follow phone: opened a dialog
-- `078.png` small-phone: Settings › Make it yours › App colour (a list of 10)
+- `079.png` small-phone: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
-- `079.png` small-phone: Settings › Make it yours › Accent (a list of 10)
+- `080.png` small-phone: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `080.png` small-phone: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `081.png` small-phone: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `081.png` small-phone: Settings › Make it yours › Home Assistant colour (over the page)
+- `082.png` small-phone: Settings › Make it yours › Home Assistant colour (over the page)
   - Home Assistant colour: opened a dialog
-- `082.png` small-phone: Settings › Make it yours › Style, Plenty (over the page)
+- `083.png` small-phone: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
   - Corners, Round: did nothing on screen
-- `083.png` small-phone: Settings › Make it yours › Spacing, Normal (over the page)
+- `084.png` small-phone: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-- `084.png` small-phone: Settings › Make it yours › Names under the tabs, Always (over the page)
+- `085.png` small-phone: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
   - Accessibility: did nothing on screen
-- `085.png` small-phone: Settings › Language and region
+- `086.png` small-phone: Settings › Language and region
   - Language and region: opened Language and region
-- `086.png` small-phone: Settings › Language and region › Language, English (over the page)
+- `087.png` small-phone: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `087.png` small-phone: Settings › Language and region › Region, As the phone: Australia (a list of 9)
+- `088.png` small-phone: Settings › Language and region › Region, As the phone: Australia (a list of 9)
   - Region, As the phone: Australia: opened a list of 9 choices
-- `088.png` small-phone: Settings › Language and region › Format
+- `089.png` small-phone: Settings › Language and region › Format
   - Format: opened Format
-- `089.png` small-phone: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+- `090.png` small-phone: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `090.png` small-phone: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `091.png` small-phone: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `091.png` small-phone: Settings › Language and region › Format › Currency, Region default: AUD (a list of 9)
+- `092.png` small-phone: Settings › Language and region › Format › Currency, Region default: AUD (a list of 9)
   - Currency, Region default: AUD: opened a list of 9 choices
-- `092.png` small-phone: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `093.png` small-phone: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `093.png` small-phone: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `094.png` small-phone: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `094.png` small-phone: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (a list of 9)
+- `095.png` small-phone: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (a list of 9)
   - Date format, Region default: 18/12/2026: opened a list of 9 choices
-- `095.png` small-phone: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+- `096.png` small-phone: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `096.png` small-phone: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+- `097.png` small-phone: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `097.png` small-phone: Settings › Format
+- `098.png` small-phone: Settings › Format
   - Format: opened Format
-- `098.png` small-phone: Settings › Privacy and security
+- `099.png` small-phone: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `099.png` small-phone: Settings › Privacy and security › App lock, Off (a list of 16)
+- `100.png` small-phone: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
-- `100.png` small-phone: Settings › Privacy and security › Hide from screenshots (switched)
+- `101.png` small-phone: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `101.png` small-phone: Settings › Privacy and security › Offline mode (switched)
+- `102.png` small-phone: Settings › Privacy and security › Offline mode (switched)
   - Offline mode: switched on, then back
-- `102.png` small-phone: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+- `103.png` small-phone: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
   - Use a proxy or Tor, Off: opened a dialog
   - What this app sent. Nothing this month: did nothing on screen
-- `103.png` small-phone: Settings › Help (over the page)
+- `104.png` small-phone: Settings › Help (over the page)
   - Help: opened a dialog
-- `104.png` small-phone: Settings › About
+- `105.png` small-phone: Settings › About
   - About: opened About
-- `105.png` small-phone: Settings › About › App version, 0.22.0 (over the page)
+- `106.png` small-phone: Settings › About › App version, 0.22.0 (over the page)
   - App version, 0.22.0: changed the page
-- `106.png` small-phone: Settings › About › Core version, 0.33.0 (over the page)
+- `107.png` small-phone: Settings › About › Core version, 0.33.0 (over the page)
   - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen

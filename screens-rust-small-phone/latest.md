@@ -1,9 +1,9 @@
 # screens-rust-small-phone: success
 
-- commit: 4175b8f3195b1b34b9c29c7725acca980e4b9087
+- commit: 061ff5282c89332515fcdd80bcba4e95e1bc5c7c
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-clock/actions/runs/50379941361
-- time: 2026-12-18T22:08:15Z
+- run: https://github.com/plentysoftware/plenty-clock/actions/runs/50402673391
+- time: 2026-12-18T23:39:01Z
 
 ## Errors
 ```
@@ -129,5 +129,5 @@ walk: small-phone: Settings › About › What's new
 walk: small-phone: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: small-phone: Settings › About › Privacy
 walk: small-phone: Settings › Plenty Software
-106 screenshots, 0 problems: out/report.md
+107 screenshots, 0 problems: out/report.md
 ```
