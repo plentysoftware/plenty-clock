@@ -1,12 +1,14 @@
 // Plenty Clock (design handover 1.0.0): the four tabs, the Alarms tab, the alarm editor with the sleep wheel,
 // Settings, first open and the recycle bin, made from plenty-ui pieces. The alarm card and the sleep wheel are
 // Clock's own (no other app has them), drawn only in PlentyTheme's colours and sizes, with the sleep zones' colours.
+import { PlentyJoin, JoinStart, HelpScreen, HelpItem, FeedbackScreen } from "@plenty/plenty.slint";
 import { PlentyTheme, PlentyWindow, ColourPicker, LockScreen, SwitchRow, SelectBar, BarAction, FirstOpen, TextBox, Chip, Point, SettingsList, SettingsSectionData, SettingsRowData, TopBar, Card, Dialog, Choice, Message, SettingsPage, IconButton, PlentyMenu, MenuItem, RecycleBin, BinItem, ScreenshotBlocked, BottomBar, Tab, PinnedItems, PinnedItem, GroupLabel, WarningCard, Segmented, DayCircles, DayData, Switch, Row, Button, MainAction, SectionTitle, TimePicker, DatePicker, EmptyScreen } from "@plenty/plenty.slint";
 import { ScrollView } from "std-widgets.slint";
 import { WorldTab, TimerTab, StopwatchTab, RingScreen, AwakeScreen, Nightstand, CityPicker, CityItem, TimerItem, LapItem, SavedItem } from "phase2.slint";
 import { WorldG, TimerG, WatchG, RingG, AwakeG, NightG, PlacesG } from "phase2-globals.slint";
 import { P3G, PickItem, JoinPage, PickDialog, PasswordDialog, OpenLockedDialog, SendOnce } from "phase3.slint";
 export { PlentyTheme, SettingsSectionData, SettingsRowData, Point, BinItem, PinnedItem, DayData, MenuItem, Tab }
+export { PlentyJoin, HelpItem }
 export { WorldG, TimerG, WatchG, RingG, AwakeG, NightG, PlacesG, CityItem, TimerItem, LapItem, SavedItem }
 export { P3G, PickItem }
 
@@ -246,16 +248,30 @@ component EditCard inherits VerticalLayout {
     }
 }
 
+// Help and Send feedback (Plenty Core 0.33.0): the app's own Help page and the feedback form, over everything, filled
+// by crate::help (Help opened the GitHub README in another app before)
+export global HelpG {
+    in-out property <bool> help;
+    in-out property <bool> feedback;
+    in property <[HelpItem]> items;
+    in property <string> details;
+    callback web();
+    callback send(bool, string, bool);
+}
+
 export component ClockWindow inherits PlentyWindow {
     title: "Plenty Clock";
     // Back: the lock, the menu or a dialog first, then choosing, then the screen (Settings a page at a time)
-    depth: root.lock-shown ? (root.lock-can-cancel ? 1 : 0)
+    depth: (PlentyJoin.open ? 1 : 0) + (HelpG.help || HelpG.feedback ? 1 : 0) + (root.lock-shown ? (root.lock-can-cancel ? 1 : 0)
         : (root.menu != 0 ? 1 : 0) + (root.dialog != 0 ? 1 : 0)
         + (root.screen == 0 && root.selecting ? 1 : 0)
         + (root.screen == 0 && root.tab != 0 ? 1 : 0)
-        + (root.screen != 0 && root.screen != 2 ? 1 : 0);
+        + (root.screen != 0 && root.screen != 2 ? 1 : 0));
     go-back => {
-        if (root.lock-shown) { root.lock-cancel(); }
+        if (PlentyJoin.open) { PlentyJoin.tapped("back"); }
+        else if (HelpG.feedback) { HelpG.feedback = false; HelpG.help = true; }
+        else if (HelpG.help) { HelpG.help = false; }
+        else if (root.lock-shown) { root.lock-cancel(); }
         else if (root.menu != 0) { root.menu = 0; }
         else if (root.dialog != 0) { root.dialog = 0; root.dialog-closed(); }
         else if (root.screen == 0 && root.selecting) { root.select-close(); }
@@ -1100,4 +1116,22 @@ export component ClockWindow inherits PlentyWindow {
         fingerprint => { root.lock-fingerprint(); }
         cancel => { root.lock-cancel(); }
     }
+    // Help and Send feedback, then Join Plenty Connect (Plenty Core 0.33.0's one join flow), over everything
+    if HelpG.help: HelpScreen {
+        width: parent.width;
+        height: parent.height;
+        items: HelpG.items;
+        go-back => { HelpG.help = false; }
+        web => { HelpG.web(); }
+        feedback => { HelpG.help = false; HelpG.feedback = true; }
+    }
+    if HelpG.feedback: FeedbackScreen {
+        width: parent.width;
+        height: parent.height;
+        details: HelpG.details;
+        go-back => { HelpG.feedback = false; }
+        email(m, d) => { HelpG.send(true, m, d); }
+        github(m, d) => { HelpG.send(false, m, d); }
+    }
+    if PlentyJoin.open: JoinStart { }
 }

@@ -411,33 +411,6 @@ pub(crate) fn action(
                 "keep",
             );
         }
-        "scan" => {
-            let wk = win.as_weak();
-            phone.scan_code(
-                word("plenty_connect_scan"),
-                Box::new(move |code| {
-                    let Some(code) = code else { return };
-                    later(wk, move |win, st, phone| got_link(win, st, phone, &code));
-                }),
-            );
-        }
-        "paste" => {
-            let mut s = st.borrow_mut();
-            // the clipboard only when it holds a join link
-            let now = phone
-                .paste()
-                .filter(|t| JoinLink::parse(t.trim()).is_some())
-                .unwrap_or_default();
-            crate::ask_text(
-                win,
-                &mut s,
-                "join_link",
-                &w("plenty_connect_paste"),
-                &w("plenty_connect_paste"),
-                "plentyconnect:…",
-                &now,
-            );
-        }
         "connect_this" => connect_through_family(win, st, phone),
         "choose_export" => {
             let parts = yours::parts();
@@ -727,10 +700,15 @@ fn after_sync(win: &ClockWindow, s: &mut St, phone: &dyn AppPhone) {
 }
 
 fn got_link(win: &ClockWindow, st: &Rc<RefCell<St>>, phone: &dyn AppPhone, text: &str) {
-    let Some(link) = JoinLink::parse(text.trim()) else {
+    let Some(link) = JoinLink::read(text) else {
         say(win, Some(word("plenty_connect_bad_link").to_string()));
         return;
     };
+    got_join_link(win, st, phone, link);
+}
+
+/// The join screen for a link (scanned, pasted, or opened from outside): who it joins as, then Join.
+fn got_join_link(win: &ClockWindow, st: &Rc<RefCell<St>>, phone: &dyn AppPhone, link: JoinLink) {
     let mut s = st.borrow_mut();
     s.p3.link = Some(link.clone());
     show_join(win, &link, None, &plenty_ui::join::State::Checking);
@@ -865,19 +843,29 @@ fn connect_through_family(win: &ClockWindow, st: &Rc<RefCell<St>>, phone: &dyn A
             return;
         }
     };
+    drop(s);
+    join_family(win, st, phone, link, status.house.clone());
+}
+
+/// Joins straight away as the same person as the Plenty app here that's joined ("Yes, use Plenty Connect"), then
+/// the first sync.
+fn join_family(
+    win: &ClockWindow,
+    st: &Rc<RefCell<St>>,
+    phone: &dyn AppPhone,
+    link: JoinLink,
+    house: Option<String>,
+) {
+    let mut s = st.borrow_mut();
     let (Some(c), Some(store)) = (client(&mut s, phone), s.clock.store()) else {
         return;
     };
     say(
         win,
-        Some(plenty_ui::join::welcome_back_said(
-            status.house.as_deref(),
-            None,
-        )),
+        Some(plenty_ui::join::welcome_back_said(house.as_deref(), None)),
     );
     let device = phone.device_name();
     let dev = phone.device_dir();
-    let house = status.house.clone();
     let wk = win.as_weak();
     std::thread::spawn(move || {
         let result = c
@@ -912,37 +900,38 @@ fn connect_through_family(win: &ClockWindow, st: &Rc<RefCell<St>>, phone: &dyn A
     });
 }
 
-/// First open: "Use Plenty Connect?" instead of the one screen, when another Plenty app here is joined.
-pub(crate) fn first_open(win: &ClockWindow, st: &Rc<RefCell<St>>, phone: &dyn AppPhone) {
-    let here = phone.joined_here();
-    st.borrow_mut().p3.here = Some(here.clone());
-    let Some((pkg, status)) = here else { return };
-    let app = phone
-        .app_label(&pkg)
-        .unwrap_or_else(|| "Plenty Connect".into());
+/// Join Plenty Connect, the one join flow (Plenty Core 0.33.0): "Use Plenty Connect?" when another Plenty app here is
+/// joined, else Scan the QR code and Paste a join link; the camera is asked for only when Scan is tapped. From first
+/// open's Join Plenty Connect and Settings › Plenty Connect.
+pub(crate) fn open_join(win: &ClockWindow) {
+    let Some((st, phone)) = CTX.with(|c| c.borrow().clone()) else {
+        return;
+    };
+    let (st1, p1) = (st.clone(), phone.clone());
+    let joined = Box::new(move || {
+        st1.try_borrow_mut()
+            .ok()
+            .and_then(|mut s| client(&mut s, p1.as_ref()))
+            .is_some_and(|c| c.is_joined() && !c.needs_rejoin())
+    });
+    let weak = win.as_weak();
+    let (st2, p2) = (st.clone(), phone.clone());
+    let act = Box::new(move |link: JoinLink, now: bool| -> Result<(), String> {
+        let win = weak.upgrade().ok_or_else(String::new)?;
+        if now {
+            join_family(&win, &st2, p2.as_ref(), link, None);
+        } else {
+            got_join_link(&win, &st2, p2.as_ref(), link);
+        }
+        Ok(())
+    });
     let syncs: Vec<String> = clock::sync::SendKind::ALL
         .iter()
         .map(|k| k.words())
         .collect();
-    let fo = plenty_ui::first_open::use_connect(
-        &plenty_ui::first_open::JoinedHere {
-            app,
-            house: status.house.clone().unwrap_or_default(),
-            person: status.person.clone(),
-        },
-        &w("app_home_name"),
-        &syncs,
-    );
-    win.set_fo_title(fo.title.into());
-    win.set_fo_body(fo.body.into());
-    win.set_fo_tagline(fo.tagline.into());
-    win.set_fo_main(fo.main.into());
-    win.set_fo_second(fo.second.into());
-    win.set_fo_third("".into());
-    win.set_fo_link("".into());
-    win.set_fo_card_title(fo.card_title.into());
-    win.set_fo_card_lines(crate::strings(fo.card_lines));
-    win.set_fo_connect(true);
+    if let Some(host) = phone.join_host(&w("app_name"), joined, act, syncs) {
+        crate::join_open(win, host);
+    }
 }
 
 /// "No, set it up another way": back to the one screen.
