@@ -2,6 +2,7 @@
 
 ## Problems
 
+- Reinstall: the new install didn't get a device of its own (it would write over the old install's things)
 - Leave and join again: no Plenty Connect page in Settings
 - screenshots allowed in org.plentysoftware.clock before its first start (su)
 
@@ -25,76 +26,73 @@ Plenty Connect app: joined
 ![light: first open 1](shots/002-light-first-open-1.png)  
 light: first open 1
 
-![light: after Use Plenty Connect](shots/003-light-after-use-plenty-connect.png)  
-light: after Use Plenty Connect
-
-![light: main screen](shots/004-light-main-screen.png)  
+![light: main screen](shots/003-light-main-screen.png)  
 light: main screen
 
-![light: main screen: 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off](shots/005-light-main-screen-6-30-am-from-your-old-phone-alarm-monday-t.png)  
+![light: main screen: 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off](shots/004-light-main-screen-6-30-am-from-your-old-phone-alarm-monday-t.png)  
 light: main screen: 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off
 
 - light: main screen: opened 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off
 
-![light: main screen: 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm (changed)](shots/006-light-main-screen-6-30-am-from-your-old-phone-alarm-monday-t.png)  
+![light: main screen: 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm (changed)](shots/005-light-main-screen-6-30-am-from-your-old-phone-alarm-monday-t.png)  
 light: main screen: 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm (changed)
 
-![light: tab Alarms](shots/007-light-tab-alarms.png)  
+![light: tab Alarms](shots/006-light-tab-alarms.png)  
 light: tab Alarms
 
-![light: tab Alarms: 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off](shots/008-light-tab-alarms-6-30-am-from-your-old-phone-alarm-monday-tu.png)  
+![light: tab Alarms: 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off](shots/007-light-tab-alarms-6-30-am-from-your-old-phone-alarm-monday-tu.png)  
 light: tab Alarms: 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off
 
 - light: tab Alarms: opened 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off
 
-![light: tab Alarms: 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm (changed)](shots/009-light-tab-alarms-6-30-am-from-your-old-phone-alarm-monday-tu.png)  
+![light: tab Alarms: 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm (changed)](shots/008-light-tab-alarms-6-30-am-from-your-old-phone-alarm-monday-tu.png)  
 light: tab Alarms: 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm (changed)
 
-![light: tab World](shots/010-light-tab-world.png)  
+![light: tab World](shots/009-light-tab-world.png)  
 light: tab World
 
-![light: tab Timer](shots/011-light-tab-timer.png)  
+![light: tab Timer](shots/010-light-tab-timer.png)  
 light: tab Timer
 
-![light: tab Stopwatch](shots/012-light-tab-stopwatch.png)  
+![light: tab Stopwatch](shots/011-light-tab-stopwatch.png)  
 light: tab Stopwatch
 
-![light: tab Stopwatch: Start](shots/013-light-tab-stopwatch-start.png)  
+![light: tab Stopwatch: Start](shots/012-light-tab-stopwatch-start.png)  
 light: tab Stopwatch: Start
 
 - light: tab Stopwatch: opened Start
 
-![light: tab Stopwatch: Start > Settings (changed)](shots/014-light-tab-stopwatch-start-settings-changed.png)  
+![light: tab Stopwatch: Start > Settings (changed)](shots/013-light-tab-stopwatch-start-settings-changed.png)  
 light: tab Stopwatch: Start > Settings (changed)
 
-![light: tab Stopwatch: Start > Pause (changed)](shots/015-light-tab-stopwatch-start-pause-changed.png)  
+![light: tab Stopwatch: Start > Pause (changed)](shots/014-light-tab-stopwatch-start-pause-changed.png)  
 light: tab Stopwatch: Start > Pause (changed)
 
-![light: top bar Options](shots/016-light-top-bar-options.png)  
+![light: top bar Options](shots/015-light-top-bar-options.png)  
 light: top bar Options
 
-![light: top bar 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off](shots/017-light-top-bar-6-30-am-from-your-other-phone-alarm-monday-tue.png)  
+![light: top bar 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off](shots/016-light-top-bar-6-30-am-from-your-other-phone-alarm-monday-tue.png)  
 light: top bar 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off
 
-![light: settings](shots/018-light-settings.png)  
+![light: settings](shots/017-light-settings.png)  
 light: settings
 
 - Settings > Options: changed something on the page
 
-![Settings > Options (changed)](shots/019-settings-options-changed.png)  
+![Settings > Options (changed)](shots/018-settings-options-changed.png)  
 Settings > Options (changed)
 
-![Settings > 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off](shots/020-settings-6-30-am-from-your-other-phone-alarm-monday-tuesday-.png)  
+![Settings > 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off](shots/019-settings-6-30-am-from-your-other-phone-alarm-monday-tuesday-.png)  
 Settings > 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off
 
 - Settings > 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off: opened a new screen
 
-![Settings > 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm](shots/021-settings-6-30-am-from-your-other-phone-alarm-monday-tuesday-.png)  
+![Settings > 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm](shots/020-settings-6-30-am-from-your-other-phone-alarm-monday-tuesday-.png)  
 Settings > 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm
 
 - Settings > 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm: opened a new screen
 
-![Settings > 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm > Standard alarm](shots/022-settings-6-30-am-from-your-other-phone-alarm-monday-tuesday-.png)  
+![Settings > 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm > Standard alarm](shots/021-settings-6-30-am-from-your-other-phone-alarm-monday-tuesday-.png)  
 Settings > 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm > Standard alarm
 
 - Settings > 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm > Standard alarm: opened a new screen
@@ -103,19 +101,16 @@ Settings > 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, T
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:EcHL6WaQj_HVaJppXYa-zdw9U8iRo4hkszlxoGZdxP2aQsqYxw", "dev_VV8S3-oU.", "removed", null], ["s1:FsLeeKeQJkg8gMoMLXdVRtTMrVx9lfBK-PXdJo9fbj3uMkDPeQs", "dev_CtGQrTiu.", "on", null], ["s1:zBFG30gqD1ZkBAd089-J6hjugkq0gwuf4vYe_yIgrqCSWOKRpFcxYxK-Zy6CakyN9Hzmytvu", "dev_qyIlf60q.", "on", null], ["s1:zBFG30gqD1ZkBAd089-J6hjugkq0gwuf4vYe_yIgrqCSWOKRpFcxYxK-Zy6CakyN9Hzmytvu", "dev_1J2xDnX3.", "on", null]], "records": {"alarms": {"dev_CtGQrTiu.": 1, "dev_qyIlf60q.": 5}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:zoWGXQklY7WMD1zr83eWsLWlG_wc3BOv0d0HRGKNx8HkEpKWVQ", "dev_FLhJE41V.", "removed", null], ["s1:B4o6GbeIl8B3kTI70aYozsDVCONtgFGqs2YuXVntKXOCTo5TvrE", "dev_tqU_89kP.", "on", null], ["s1:SQi5W8Xl15XQs7KbrUiwRNg39CtnImkLnz-0JylMhl1ipEmdLjbPQXqCnVMzGYqCH74nlalD", "dev_veiMyLjY.", "on", null]], "records": {"alarms": {"dev_tqU_89kP.": 1, "dev_veiMyLjY.": 5}}}
 
 - screenshots allowed in org.plentysoftware.clock before its first start (su)
 
-![reinstalled: first open 1](shots/023-reinstalled-first-open-1.png)  
+![reinstalled: first open 1](shots/022-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-![reinstalled: after Use Plenty Connect](shots/024-reinstalled-after-use-plenty-connect.png)  
-reinstalled: after Use Plenty Connect
+- uninstalled and installed again: {"devices": [["s1:zoWGXQklY7WMD1zr83eWsLWlG_wc3BOv0d0HRGKNx8HkEpKWVQ", "dev_FLhJE41V.", "removed", null], ["s1:B4o6GbeIl8B3kTI70aYozsDVCONtgFGqs2YuXVntKXOCTo5TvrE", "dev_tqU_89kP.", "on", null], ["s1:SQi5W8Xl15XQs7KbrUiwRNg39CtnImkLnz-0JylMhl1ipEmdLjbPQXqCnVMzGYqCH74nlalD", "dev_veiMyLjY.", "on", null]], "records": {"alarms": {"dev_tqU_89kP.": 1, "dev_veiMyLjY.": 5}}}
 
-- uninstalled and installed again: {"devices": [["s1:EcHL6WaQj_HVaJppXYa-zdw9U8iRo4hkszlxoGZdxP2aQsqYxw", "dev_VV8S3-oU.", "removed", null], ["s1:FsLeeKeQJkg8gMoMLXdVRtTMrVx9lfBK-PXdJo9fbj3uMkDPeQs", "dev_CtGQrTiu.", "on", null], ["s1:zBFG30gqD1ZkBAd089-J6hjugkq0gwuf4vYe_yIgrqCSWOKRpFcxYxK-Zy6CakyN9Hzmytvu", "dev_qyIlf60q.", "removed", "dev_jw__WrL4Lb0E"], ["s1:zBFG30gqD1ZkBAd089-J6hjugkq0gwuf4vYe_yIgrqCSWOKRpFcxYxK-Zy6CakyN9Hzmytvu", "dev_1J2xDnX3.", "removed", "dev_jw__WrL4Lb0E"], ["s1:zBFG30gqD1ZkBAd089-J6hjugkq0gwuf4vYe_yIgrqCSWOKRpFcxYxK-Zy6CakyN9Hzmytvu", "dev_jw__WrL4.", "on", null]], "records": {"alarms": {"dev_CtGQrTiu.": 1, "dev_jw__WrL4.": 5}}}
-
-![reinstalled: main screen](shots/025-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/023-reinstalled-main-screen.png)  
 reinstalled: main screen
 # The test household
 
@@ -134,5 +129,5 @@ reinstalled: main screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.34.0 on port 8787, data in /tmp/household-PmIeaD
+Plenty Connect 0.34.0 on port 8787, data in /tmp/household-YGSdJl
 ```
