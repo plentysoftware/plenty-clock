@@ -354,6 +354,8 @@ pub(crate) fn ring_check(win: &ClockWindow, st: &mut St, phone: &dyn AppPhone) -
             phone.over_lock(true);
             show_ring(win, st, phone);
             win.set_screen(10);
+            // waking up to Plenty Music: Clock's own ringing screen asks Music to play now
+            phone.hand_over();
             win.set_live(500);
             true
         }

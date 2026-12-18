@@ -415,7 +415,7 @@ impl crate::AppPhone for Android {
         join: Box<dyn Fn(plenty_sync::link::JoinLink, bool) -> Result<(), String>>,
         syncs: Vec<String>,
     ) -> Option<std::rc::Rc<dyn plenty_ui::join_start::Host>> {
-        let host = plenty_shell::join::ShellJoin::new(self.0, app, move || joined(), move |l, now| join(l, now))
+        let host = plenty_shell::join::ShellJoin::new(self.0, app, joined, join)
             .with_syncs(syncs);
         Some(std::rc::Rc::new(host))
     }
@@ -454,6 +454,30 @@ impl crate::AppPhone for Android {
     }
     fn copy(&self, text: &str) {
         let _ = plenty_shell::files::copy_text(self.0, "Plenty Clock", text);
+    }
+    fn music_can_wake(&self) -> bool {
+        plenty_shell::apps::can_answer(
+            self.0,
+            plenty_shell::alarm::MUSIC_PACKAGE,
+            plenty_shell::alarm::MUSIC_PICK,
+        )
+    }
+    fn pick_music(&self, then: Box<dyn FnOnce(Option<(String, String)>) + Send>) {
+        let what = plenty_shell::files::Pick::Family {
+            package: plenty_shell::alarm::MUSIC_PACKAGE.into(),
+            action: plenty_shell::alarm::MUSIC_PICK.into(),
+            extras: vec![],
+        };
+        let _ = plenty_shell::files::pick(self.0, &what, move |got| {
+            let answer = plenty_shell::apps::answer(got.as_deref());
+            then(answer.and_then(|a| {
+                let play = a.get("play")?.trim().to_string();
+                (!play.is_empty()).then(|| (play, a.get("name").cloned().unwrap_or_default()))
+            }));
+        });
+    }
+    fn hand_over(&self) {
+        let _ = plenty_shell::ring::hand_over(self.0);
     }
     fn pick_sound(&self, file: bool, current: Option<String>, then: crate::Picked) {
         let r = if file {

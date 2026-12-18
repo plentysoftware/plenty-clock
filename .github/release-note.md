@@ -11,8 +11,8 @@ Fixed:
 
 New:
 
+- **Wake up to Plenty Music** again, as before 0.21.0: choose a playlist, your liked songs or a mix for an alarm (its Sound, Music from Plenty Music). It gets louder slowly, a snooze pauses it, and if Music can't play within 15 seconds the alarm sound rings instead.
 - **Privacy and security**: offline mode (nothing leaves the phone), a proxy or Tor for outside services, and What this app sent (every outside address this month, how often and when). **About** says whether this is Plenty Software's own build (Is this app genuine?).
 - **About** shows the version of the shared Plenty code, and Privacy is the last row.
 - **Large text**: the first screen's buttons scroll with the words, and the bottom bar's labels aren't cut short.
 
-Still to come: wake-up music from **Plenty Music**. An alarm set to Plenty Music rings with the phone's alarm sound until a later update brings it back.

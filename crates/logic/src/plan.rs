@@ -10,7 +10,7 @@ use clock::schedule::{next_at, Rules};
 use clock::vibes::Vibe;
 use jiff::civil::Date;
 use jiff::tz::TimeZone;
-use plenty_shell::alarm::{Ring, Vibration};
+use plenty_shell::alarm::{HandOver, Ring, Vibration};
 
 use crate::keep::{locked_copy, Clock, LOCKED_FILE};
 use crate::phone::Phone;
@@ -148,6 +148,9 @@ pub fn ring_for(ring_id: &str, a: &Alarm, at: i64, clock: &Clock, snoozes_done: 
         open: "alarms".into(),
         app_screen: true,
         stop_opens: challenge != "off",
+        // waking up to Plenty Music (as 0.20.4): the shell asks Music to play, getting louder slowly, and rings the
+        // alarm sound after 15 seconds if Music hasn't started (never silence); a snooze pauses Music
+        hand_over: HandOver::from_sound(&a.sound, FADE_SECS),
         ..Ring::new(ring_id, at)
     }
 }
