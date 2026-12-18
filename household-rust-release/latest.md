@@ -1,9 +1,9 @@
 # household-rust-release: success
 
-- commit: 4175b8f3195b1b34b9c29c7725acca980e4b9087
+- commit: 061ff5282c89332515fcdd80bcba4e95e1bc5c7c
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-clock/actions/runs/50379941966
-- time: 2026-12-18T20:57:10Z
+- run: https://github.com/plentysoftware/plenty-clock/actions/runs/50402673675
+- time: 2026-12-18T23:08:17Z
 
 ## Errors
 ```
@@ -70,8 +70,8 @@ w: file:///home/runner/work/plenty-clock/plenty-clock/.household/plenty-connect/
 > Task :plenty-apps:commons:mergeReleaseGeneratedProguardFiles
 > Task :plenty-apps:commons:exportReleaseConsumerProguardFiles
 > Task :plenty-apps:commons:compressReleaseJavaRes
-> Task :plenty-apps:commons:bundleLibCompileToJarRelease
 > Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
+> Task :plenty-apps:commons:bundleLibCompileToJarRelease
 
 > Task :app:compileFossReleaseKotlin
 w: file:///home/runner/work/plenty-clock/plenty-clock/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:114:19 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
@@ -87,13 +87,13 @@ w: file:///home/runner/work/plenty-clock/plenty-clock/.household/plenty-connect/
 > Task :app:mergeFossReleaseJavaResource
 > Task :app:expandFossReleaseArtProfileWildcards
 > Task :app:minifyFossReleaseWithR8
-> Task :app:compileFossReleaseArtProfile
 > Task :app:convertShrunkResourcesToBinaryFossRelease
+> Task :app:compileFossReleaseArtProfile
 > Task :app:optimizeFossReleaseResources
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797626482389.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797634554533.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-clock/plenty-clock/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -103,7 +103,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 57s
+BUILD SUCCESSFUL in 2m 27s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 - screenshots allowed in org.plentysoftware.clock before its first start (su)
@@ -116,18 +116,18 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## light
 
-- light: main screen: opened 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off
-- light: tab Alarms: opened 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off
+- light: main screen: opened 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off
+- light: tab Alarms: opened 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off
 - light: tab Stopwatch: opened Start
 - Settings > Options: changed something on the page
-- Settings > 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off: opened a new screen
-- Settings > 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm: opened a new screen
-- Settings > 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm > Standard alarm: opened a new screen
+- Settings > 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off: opened a new screen
+- Settings > 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm: opened a new screen
+- Settings > 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm > Standard alarm: opened a new screen
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:zoWGXQklY7WMD1zr83eWsLWlG_wc3BOv0d0HRGKNx8HkEpKWVQ", "dev_FLhJE41V.", "removed", null], ["s1:B4o6GbeIl8B3kTI70aYozsDVCONtgFGqs2YuXVntKXOCTo5TvrE", "dev_tqU_89kP.", "on", null], ["s1:SQi5W8Xl15XQs7KbrUiwRNg39CtnImkLnz-0JylMhl1ipEmdLjbPQXqCnVMzGYqCH74nlalD", "dev_veiMyLjY.", "on", null]], "records": {"alarms": {"dev_tqU_89kP.": 1, "dev_veiMyLjY.": 5}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:aXBeECaaWsuS-VJWlfJ_J5UYQqYJ_10x07W5AJNkjD1jy0XsUA", "dev_Ve5du_ZB.", "removed", null], ["s1:Xroe3uNM5ba0UN5L5ZUrmQFmtMCOmUSA9qiluT5daItA2FwCLas", "dev_vMJxOsO6.", "on", null], ["s1:jd85uMKeHTHEFgTeoxGmZKLg4AXsHykXjFEX71cq5qnxqzYlpgeZKlE2q97qsdXzLvJzTMZ0", "dev_dHmEhzH7.", "on", null]], "records": {"alarms": {"dev_dHmEhzH7.": 5, "dev_vMJxOsO6.": 1}}}
 - screenshots allowed in org.plentysoftware.clock before its first start (su)
-- uninstalled and installed again: {"devices": [["s1:zoWGXQklY7WMD1zr83eWsLWlG_wc3BOv0d0HRGKNx8HkEpKWVQ", "dev_FLhJE41V.", "removed", null], ["s1:B4o6GbeIl8B3kTI70aYozsDVCONtgFGqs2YuXVntKXOCTo5TvrE", "dev_tqU_89kP.", "on", null], ["s1:SQi5W8Xl15XQs7KbrUiwRNg39CtnImkLnz-0JylMhl1ipEmdLjbPQXqCnVMzGYqCH74nlalD", "dev_veiMyLjY.", "on", null]], "records": {"alarms": {"dev_tqU_89kP.": 1, "dev_veiMyLjY.": 5}}}
+- uninstalled and installed again: {"devices": [["s1:aXBeECaaWsuS-VJWlfJ_J5UYQqYJ_10x07W5AJNkjD1jy0XsUA", "dev_Ve5du_ZB.", "removed", null], ["s1:Xroe3uNM5ba0UN5L5ZUrmQFmtMCOmUSA9qiluT5daItA2FwCLas", "dev_vMJxOsO6.", "on", null], ["s1:jd85uMKeHTHEFgTeoxGmZKLg4AXsHykXjFEX71cq5qnxqzYlpgeZKlE2q97qsdXzLvJzTMZ0", "dev_dHmEhzH7.", "on", null]], "records": {"alarms": {"dev_dHmEhzH7.": 5, "dev_vMJxOsO6.": 1}}}
 2 problems
 ```

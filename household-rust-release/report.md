@@ -29,24 +29,24 @@ light: first open 1
 ![light: main screen](shots/003-light-main-screen.png)  
 light: main screen
 
-![light: main screen: 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off](shots/004-light-main-screen-6-30-am-from-your-old-phone-alarm-monday-t.png)  
-light: main screen: 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off
+![light: main screen: 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off](shots/004-light-main-screen-6-30-am-from-your-other-phone-alarm-monday.png)  
+light: main screen: 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off
 
-- light: main screen: opened 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off
+- light: main screen: opened 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off
 
-![light: main screen: 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm (changed)](shots/005-light-main-screen-6-30-am-from-your-old-phone-alarm-monday-t.png)  
-light: main screen: 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm (changed)
+![light: main screen: 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm (changed)](shots/005-light-main-screen-6-30-am-from-your-other-phone-alarm-monday.png)  
+light: main screen: 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm (changed)
 
 ![light: tab Alarms](shots/006-light-tab-alarms.png)  
 light: tab Alarms
 
-![light: tab Alarms: 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off](shots/007-light-tab-alarms-6-30-am-from-your-old-phone-alarm-monday-tu.png)  
-light: tab Alarms: 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off
+![light: tab Alarms: 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off](shots/007-light-tab-alarms-6-30-am-from-your-other-phone-alarm-monday-.png)  
+light: tab Alarms: 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off
 
-- light: tab Alarms: opened 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off
+- light: tab Alarms: opened 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off
 
-![light: tab Alarms: 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm (changed)](shots/008-light-tab-alarms-6-30-am-from-your-old-phone-alarm-monday-tu.png)  
-light: tab Alarms: 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm (changed)
+![light: tab Alarms: 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm (changed)](shots/008-light-tab-alarms-6-30-am-from-your-other-phone-alarm-monday-.png)  
+light: tab Alarms: 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm (changed)
 
 ![light: tab World](shots/009-light-tab-world.png)  
 light: tab World
@@ -71,8 +71,8 @@ light: tab Stopwatch: Start > Pause (changed)
 ![light: top bar Options](shots/015-light-top-bar-options.png)  
 light: top bar Options
 
-![light: top bar 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off](shots/016-light-top-bar-6-30-am-from-your-other-phone-alarm-monday-tue.png)  
-light: top bar 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off
+![light: top bar 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off](shots/016-light-top-bar-6-30-am-from-your-old-phone-alarm-monday-tuesd.png)  
+light: top bar 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off
 
 ![light: settings](shots/017-light-settings.png)  
 light: settings
@@ -82,33 +82,33 @@ light: settings
 ![Settings > Options (changed)](shots/018-settings-options-changed.png)  
 Settings > Options (changed)
 
-![Settings > 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off](shots/019-settings-6-30-am-from-your-other-phone-alarm-monday-tuesday-.png)  
-Settings > 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off
+![Settings > 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off](shots/019-settings-6-30-am-from-your-old-phone-alarm-monday-tuesday-we.png)  
+Settings > 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off
 
-- Settings > 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off: opened a new screen
+- Settings > 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off: opened a new screen
 
-![Settings > 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm](shots/020-settings-6-30-am-from-your-other-phone-alarm-monday-tuesday-.png)  
-Settings > 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm
+![Settings > 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm](shots/020-settings-6-30-am-from-your-old-phone-alarm-monday-tuesday-we.png)  
+Settings > 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm
 
-- Settings > 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm: opened a new screen
+- Settings > 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm: opened a new screen
 
-![Settings > 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm > Standard alarm](shots/021-settings-6-30-am-from-your-other-phone-alarm-monday-tuesday-.png)  
-Settings > 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm > Standard alarm
+![Settings > 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm > Standard alarm](shots/021-settings-6-30-am-from-your-old-phone-alarm-monday-tuesday-we.png)  
+Settings > 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm > Standard alarm
 
-- Settings > 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm > Standard alarm: opened a new screen
+- Settings > 6:30 am. From your old phone (alarm). Monday, Tuesday, Wednesday, Thursday and Friday. Off > Wake-up alarm > Standard alarm: opened a new screen
 
 
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:zoWGXQklY7WMD1zr83eWsLWlG_wc3BOv0d0HRGKNx8HkEpKWVQ", "dev_FLhJE41V.", "removed", null], ["s1:B4o6GbeIl8B3kTI70aYozsDVCONtgFGqs2YuXVntKXOCTo5TvrE", "dev_tqU_89kP.", "on", null], ["s1:SQi5W8Xl15XQs7KbrUiwRNg39CtnImkLnz-0JylMhl1ipEmdLjbPQXqCnVMzGYqCH74nlalD", "dev_veiMyLjY.", "on", null]], "records": {"alarms": {"dev_tqU_89kP.": 1, "dev_veiMyLjY.": 5}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:aXBeECaaWsuS-VJWlfJ_J5UYQqYJ_10x07W5AJNkjD1jy0XsUA", "dev_Ve5du_ZB.", "removed", null], ["s1:Xroe3uNM5ba0UN5L5ZUrmQFmtMCOmUSA9qiluT5daItA2FwCLas", "dev_vMJxOsO6.", "on", null], ["s1:jd85uMKeHTHEFgTeoxGmZKLg4AXsHykXjFEX71cq5qnxqzYlpgeZKlE2q97qsdXzLvJzTMZ0", "dev_dHmEhzH7.", "on", null]], "records": {"alarms": {"dev_dHmEhzH7.": 5, "dev_vMJxOsO6.": 1}}}
 
 - screenshots allowed in org.plentysoftware.clock before its first start (su)
 
 ![reinstalled: first open 1](shots/022-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-- uninstalled and installed again: {"devices": [["s1:zoWGXQklY7WMD1zr83eWsLWlG_wc3BOv0d0HRGKNx8HkEpKWVQ", "dev_FLhJE41V.", "removed", null], ["s1:B4o6GbeIl8B3kTI70aYozsDVCONtgFGqs2YuXVntKXOCTo5TvrE", "dev_tqU_89kP.", "on", null], ["s1:SQi5W8Xl15XQs7KbrUiwRNg39CtnImkLnz-0JylMhl1ipEmdLjbPQXqCnVMzGYqCH74nlalD", "dev_veiMyLjY.", "on", null]], "records": {"alarms": {"dev_tqU_89kP.": 1, "dev_veiMyLjY.": 5}}}
+- uninstalled and installed again: {"devices": [["s1:aXBeECaaWsuS-VJWlfJ_J5UYQqYJ_10x07W5AJNkjD1jy0XsUA", "dev_Ve5du_ZB.", "removed", null], ["s1:Xroe3uNM5ba0UN5L5ZUrmQFmtMCOmUSA9qiluT5daItA2FwCLas", "dev_vMJxOsO6.", "on", null], ["s1:jd85uMKeHTHEFgTeoxGmZKLg4AXsHykXjFEX71cq5qnxqzYlpgeZKlE2q97qsdXzLvJzTMZ0", "dev_dHmEhzH7.", "on", null]], "records": {"alarms": {"dev_dHmEhzH7.": 5, "dev_vMJxOsO6.": 1}}}
 
 ![reinstalled: main screen](shots/023-reinstalled-main-screen.png)  
 reinstalled: main screen
@@ -129,5 +129,5 @@ reinstalled: main screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.34.0 on port 8787, data in /tmp/household-YGSdJl
+Plenty Connect 0.34.0 on port 8787, data in /tmp/household-ZboPws
 ```
