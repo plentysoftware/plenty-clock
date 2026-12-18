@@ -142,6 +142,16 @@ pub trait AppPhone: Phone {
     fn copy(&self, _text: &str) {}
     /// Android's sound picker (or a sound file with `file`); `then` gets the address and title, or None.
     fn pick_sound(&self, file: bool, current: Option<String>, then: Picked);
+    /// Whether Plenty Music is here and can choose what an alarm wakes you up to.
+    fn music_can_wake(&self) -> bool {
+        false
+    }
+    /// Plenty Music's own "wake up to" choice: (what to play, its name), None when backed out.
+    fn pick_music(&self, then: Box<dyn FnOnce(Option<(String, String)>) + Send>) {
+        then(None);
+    }
+    /// Clock's own ringing screen is showing: asks Plenty Music to play the ring's music now (when it has some).
+    fn hand_over(&self) {}
     /// The phone's calendars (id, name).
     fn calendars(&self) -> Vec<(i64, String)> {
         Vec::new()
@@ -1208,7 +1218,7 @@ pub fn run(
         let app = move || st2.borrow().ctx().app;
         let p2 = phone.clone();
         let open_link = move |u: &str| {
-            let _ = p2.open_link(u);
+            p2.open_link(u);
         };
         help::wire(win, app, open_link, |w: &ClockWindow, t: String| w.set_message(t.into()));
     }
@@ -1769,19 +1779,23 @@ pub fn run(
                 &a.label,
             ),
             "sound" => {
-                let options = vec![
+                let mut options = vec![
                     (String::new(), as_in(pages::sound_name(&settings))),
                     ("pick".into(), w("clk_a_sound")),
                     ("file".into(), w("clk_your_own_file")),
                 ];
-                choose(
-                    &win,
-                    &mut s,
-                    "ed_sound",
-                    &w("clk_sound"),
-                    options,
-                    if a.sound.is_empty() { "" } else { "pick" },
-                );
+                // waking up to Plenty Music (as 0.20.4), when Music is here to choose it
+                if phone.music_can_wake() {
+                    options.push(("music".into(), w("clk_wake_music")));
+                }
+                let chosen = if a.sound.is_empty() {
+                    ""
+                } else if clock::record::is_music(&a.sound) {
+                    "music"
+                } else {
+                    "pick"
+                };
+                choose(&win, &mut s, "ed_sound", &w("clk_sound"), options, chosen);
             }
             "pattern" => {
                 let mut options = vec![(String::new(), as_in(settings.vibration().name()))];
@@ -2017,6 +2031,22 @@ pub fn run(
                             clock_logic::plan::replan(phone.as_ref(), &mut s.clock);
                         }
                     } else {
+                        if v == "music" {
+                            let w3 = win.as_weak();
+                            phone.pick_music(Box::new(move |got| {
+                                let Some((play, name)) = got else { return };
+                                let _ = slint::invoke_from_event_loop(move || {
+                                    if let Some(win) = w3.upgrade() {
+                                        win.invoke_sound_picked(
+                                            format!("{}{play}", clock::record::MUSIC_PREFIX).into(),
+                                            format!("Plenty Music: {name}").into(),
+                                            "ed_sound".into(),
+                                        );
+                                    }
+                                });
+                            }));
+                            return;
+                        }
                         let w3 = win.as_weak();
                         let target = what.clone();
                         phone.pick_sound(
