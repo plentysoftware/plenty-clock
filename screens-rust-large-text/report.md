@@ -2,9 +2,7 @@
 
 ## Problems
 
-- large-text: Settings › About was never opened
-- large-text: Settings › Privacy and security was never opened
-- large-text: the walk ended before Settings' last row: never reached Backups, Recycle bin, Alarms, Ringing, Waking up and 14 more
+None.
 
 The app's language: en-AU.
 Made-up content: tools/screens-before.sh (done).
@@ -13,43 +11,244 @@ Made-up content: tools/screens-before.sh (done).
 
 - `001.png` large-text: first open 1
 - `002.png` large-text: first open 2
-- `003.png` large-text: main screen
-- `004.png` large-text: the World tab
+- `003.png` large-text: Join Plenty Connect
+- `004.png` large-text: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `005.png` large-text: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `006.png` large-text: main screen
+- `007.png` large-text: the World tab
   - World tab: pictured
-- `005.png` large-text: the Timer tab
+- `008.png` large-text: the Timer tab
   - Timer tab: pictured
-- `006.png` large-text: the Stopwatch tab
+- `009.png` large-text: the Stopwatch tab
   - Stopwatch tab: pictured
-- `007.png` large-text: Settings
-- `008.png` large-text: Settings › Plenty Connect
+- `010.png` large-text: Settings
+- `011.png` large-text: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-- `009.png` large-text: Settings › Plenty Connect › Paste a join link (over the page)
-  - Paste a join link: opened a dialog
-- `010.png` large-text: Settings › Other ways to sync
+- `012.png` large-text: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `013.png` large-text: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `011.png` large-text: Settings › Other ways to sync › Sync with another device, Off
+- `014.png` large-text: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `012.png` large-text: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `015.png` large-text: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `013.png` large-text: Settings › Other ways to sync › Sync through a folder, Off
+- `016.png` large-text: Settings › Other ways to sync › Sync through a folder, Off
   - Sync through a folder, Off: opened Sync through a folder
   - Choose folder, None: opened another app or Android's own screen
-- `014.png` large-text: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+- `017.png` large-text: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
   - Lock the sync files, With the backup password: opened a dialog
-- `015.png` large-text: Settings › Your data
+- `018.png` large-text: Settings › Your data
   - Your data: opened Your data
-- `016.png` large-text: Settings › Your data › Choose what to export (over the page)
+- `019.png` large-text: Settings › Your data › Choose what to export (over the page)
   - Choose what to export: opened a dialog
   - Choose what to import: opened another app or Android's own screen
-- `017.png` large-text: Settings › Your data › Transfer between devices
+- `020.png` large-text: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
-- `018.png` large-text: Settings › Your data › Transfer between devices › Save to a folder (over the page)
-  - Save to a folder: changed the page
+- `021.png` large-text: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog asking for a password: No password
   - No password: opened another app or Android's own screen
-- `019.png` large-text: Settings › Your data › Transfer between devices › Share (over the page)
-  - Share: changed the page
-- `020.png` large-text: Settings › Your data › Transfer between devices › Protect it (over the page)
-  - Protect it: changed the page
+- `022.png` large-text: Settings › Your data › Transfer between devices › Share (over the page)
+  - Share: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+- `023.png` large-text: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
   - From a file: did nothing on screen
-  - (came back to Move your data, not Your data)
-  - (came back to Your data, not Settings)
+- `024.png` large-text: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `025.png` large-text: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+- `026.png` large-text: Settings › Backups › How often, Every day (over the page)
+  - How often, Every day: opened a dialog
+- `027.png` large-text: Settings › Backups › Keep, The newest 7 (a list of 9)
+  - Keep, The newest 7: opened a list of 9 choices
+- `028.png` large-text: Settings › Backups › Password for backups (switched)
+  - Password for backups: switched (no change shown), then back
+- `029.png` large-text: Settings › Backups › Back up now, Never (over the page)
+  - Back up now, Never: changed the page
+- `030.png` large-text: Settings › Backups › Back up now, Choose a backup folder first, or turn on a copy on Plenty Connect. (over the page)
+  - Back up now, Choose a backup folder first, or turn on a copy on Plenty Connect.: changed the page
+- `031.png` large-text: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `032.png` large-text: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `033.png` large-text: Settings › Recycle bin › Cancel (over the page)
+  - Cancel: changed the page
+- `034.png` large-text: Settings › Alarms
+  - Alarms: opened Alarms
+- `035.png` large-text: Settings › Alarms › Sound, The phone's alarm sound (over the page)
+  - Sound, The phone's alarm sound: opened a dialog
+- `036.png` large-text: Settings › Alarms › Get louder slowly (switched)
+  - Get louder slowly: switched on, then back
+- `037.png` large-text: Settings › Alarms › Vibration pattern, Pulse (over the page)
+  - Vibration pattern, Pulse: opened a dialog
+- `038.png` large-text: Settings › Alarms › Stop ringing after, 10 min (over the page)
+  - Stop ringing after, 10 min: opened a dialog
+- `039.png` large-text: Settings › Alarms › Snooze for, 10 min (a list of 9)
+  - Snooze for, 10 min: opened a list of 9 choices
+- `040.png` large-text: Settings › Alarms › Snooze limit, No limit (over the page)
+  - Snooze limit, No limit: opened a dialog
+- `041.png` large-text: Settings › Alarms › Shorter each time (switched)
+  - Shorter each time: switched on, then back
+  - Holidays calendar, None: opened another app or Android's own screen
+- `042.png` large-text: Settings › Alarms › Paused, Not paused (over the page)
+  - Paused, Not paused: opened a dialog
+  - Next calendar event: opened another app or Android's own screen
+  - Ringing: did nothing on screen
+- `043.png` large-text: Settings › Waking up
+  - Waking up: opened Waking up
+- `044.png` large-text: Settings › Waking up › Prove you're awake, Off (over the page)
+  - Prove you're awake, Off: opened a dialog
+- `045.png` large-text: Settings › Waking up › Are you awake? (switched)
+  - Are you awake?: switched on, then back
+- `046.png` large-text: Settings › Waking up › Morning read-out. Off
+  - Morning read-out. Off: opened Morning read-out
+- `047.png` large-text: Settings › Waking up › Morning read-out. Off › For wake-up alarms (switched)
+  - For wake-up alarms: switched on, then back
+- `048.png` large-text: Settings › Waking up › Morning read-out. Off › Try it now (over the page)
+  - Try it now: changed the page
+- `049.png` large-text: Settings › Waking up › Morning read-out. Off › The time and date (switched)
+  - The time and date: switched (no change shown), then back
+- `050.png` large-text: Settings › Waking up › Morning read-out. Off › Today's weather (switched)
+  - Today's weather: switched on, then back
+- `051.png` large-text: Settings › Waking up › Morning read-out. Off › Weather for, Plenty Weather's place (over the page)
+  - Weather for, Plenty Weather's place: opened a dialog
+- `052.png` large-text: Settings › Waking up › Morning read-out. Off › Today's calendar (switched)
+  - Today's calendar: switched on, then back
+- `053.png` large-text: Settings › Waking up › Morning read-out. Off › To-dos due today (switched)
+  - To-dos due today: switched (no change shown), then back
+- `054.png` large-text: Settings › Waking up › Morning read-out. Off › Your next alarm (switched)
+  - Your next alarm: switched on, then back
+- `055.png` large-text: Settings › Waking up › Morning read-out. Off › A thought for the day (switched)
+  - A thought for the day: switched on, then back
+  - Your name, None: did nothing on screen
+- `056.png` large-text: Settings › Waking up › Morning read-out. Off › Voice, The most natural one on the phone (over the page)
+  - Voice, The most natural one on the phone: opened a dialog
+- `057.png` large-text: Settings › Waking up › Morning read-out. Off › Speed, 95% (a list of 9)
+  - Speed, 95%: opened a list of 9 choices
+  - Get more voices: opened another app or Android's own screen
+- `058.png` large-text: Settings › Timer and stopwatch
+  - Timer and stopwatch: opened Timer and stopwatch
+- `059.png` large-text: Settings › Timer and stopwatch › Timer sound, The phone's alarm sound (over the page)
+  - Timer sound, The phone's alarm sound: opened a dialog
+- `060.png` large-text: Settings › Timer and stopwatch › Keep the screen on (switched)
+  - Keep the screen on: switched on, then back
+- `061.png` large-text: Settings › World
+  - World: opened World
+- `062.png` large-text: Settings › World › Show your own city (switched)
+  - Show your own city: switched on, then back
+- `063.png` large-text: Settings › Nightstand
+  - Nightstand: opened Nightstand
+- `064.png` large-text: Settings › Nightstand › Open nightstand
+  - Open nightstand: opened 10:03 pm, Friday 18 December.
+- `065.png` large-text: Settings › Nightstand › Red numbers (switched)
+  - Red numbers: switched on, then back
+- `066.png` large-text: Settings › Nightstand › Brightness, 30% (a list of 9)
+  - Brightness, 30%: opened a list of 9 choices
+- `067.png` large-text: Settings › Nightstand › Show seconds (switched)
+  - Show seconds: switched on, then back
+  - Screen saver: opened another app or Android's own screen
+- `068.png` large-text: Settings › Home Assistant
+  - Home Assistant: opened Home Assistant
+- `069.png` large-text: Settings › Home Assistant › Connect through, Off (over the page)
+  - Connect through, Off: opened a dialog
+- `070.png` large-text: Settings › Notifications
+  - Notifications: opened Notifications
+- `071.png` large-text: Settings › Notifications › Upcoming alarm, 2 h (over the page)
+  - Upcoming alarm, 2 h: opened a dialog
+- `072.png` large-text: Settings › Notifications › Bedtime reminder, 30 min before (over the page)
+  - Bedtime reminder, 30 min before: opened a dialog
+  - Alarms ring through this, so it can't be turned off here.: did nothing on screen
+  - Timers counting down: opened another app or Android's own screen
+  - Upcoming alarms: opened another app or Android's own screen
+  - Bedtime reminders: opened another app or Android's own screen
+  - Missed alarms: opened another app or Android's own screen
+  - Interval timer: opened another app or Android's own screen
+  - Morning read-out: opened another app or Android's own screen
+  - Notification settings: opened another app or Android's own screen
+- `073.png` large-text: Settings › Permissions
+  - Permissions: opened Permissions
+  - Notifications, Allowed. Alarms and timers ring through a notification: opened another app or Android's own screen
+  - Alarms over the lock screen, Allowed. So a ringing alarm fills the screen: opened another app or Android's own screen
+  - Alarms and reminders, Allowed. So alarms ring on the minute: opened another app or Android's own screen
+  - Battery, Not allowed. So battery saving never holds an alarm back: opened another app or Android's own screen
+  - Calendar, Not allowed. The next event, skipping holidays and the read-out: did nothing on screen
+  - App permissions: opened another app or Android's own screen
+  - Make it yours: did nothing on screen
+- `074.png` large-text: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `075.png` large-text: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `076.png` large-text: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `077.png` large-text: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `078.png` large-text: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `079.png` large-text: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `080.png` large-text: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `081.png` large-text: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `082.png` large-text: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `083.png` large-text: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `084.png` large-text: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `085.png` large-text: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `086.png` large-text: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `087.png` large-text: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `088.png` large-text: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: opened another app or Android's own screen
+  - Language and region: did nothing on screen
+- `089.png` large-text: Settings › Format
+  - Format: opened Format
+- `090.png` large-text: Settings › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `091.png` large-text: Settings › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `092.png` large-text: Settings › Format › Currency, Region default: AUD (a list of 9)
+  - Currency, Region default: AUD: opened a list of 9 choices
+- `093.png` large-text: Settings › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `094.png` large-text: Settings › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `095.png` large-text: Settings › Format › Date format, Region default: 18/12/2026 (a list of 9)
+  - Date format, Region default: 18/12/2026: opened a list of 9 choices
+- `096.png` large-text: Settings › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `097.png` large-text: Settings › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `098.png` large-text: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `099.png` large-text: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+- `100.png` large-text: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `101.png` large-text: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `102.png` large-text: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `103.png` large-text: Settings › Privacy and security › What this app sent. Nothing this month
+  - What this app sent. Nothing this month: opened What this app sent
+- `104.png` large-text: Settings › Help (over the page)
+  - Help: opened a dialog
+- `105.png` large-text: Settings › About
+  - About: opened About
+- `106.png` large-text: Settings › About › App version, 0.22.0 (over the page)
+  - App version, 0.22.0: changed the page
+- `107.png` large-text: Settings › About › Core version, 0.33.0 (over the page)
+  - Core version, 0.33.0: changed the page
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: opened another app or Android's own screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: opened another app or Android's own screen
+  - Plenty Software: opened another app or Android's own screen
