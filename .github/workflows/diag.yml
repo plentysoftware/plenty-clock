@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [35, 36]
+        api: [36]
     steps:
       - uses: actions/checkout@v4
       - name: The APKs
@@ -21,8 +21,11 @@ jobs:
           mkdir -p apks out
           gh release download v0.21.0 -R plentysoftware/plenty-clock -p '*x86_64.apk' -D apks
           gh release download v0.21.1 -R plentysoftware/plenty-camera -p '*x86_64.apk' -D apks
-          gh run download 49954881126 -R plentysoftware/plenty-clock -n plenty-clock-debug -D apks/clockdbg || echo "clock debug: no download" >> out/summary.txt
-          gh run download 50074759402 -R plentysoftware/plenty-camera -n plenty-camera-debug -D apks/cameradbg || echo "camera debug: no download" >> out/summary.txt
+          gh release download v0.20.4 -R plentysoftware/plenty-clock -p '*.apk' -D apks/old
+          gh run download 49954881126 -R plentysoftware/plenty-clock -n plenty-clock-debug -D apks/clockdbg
+          gh run download 50074759402 -R plentysoftware/plenty-camera -n plenty-camera-debug -D apks/cameradbg
+          gh run download 49510189413 -R plentysoftware/plenty-clock -n plenty-clock-debug -D apks/clockold
+          gh run download 49888194311 -R plentysoftware/plenty-camera -n plenty-camera-debug -D apks/cameraold
           find apks -name '*.apk' | sort
       - name: Let the emulator use KVM
         run: |
@@ -36,13 +39,7 @@ jobs:
           arch: x86_64
           disable-animations: true
           emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
-          script: |
-            pick() { f=$(find "$1" -name '*.apk' | grep -E 'x86_64|universal' | head -1); [ -n "$f" ] || f=$(find "$1" -name '*.apk' | head -1); echo "$f"; }
-            for mode in phone screens; do bash probe.sh "$(ls apks/plenty-clock-*x86_64.apk)" org.plentysoftware.clock clock-0.21.0 $mode; done
-            for mode in phone screens; do bash probe.sh "$(ls apks/plenty-camera-*x86_64.apk)" org.plentysoftware.camera camera-0.21.1 $mode; done
-            [ -d apks/clockdbg ] && for mode in phone screens; do bash probe.sh "$(pick apks/clockdbg)" org.plentysoftware.clock.debug clock-debug $mode; done || true
-            [ -d apks/cameradbg ] && for mode in phone screens; do bash probe.sh "$(pick apks/cameradbg)" org.plentysoftware.camera.debug camera-debug $mode; done || true
-            cat out/summary.txt
+          script: bash scenarios.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
