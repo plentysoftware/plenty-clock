@@ -1,9 +1,9 @@
 # household-rust-release: success
 
-- commit: 1965427550cf3ab01b9b764e6ecca44e24a2e40b
+- commit: 313a1b8829c653aea073a9840d705b7c5c4a710f
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-clock/actions/runs/50245121173
-- time: 2026-12-18T07:25:30Z
+- run: https://github.com/plentysoftware/plenty-clock/actions/runs/50262213464
+- time: 2026-12-18T09:28:54Z
 
 ## Errors
 ```
@@ -70,8 +70,8 @@ w: file:///home/runner/work/plenty-clock/plenty-clock/.household/plenty-connect/
 > Task :plenty-apps:commons:mergeReleaseGeneratedProguardFiles
 > Task :plenty-apps:commons:exportReleaseConsumerProguardFiles
 > Task :plenty-apps:commons:compressReleaseJavaRes
-> Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
 > Task :plenty-apps:commons:bundleLibCompileToJarRelease
+> Task :plenty-apps:commons:bundleLibRuntimeToJarRelease
 
 > Task :app:compileFossReleaseKotlin
 w: file:///home/runner/work/plenty-clock/plenty-clock/.household/plenty-connect/android/app/src/main/kotlin/org/plentysoftware/connect/app/AppPageActivity.kt:114:19 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ConnectFamily.Status'.
@@ -93,7 +93,7 @@ w: file:///home/runner/work/plenty-clock/plenty-clock/.household/plenty-connect/
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797577890958.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797585207910.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-clock/plenty-clock/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -103,7 +103,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 3m 6s
+BUILD SUCCESSFUL in 3m 46s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 - screenshots allowed in org.plentysoftware.clock before its first start (su)
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:BQQVWSzYcnxwo5UvkNf5c_6_3SxCzfkpHbuXC2pO94Tj4osatw", "dev_siNybcNM.", "removed", null], ["s1:iqHv4ziVtWCpH0GopMzUE8GuqlLgTc0n3mGzouGxsofDeheSWgQ", "dev_0l30aavl.", "on", null], ["s1:DxZ4LC073lV_cX3g0TQr7jsRf5xDhaEy13PpIMfHYuI5SpjU4ktfHK1aDCAlJA9TX2VtiuoK", "dev_JkRi0z0j.", "on", null], ["s1:DxZ4LC073lV_cX3g0TQr7jsRf5xDhaEy13PpIMfHYuI5SpjU4ktfHK1aDCAlJA9TX2VtiuoK", "dev_suKzzMN6.", "on", null]], "records": {"alarms": {"dev_0l30aavl.": 1, "dev_JkRi0z0j.": 5}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:EcHL6WaQj_HVaJppXYa-zdw9U8iRo4hkszlxoGZdxP2aQsqYxw", "dev_VV8S3-oU.", "removed", null], ["s1:FsLeeKeQJkg8gMoMLXdVRtTMrVx9lfBK-PXdJo9fbj3uMkDPeQs", "dev_CtGQrTiu.", "on", null], ["s1:zBFG30gqD1ZkBAd089-J6hjugkq0gwuf4vYe_yIgrqCSWOKRpFcxYxK-Zy6CakyN9Hzmytvu", "dev_qyIlf60q.", "on", null], ["s1:zBFG30gqD1ZkBAd089-J6hjugkq0gwuf4vYe_yIgrqCSWOKRpFcxYxK-Zy6CakyN9Hzmytvu", "dev_1J2xDnX3.", "on", null]], "records": {"alarms": {"dev_CtGQrTiu.": 1, "dev_qyIlf60q.": 5}}}
 - screenshots allowed in org.plentysoftware.clock before its first start (su)
-- uninstalled and installed again: {"devices": [["s1:BQQVWSzYcnxwo5UvkNf5c_6_3SxCzfkpHbuXC2pO94Tj4osatw", "dev_siNybcNM.", "removed", null], ["s1:iqHv4ziVtWCpH0GopMzUE8GuqlLgTc0n3mGzouGxsofDeheSWgQ", "dev_0l30aavl.", "on", null], ["s1:DxZ4LC073lV_cX3g0TQr7jsRf5xDhaEy13PpIMfHYuI5SpjU4ktfHK1aDCAlJA9TX2VtiuoK", "dev_JkRi0z0j.", "removed", "dev_WHoyj7aqHddd"], ["s1:DxZ4LC073lV_cX3g0TQr7jsRf5xDhaEy13PpIMfHYuI5SpjU4ktfHK1aDCAlJA9TX2VtiuoK", "dev_suKzzMN6.", "removed", "dev_WHoyj7aqHddd"], ["s1:DxZ4LC073lV_cX3g0TQr7jsRf5xDhaEy13PpIMfHYuI5SpjU4ktfHK1aDCAlJA9TX2VtiuoK", "dev_WHoyj7aq.", "on", null]], "records": {"alarms": {"dev_0l30aavl.": 1, "dev_WHoyj7aq.": 5}}}
+- uninstalled and installed again: {"devices": [["s1:EcHL6WaQj_HVaJppXYa-zdw9U8iRo4hkszlxoGZdxP2aQsqYxw", "dev_VV8S3-oU.", "removed", null], ["s1:FsLeeKeQJkg8gMoMLXdVRtTMrVx9lfBK-PXdJo9fbj3uMkDPeQs", "dev_CtGQrTiu.", "on", null], ["s1:zBFG30gqD1ZkBAd089-J6hjugkq0gwuf4vYe_yIgrqCSWOKRpFcxYxK-Zy6CakyN9Hzmytvu", "dev_qyIlf60q.", "removed", "dev_jw__WrL4Lb0E"], ["s1:zBFG30gqD1ZkBAd089-J6hjugkq0gwuf4vYe_yIgrqCSWOKRpFcxYxK-Zy6CakyN9Hzmytvu", "dev_1J2xDnX3.", "removed", "dev_jw__WrL4Lb0E"], ["s1:zBFG30gqD1ZkBAd089-J6hjugkq0gwuf4vYe_yIgrqCSWOKRpFcxYxK-Zy6CakyN9Hzmytvu", "dev_jw__WrL4.", "on", null]], "records": {"alarms": {"dev_CtGQrTiu.": 1, "dev_jw__WrL4.": 5}}}
 1 problems
 ```

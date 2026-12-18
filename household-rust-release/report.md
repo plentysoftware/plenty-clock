@@ -103,7 +103,7 @@ Settings > 6:30 am. From your other phone (alarm). Monday, Tuesday, Wednesday, T
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:BQQVWSzYcnxwo5UvkNf5c_6_3SxCzfkpHbuXC2pO94Tj4osatw", "dev_siNybcNM.", "removed", null], ["s1:iqHv4ziVtWCpH0GopMzUE8GuqlLgTc0n3mGzouGxsofDeheSWgQ", "dev_0l30aavl.", "on", null], ["s1:DxZ4LC073lV_cX3g0TQr7jsRf5xDhaEy13PpIMfHYuI5SpjU4ktfHK1aDCAlJA9TX2VtiuoK", "dev_JkRi0z0j.", "on", null], ["s1:DxZ4LC073lV_cX3g0TQr7jsRf5xDhaEy13PpIMfHYuI5SpjU4ktfHK1aDCAlJA9TX2VtiuoK", "dev_suKzzMN6.", "on", null]], "records": {"alarms": {"dev_0l30aavl.": 1, "dev_JkRi0z0j.": 5}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:EcHL6WaQj_HVaJppXYa-zdw9U8iRo4hkszlxoGZdxP2aQsqYxw", "dev_VV8S3-oU.", "removed", null], ["s1:FsLeeKeQJkg8gMoMLXdVRtTMrVx9lfBK-PXdJo9fbj3uMkDPeQs", "dev_CtGQrTiu.", "on", null], ["s1:zBFG30gqD1ZkBAd089-J6hjugkq0gwuf4vYe_yIgrqCSWOKRpFcxYxK-Zy6CakyN9Hzmytvu", "dev_qyIlf60q.", "on", null], ["s1:zBFG30gqD1ZkBAd089-J6hjugkq0gwuf4vYe_yIgrqCSWOKRpFcxYxK-Zy6CakyN9Hzmytvu", "dev_1J2xDnX3.", "on", null]], "records": {"alarms": {"dev_CtGQrTiu.": 1, "dev_qyIlf60q.": 5}}}
 
 - screenshots allowed in org.plentysoftware.clock before its first start (su)
 
@@ -113,7 +113,7 @@ reinstalled: first open 1
 ![reinstalled: after Use Plenty Connect](shots/024-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:BQQVWSzYcnxwo5UvkNf5c_6_3SxCzfkpHbuXC2pO94Tj4osatw", "dev_siNybcNM.", "removed", null], ["s1:iqHv4ziVtWCpH0GopMzUE8GuqlLgTc0n3mGzouGxsofDeheSWgQ", "dev_0l30aavl.", "on", null], ["s1:DxZ4LC073lV_cX3g0TQr7jsRf5xDhaEy13PpIMfHYuI5SpjU4ktfHK1aDCAlJA9TX2VtiuoK", "dev_JkRi0z0j.", "removed", "dev_WHoyj7aqHddd"], ["s1:DxZ4LC073lV_cX3g0TQr7jsRf5xDhaEy13PpIMfHYuI5SpjU4ktfHK1aDCAlJA9TX2VtiuoK", "dev_suKzzMN6.", "removed", "dev_WHoyj7aqHddd"], ["s1:DxZ4LC073lV_cX3g0TQr7jsRf5xDhaEy13PpIMfHYuI5SpjU4ktfHK1aDCAlJA9TX2VtiuoK", "dev_WHoyj7aq.", "on", null]], "records": {"alarms": {"dev_0l30aavl.": 1, "dev_WHoyj7aq.": 5}}}
+- uninstalled and installed again: {"devices": [["s1:EcHL6WaQj_HVaJppXYa-zdw9U8iRo4hkszlxoGZdxP2aQsqYxw", "dev_VV8S3-oU.", "removed", null], ["s1:FsLeeKeQJkg8gMoMLXdVRtTMrVx9lfBK-PXdJo9fbj3uMkDPeQs", "dev_CtGQrTiu.", "on", null], ["s1:zBFG30gqD1ZkBAd089-J6hjugkq0gwuf4vYe_yIgrqCSWOKRpFcxYxK-Zy6CakyN9Hzmytvu", "dev_qyIlf60q.", "removed", "dev_jw__WrL4Lb0E"], ["s1:zBFG30gqD1ZkBAd089-J6hjugkq0gwuf4vYe_yIgrqCSWOKRpFcxYxK-Zy6CakyN9Hzmytvu", "dev_1J2xDnX3.", "removed", "dev_jw__WrL4Lb0E"], ["s1:zBFG30gqD1ZkBAd089-J6hjugkq0gwuf4vYe_yIgrqCSWOKRpFcxYxK-Zy6CakyN9Hzmytvu", "dev_jw__WrL4.", "on", null]], "records": {"alarms": {"dev_CtGQrTiu.": 1, "dev_jw__WrL4.": 5}}}
 
 ![reinstalled: main screen](shots/025-reinstalled-main-screen.png)  
 reinstalled: main screen
@@ -134,5 +134,5 @@ reinstalled: main screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.34.0 on port 8787, data in /tmp/household-fz72gg
+Plenty Connect 0.34.0 on port 8787, data in /tmp/household-PmIeaD
 ```
