@@ -1,8 +1,50 @@
 # Plenty Clock: status
 
+## Alignment round (18 Dec): 0.22.0 ready on `rust` (not released)
+
+**0.22.0 ready:** on Plenty Core 0.32.0 (Core `main` 43bf3ad, the v0.32.0 content), `VERSION_CODE` 15, release note `.github/release-note.md`. Runs on `rust`: Build 50245120876 and Household 50245121173 green at 1965427. **Paused (18 Dec, the laptop's drive at 58°C).** Screens 50245120811 fails for two reasons in Plenty Core's screens check, not in Clock: the shared "Protect this file with a password?" dialog isn't taken for a dialog ("No password" isn't in `DIALOG_BUTTONS`), so the phone walks end at Your data; and Android's one-time "Viewing full screen" notice over the nightstand ends the tablet and sideways walks. The Core helper is putting both into `core-0320` before v0.32.0 is tagged; then the submodule moves to v0.32.0 and Screens runs again. A Welcome probe of the 0.22.0 debug builds (branch `diag-first-open`) was stopped by the pause: run it again..
+
+- **Core 0.32.0 (from 0.12.0):** Transfer between devices' six buttons and What's stored through `Tapped::Move` (Clock already answered every one; they reach it again); Help, Plenty Software and the privacy policy through `Tapped::Open` (they did nothing); the privacy round's `Ctx` (`privacy: Default`, as every app so far: see "Left"); `export` (Clock's file has a password and the Plenty Connect details); About's version from the crate (it said 0.21.0 by hand); licence `GPL-3.0-only`; Slint from `plenty-core/tools/slint.sh` in Build, Release, Screens and `tools/build-rust.sh`, no `sed` on `Cargo.toml`. With the move come Core's fixes for rows with a second line doing nothing (Alarms' Stop ringing after and Sound), wrapped rows drawn over the next, About's Core version and Privacy last, tap to type, the gesture bar's inset and the screens walk that reaches Settings' end. `sync_restoring`: Clock already restores before every sync in its own order (restore, pull, settings, push: `crates/logic/src/sync.rs`), so it keeps that; `AppInfo` already sends `group` and `install`.
+- **Household** checks the Rust app (it built the Kotlin `app/`): `android/`'s `:app:checkDebug` builds the Rust library first (`tools/build-rust.sh`, as To Do's), and it runs on `rust` too.
+- **Screens** has 180 minutes per screen (a walk to Settings' end takes longer than 75) and its made-up content through `PLENTY_SCREENS_BEFORE`.
+- **The phone check's dead Welcome (findings 1.2.0 §15, Build 49954881126) was not reproduced.** On an Android emulator at API 35 and API 36 (Android 16, as the Pixel), launched from the launcher with nothing granted and nothing answered, Start fresh worked every time: the released 0.21.0 APK, that exact debug APK, 0.21.0 installed over 0.20.4 (which then answered taps), and a relaunch after a force stop (branch `diag-first-open`, runs 50243150670 and 50243859414). The app's own code for Welcome is plain (`crates/app/src/lib.rs`, `on_fo_start`), and a release build aborts on a panic (the app would have closed, not stayed). What differs on the phone: arm64, the real GPU, and an older debug of the same package replaced first (a CI debug is signed with each run's own key, so it can't be installed over another run's: it must have been uninstalled, its data with it). Camera showed the same on the same afternoon; To Do and Calculator, built the same hour, didn't. **For the next phone round:** if Welcome is dead again, `adb shell dumpsys window | grep -E "mCurrentFocus|mFocusedApp"`, `adb shell dumpsys input | grep -A3 "FocusedWindow"` and `adb logcat -d` right after a tap, to see which window has the touch.
+
+### Feature parity (0.22.0)
+
+Against 0.20.4 (the Kotlin `main` before the rewrite, its README and screens) and everything agreed since (REWRITE.md's inventory, this STATUS, the family review answers, Standard 3.3.0). Each line is built in the Rust app unless it says otherwise.
+
+- [x] Wake-up and standard alarms; the sleep wheel; bedtimes between sleep cycles; the bedtime reminder
+- [x] Repeat on chosen days or a set date; your own sound; get louder slowly; five vibration patterns; snooze length, limit, shorter each time
+- [ ] **Wake-up music from Plenty Music.** Not built: Clock's side needs two pieces of Plenty Core's shell (asking another app to pick and handing its answer back, and the ring service handing the ringing to Plenty Music with 0.20.4's 15-second fallback to the alarm sound). They're shared code, so they belong in Core (reported to the main session). Until then an alarm set to Plenty Music rings the alarm sound, and the release note says so.
+- [x] Groups; Pause all alarms until a day; Skip public holidays; Skip the next one (also from the upcoming notice)
+- [x] Prove you're awake (a word or shaking); slide to stop; Are you awake?
+- [x] Morning read-out: date, weather, calendar, to-dos, next alarm, thought for the day; your name, voice and speed
+- [x] Home Assistant: a scene as it rings, wake-up lights, `plenty_*` events; through Plenty Connect or straight (not tried against a real Home Assistant: none here)
+- [x] Next alarm at the top; missed-alarm note and notification; next calendar event
+- [x] Rings after a restart, before the first unlock (checked on the Pixel, 14 Dec)
+- [x] Timers: many at once, named, repeating, +1 min, saved timers, the interval timer
+- [x] Stopwatch: laps with fastest and slowest, runs with the app closed, save with a name, share, .csv
+- [x] World clocks: ahead or behind, Compare times, add, move, remove, Share with someone
+- [x] Nightstand (also the screen saver); two widgets and Widget style; the tile; icon shortcuts
+- [x] Plenty Connect: everything above, on a schedule and soon after a change; Welcome back; Use Plenty Connect?
+- [x] Sync with another device; Sync through a folder; Share with someone (QR)
+- [x] Quick nap, Make a copy, +1 min and Keep going on a ringing timer, Volume buttons, Turn the phone over, Shake to snooze, Big words and buttons, Try it now
+- [x] Your data (Choose what to export and import, Transfer between devices, What's stored, Reset), Backups (folder and Plenty Connect), the recycle bin in backups (17 Dec), Export the bin
+- [x] The four "What this app sends" switches, the Stays on this phone note, the warning card
+- [x] Settings, About, Help, Privacy and security, Make it yours, Accessibility, Language and region (Plenty Core 0.32.0)
+- [ ] **The privacy round's pieces** (offline mode, a proxy, What this app sent, locking exports, Is this app genuine?): no app has turned them on yet (every app passes `privacy: Default`), and Clock's go-online parts (the read-out's weather, Home Assistant) would need `plenty_sync::outside` at start. A family-wide step: reported to the main session to decide once for every app.
+
+### Left, and why
+
+- Plenty Music wake-up music and the privacy round's pieces: above.
+- The sizes check (`sizes.yml`, `tools/sizes.py`) still builds and rings the Kotlin `app/` through 0.20.4's debug hook, so `app/` stays. It runs on pushes to `main` only (not a `rust` check). Rewriting it for the Rust app means ringing through the app's own screens (a 5-second timer from the Timer tab), then `app/` can go: not done in this round.
+- Click-tests from 14 Dec (widgets, the screen saver, sideways ringing, Big words, a real Home Assistant, two real phones, an update over 0.20.4 with pairings) wait for the main session's phone round.
+- Core's own list from Clock (dialog text box focus, `PlentyMenu` closing before `picked`, `WarningCard`'s doubled full stop, `SendOnceDialog` with one button): reported to the main session.
+- Joining: Clock's join code is left as it is until Core 0.33.0's one Join Plenty Connect flow.
+
 ## Version
 
-**0.21.0 (beta), released 15 Dec 2026** (`VERSION_CODE` 14, tag `v0.21.0` at f19e7d7): rewritten in Rust on Plenty Core 0.12.0 (released), `main` = `rust`. 0.20.4 (Kotlin) is the fallback release. Workflows cache Rust builds. Screens runs on the Rust app (since 17 Dec, c46a3a7); Household is still the Kotlin-era workflow.
+**0.21.0 (beta), released 15 Dec 2026** (`VERSION_CODE` 14, tag `v0.21.0` at f19e7d7): rewritten in Rust on Plenty Core 0.12.0 (released), `main` = `rust`. 0.20.4 (Kotlin) is the fallback release. Workflows cache Rust builds. Screens runs on the Rust app (since 17 Dec, c46a3a7); Household too from 0.22.0.
 
 - Engine (`crates/clock`), app logic (`crates/logic`, tested on the computer through a fake phone), Slint app (`crates/app`), `android/` (manifest, stubs). Every screen and feature of 0.20.4; the takeover of 0.20.4's data inside `Clock::open`.
 - Phase 4: Sync with another device and Sync through a folder on Core's new runner (`plenty_sync::phone::{runner, keep}`); the week starts where the phone's calendar says (Australia: Monday); the Home Assistant token hidden as it's typed; volume keys on the app's own ringing screen (the shell's `PlentyActivity`); the alarm volume's Fix it opens Android's Sound settings.
