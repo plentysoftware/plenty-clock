@@ -3,7 +3,7 @@
 - commit: 4175b8f3195b1b34b9c29c7725acca980e4b9087
 - ref: rust
 - run: https://github.com/plentysoftware/plenty-clock/actions/runs/50379941361
-- time: 2026-12-18T20:27:31Z
+- time: 2026-12-18T20:37:57Z
 
 ## Errors
 ```
@@ -17,6 +17,7 @@ A problem occurred configuring root project 'plenty-clock'.
 ```
 ## End of the log
 ```
+   > Could not resolve org.ow2.asm:asm:9.9.
      Required by:
          buildscript of root project 'plenty-clock' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.build:gradle-api:9.5.1
          buildscript of root project 'plenty-clock' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1
@@ -25,14 +26,13 @@ A problem occurred configuring root project 'plenty-clock'.
          > Could not get resource 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.9/asm-9.9.pom'.
             > Could not GET 'https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.9/asm-9.9.pom'.
                > Received status code 429 from server: Too Many Requests
-   > Could not resolve org.apache.httpcomponents:httpmime:4.5.6.
+   > Could not resolve commons-io:commons-io:2.16.1.
      Required by:
          buildscript of root project 'plenty-clock' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1
-         buildscript of root project 'plenty-clock' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools:sdklib:32.5.1
-         buildscript of root project 'plenty-clock' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > com.android.tools.analytics-library:crash:32.5.1
-      > Could not resolve org.apache.httpcomponents:httpmime:4.5.6.
-         > Could not get resource 'https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpmime/4.5.6/httpmime-4.5.6.pom'.
-            > Could not GET 'https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpmime/4.5.6/httpmime-4.5.6.pom'.
+         buildscript of root project 'plenty-clock' > com.android.application:com.android.application.gradle.plugin:9.5.1 > com.android.tools.build:gradle:9.5.1 > androidx.databinding:databinding-compiler-common:9.5.1
+      > Could not resolve commons-io:commons-io:2.16.1.
+         > Could not get resource 'https://repo.maven.apache.org/maven2/commons-io/commons-io/2.16.1/commons-io-2.16.1.pom'.
+            > Could not GET 'https://repo.maven.apache.org/maven2/commons-io/commons-io/2.16.1/commons-io-2.16.1.pom'.
                > Received status code 429 from server: Too Many Requests
    > Could not resolve org.ow2.asm:asm-analysis:9.9.
      Required by:
