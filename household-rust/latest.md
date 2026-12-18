@@ -1,9 +1,9 @@
 # household-rust: success
 
-- commit: 4175b8f3195b1b34b9c29c7725acca980e4b9087
+- commit: 061ff5282c89332515fcdd80bcba4e95e1bc5c7c
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-clock/actions/runs/50379941966
-- time: 2026-12-18T20:48:37Z
+- run: https://github.com/plentysoftware/plenty-clock/actions/runs/50402673675
+- time: 2026-12-18T23:01:54Z
 
 ## Errors
 ```
@@ -97,7 +97,7 @@ w: file:///home/runner/work/plenty-clock/plenty-clock/.household/plenty-connect/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797626306024.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797634334608.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-clock/plenty-clock/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -107,7 +107,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 50s
+BUILD SUCCESSFUL in 1m 54s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 - screenshots allowed in org.plentysoftware.clock.debug before its first start (run-as)
@@ -128,6 +128,6 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:jiTwhDAIGP9deV4ezO5ogFA8Fv9qspbjjucjZGj27UHiSSJEWw", "dev_WAe1m7Rr.", "removed", null], ["s1:g2fGvtRdBaJjQiTNy-QqptucrPmTlZJNsa5yDU4dG4rM8lPzmwI", "dev_EPw19pJK.", "on", null]], "records": {"alarms": {"dev_EPw19pJK.": 1, "dev_WAe1m7Rr.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:sriKasB_xR1B8IXU2ipTwF6ZBo28RJKVfmoQQGjojIeJpWvXKg", "dev_OgWBlfyR.", "removed", null], ["s1:RPLuY85_7g2QZlK6lnIwLKmvEEuvaFjVbgVFJaWVmyKUTCFYRNI", "dev_Xt0XUOMx.", "on", null]], "records": {"alarms": {"dev_OgWBlfyR.": 1, "dev_Xt0XUOMx.": 1}}}
 1 problems
 ```
