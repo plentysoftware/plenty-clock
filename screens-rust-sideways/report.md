@@ -44,141 +44,114 @@ Made-up content: tools/screens-before.sh (done).
   - Your data: opened Your data
   - Choose what to export: did nothing on screen
   - Choose what to import: opened another app or Android's own screen
-- `018.png` sideways: Settings › Your data › Transfer between devices
-  - Transfer between devices: opened Move your data
-- `019.png` sideways: Settings › Your data › Transfer between devices › Save to a folder (over the page)
-  - Save to a folder: opened a dialog asking for a password: No password
-  - No password: opened another app or Android's own screen
-- `020.png` sideways: Settings › Your data › Transfer between devices › Share (over the page)
-  - Share: opened a dialog asking for a password: No password
-  - No password: opened another app or Android's own screen
-- `021.png` sideways: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
-  - Send to a device nearby: opened a dialog
-  - From a file: opened another app or Android's own screen
-- `022.png` sideways: Settings › Your data › What's stored (over the page)
+  - Transfer between devices: did nothing on screen
+- `018.png` sideways: Settings › Your data › What's stored (over the page)
   - What's stored: opened a dialog
-- `023.png` sideways: Settings › Backups
+- `019.png` sideways: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-- `024.png` sideways: Settings › Backups › How often, Every day (over the page)
+- `020.png` sideways: Settings › Backups › How often, Every day (over the page)
   - How often, Every day: opened a dialog
-- `025.png` sideways: Settings › Backups › Keep, The newest 7 (over the page)
+- `021.png` sideways: Settings › Backups › Keep, The newest 7 (over the page)
   - Keep, The newest 7: opened a dialog
-- `026.png` sideways: Settings › Backups › Password for backups (switched)
+- `022.png` sideways: Settings › Backups › Password for backups (switched)
   - Password for backups: switched on, then back
-- `027.png` sideways: Settings › Backups › Cancel (over the page)
+- `023.png` sideways: Settings › Backups › Cancel (over the page)
   - Cancel: changed the page
   - Back up now, Never: did nothing on screen
-- `028.png` sideways: Settings › Recycle bin
-  - Recycle bin: opened Recycle bin
-- `029.png` sideways: Settings › Recycle bin › Use the recycle bin (switched)
-  - Use the recycle bin: switched on, then back
-- `030.png` sideways: Settings › Recycle bin › Cancel (over the page)
-  - Cancel: changed the page
-- `031.png` sideways: Settings › Alarms
+  - Recycle bin: did nothing on screen
+- `024.png` sideways: Settings › Alarms
   - Alarms: opened Alarms
-- `032.png` sideways: Settings › Alarms › Sound, The phone's alarm sound (over the page)
+- `025.png` sideways: Settings › Alarms › Sound, The phone's alarm sound (over the page)
   - Sound, The phone's alarm sound: opened a dialog
-- `033.png` sideways: Settings › Alarms › Get louder slowly (switched)
+- `026.png` sideways: Settings › Alarms › Get louder slowly (switched)
   - Get louder slowly: switched (no change shown), then back
-- `034.png` sideways: Settings › Alarms › Vibration pattern, Pulse (over the page)
+- `027.png` sideways: Settings › Alarms › Vibration pattern, Pulse (over the page)
   - Vibration pattern, Pulse: opened a dialog
-- `035.png` sideways: Settings › Alarms › Stop ringing after, 10 min (over the page)
+- `028.png` sideways: Settings › Alarms › Stop ringing after, 10 min (over the page)
   - Stop ringing after, 10 min: opened a dialog
-- `036.png` sideways: Settings › Alarms › Snooze for, 10 min (over the page)
+- `029.png` sideways: Settings › Alarms › Snooze for, 10 min (over the page)
   - Snooze for, 10 min: opened a dialog
-- `037.png` sideways: Settings › Alarms › Snooze limit, No limit (over the page)
+- `030.png` sideways: Settings › Alarms › Snooze limit, No limit (over the page)
   - Snooze limit, No limit: opened a dialog
-- `038.png` sideways: Settings › Alarms › Shorter each time (switched)
-  - Shorter each time: switched on, then back
+- `031.png` sideways: Settings › Alarms › Shorter each time (switched)
+  - Shorter each time: switched (no change shown), then back
   - Holidays calendar, None: opened another app or Android's own screen
-- `039.png` sideways: Settings › Alarms › Paused, Not paused (over the page)
-  - Paused, Not paused: opened a dialog
+  - Paused, Not paused: did nothing on screen
   - Next calendar event: opened another app or Android's own screen
-- `040.png` sideways: Settings › Ringing
-  - Ringing: opened Ringing
-- `041.png` sideways: Settings › Ringing › Stopping an alarm, Slide to stop (over the page)
-  - Stopping an alarm, Slide to stop: opened a dialog
-- `042.png` sideways: Settings › Ringing › Big words and buttons (switched)
-  - Big words and buttons: switched (no change shown), then back
-- `043.png` sideways: Settings › Ringing › Volume buttons, Snooze (over the page)
-  - Volume buttons, Snooze: opened a dialog
-  - Turn the phone over, Off: did nothing on screen
-- `044.png` sideways: Settings › Ringing › Shake to snooze, Off (over the page)
-  - Shake to snooze, Off: opened a dialog
-- `045.png` sideways: Settings › Waking up
+  - Ringing: did nothing on screen
+- `032.png` sideways: Settings › Waking up
   - Waking up: opened Waking up
-- `046.png` sideways: Settings › Waking up › Prove you're awake, Off (over the page)
+- `033.png` sideways: Settings › Waking up › Prove you're awake, Off (over the page)
   - Prove you're awake, Off: opened a dialog
-- `047.png` sideways: Settings › Waking up › Are you awake? (switched)
+- `034.png` sideways: Settings › Waking up › Are you awake? (switched)
   - Are you awake?: switched on, then back
-- `048.png` sideways: Settings › Waking up › Morning read-out. Off
+- `035.png` sideways: Settings › Waking up › Morning read-out. Off
   - Morning read-out. Off: opened Morning read-out
-- `049.png` sideways: Settings › Waking up › Morning read-out. Off › For wake-up alarms (switched)
+- `036.png` sideways: Settings › Waking up › Morning read-out. Off › For wake-up alarms (switched)
   - For wake-up alarms: switched on, then back
   - Try it now: did nothing on screen
-- `050.png` sideways: Settings › Waking up › Morning read-out. Off › The time and date (switched)
+- `037.png` sideways: Settings › Waking up › Morning read-out. Off › The time and date (switched)
   - The time and date: switched on, then back
-- `051.png` sideways: Settings › Waking up › Morning read-out. Off › Today's weather (switched)
+- `038.png` sideways: Settings › Waking up › Morning read-out. Off › Today's weather (switched)
   - Today's weather: switched (no change shown), then back
-- `052.png` sideways: Settings › Waking up › Morning read-out. Off › Weather for, Plenty Weather's place (over the page)
+- `039.png` sideways: Settings › Waking up › Morning read-out. Off › Weather for, Plenty Weather's place (over the page)
   - Weather for, Plenty Weather's place: opened a dialog
-- `053.png` sideways: Settings › Waking up › Morning read-out. Off › Today's calendar (switched)
+- `040.png` sideways: Settings › Waking up › Morning read-out. Off › Today's calendar (switched)
   - Today's calendar: switched on, then back
-- `054.png` sideways: Settings › Waking up › Morning read-out. Off › To-dos due today (switched)
+- `041.png` sideways: Settings › Waking up › Morning read-out. Off › To-dos due today (switched)
   - To-dos due today: switched on, then back
-- `055.png` sideways: Settings › Waking up › Morning read-out. Off › Your next alarm (switched)
+- `042.png` sideways: Settings › Waking up › Morning read-out. Off › Your next alarm (switched)
   - Your next alarm: switched on, then back
-- `056.png` sideways: Settings › Waking up › Morning read-out. Off › A thought for the day (switched)
+- `043.png` sideways: Settings › Waking up › Morning read-out. Off › A thought for the day (switched)
   - A thought for the day: switched on, then back
-- `057.png` sideways: Settings › Waking up › Morning read-out. Off › Your name, None (over the page)
+- `044.png` sideways: Settings › Waking up › Morning read-out. Off › Your name, None (over the page)
   - Your name, None: opened a dialog
-- `058.png` sideways: Settings › Waking up › Morning read-out. Off › Voice, The most natural one on the phone (over the page)
+- `045.png` sideways: Settings › Waking up › Morning read-out. Off › Voice, The most natural one on the phone (over the page)
   - Voice, The most natural one on the phone: opened a dialog
-- `059.png` sideways: Settings › Waking up › Morning read-out. Off › Speed, 95% (over the page)
+- `046.png` sideways: Settings › Waking up › Morning read-out. Off › Speed, 95% (over the page)
   - Speed, 95%: opened a dialog
   - Get more voices: opened another app or Android's own screen
-- `060.png` sideways: Settings › Timer and stopwatch
+- `047.png` sideways: Settings › Timer and stopwatch
   - Timer and stopwatch: opened Timer and stopwatch
-- `061.png` sideways: Settings › Timer and stopwatch › Timer sound, The phone's alarm sound (over the page)
+- `048.png` sideways: Settings › Timer and stopwatch › Timer sound, The phone's alarm sound (over the page)
   - Timer sound, The phone's alarm sound: opened a dialog
-- `062.png` sideways: Settings › Timer and stopwatch › Keep the screen on (switched)
+- `049.png` sideways: Settings › Timer and stopwatch › Keep the screen on (switched)
   - Keep the screen on: switched on, then back
-- `063.png` sideways: Settings › World
+- `050.png` sideways: Settings › World
   - World: opened World
-- `064.png` sideways: Settings › World › Show your own city (switched)
+- `051.png` sideways: Settings › World › Show your own city (switched)
   - Show your own city: switched on, then back
-- `065.png` sideways: Settings › Nightstand
+- `052.png` sideways: Settings › Nightstand
   - Nightstand: opened Nightstand
-- `066.png` sideways: Settings › Nightstand › Open nightstand
-  - Open nightstand: opened 9:35 pm, Friday 18 December.
-- `067.png` sideways: Settings › Nightstand › Red numbers (switched)
+- `053.png` sideways: Settings › Nightstand › Open nightstand
+  - Open nightstand: opened 11:17 pm, Friday 18 December.
+- `054.png` sideways: Settings › Nightstand › Red numbers (switched)
   - Red numbers: switched on, then back
-- `068.png` sideways: Settings › Nightstand › Brightness, 30% (over the page)
+- `055.png` sideways: Settings › Nightstand › Brightness, 30% (over the page)
   - Brightness, 30%: opened a dialog
-- `069.png` sideways: Settings › Nightstand › Show seconds (switched)
+- `056.png` sideways: Settings › Nightstand › Show seconds (switched)
   - Show seconds: switched on, then back
   - Screen saver: did nothing on screen
-- `070.png` sideways: Settings › Home Assistant
+- `057.png` sideways: Settings › Home Assistant
   - Home Assistant: opened Home Assistant
-- `071.png` sideways: Settings › Home Assistant › Connect through, Off (over the page)
+- `058.png` sideways: Settings › Home Assistant › Connect through, Off (over the page)
   - Connect through, Off: opened a dialog
-- `072.png` sideways: Settings › Notifications
+- `059.png` sideways: Settings › Notifications
   - Notifications: opened Notifications
-- `073.png` sideways: Settings › Notifications › Upcoming alarm, 2 h (over the page)
+- `060.png` sideways: Settings › Notifications › Upcoming alarm, 2 h (over the page)
   - Upcoming alarm, 2 h: opened a dialog
   - Bedtime reminder, 30 min before: did nothing on screen
   - Alarms ring through this, so it can't be turned off here.: did nothing on screen
-- `074.png` sideways: Settings › Notifications › Timers counting down (switched)
+- `061.png` sideways: Settings › Notifications › Timers counting down (switched)
   - Timers counting down: switched (no change shown), then back
   - Upcoming alarms: opened another app or Android's own screen
   - Bedtime reminders: opened another app or Android's own screen
   - Missed alarms: opened another app or Android's own screen
   - Interval timer: opened another app or Android's own screen
-- `075.png` sideways: Settings › Notifications › Morning read-out (switched)
-  - Morning read-out: switched (no change shown), then back
+  - Morning read-out: opened another app or Android's own screen
   - Notification settings: opened another app or Android's own screen
-- `076.png` sideways: Settings › Permissions
+- `062.png` sideways: Settings › Permissions
   - Permissions: opened Permissions
   - Notifications, Allowed. Alarms and timers ring through a notification: opened another app or Android's own screen
   - Alarms over the lock screen, Allowed. So a ringing alarm fills the screen: did nothing on screen
@@ -186,99 +159,99 @@ Made-up content: tools/screens-before.sh (done).
   - Battery, Not allowed. So battery saving never holds an alarm back: opened another app or Android's own screen
   - Calendar, Not allowed. The next event, skipping holidays and the read-out: opened another app or Android's own screen
   - App permissions: opened another app or Android's own screen
-- `077.png` sideways: Settings › Make it yours
+- `063.png` sideways: Settings › Make it yours
   - Make it yours: opened Make it yours
-- `078.png` sideways: Settings › Make it yours › Theme, Follow phone (over the page)
+- `064.png` sideways: Settings › Make it yours › Theme, Follow phone (over the page)
   - Theme, Follow phone: opened a dialog
-- `079.png` sideways: Settings › Make it yours › App colour (a list of 10)
+- `065.png` sideways: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
-  - Accent: did nothing on screen
-- `080.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `066.png` sideways: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `067.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `081.png` sideways: Settings › Make it yours › Home Assistant colour (over the page)
+- `068.png` sideways: Settings › Make it yours › Home Assistant colour (over the page)
   - Home Assistant colour: opened a dialog
-- `082.png` sideways: Settings › Make it yours › Style, Plenty (over the page)
+- `069.png` sideways: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `083.png` sideways: Settings › Make it yours › Corners, Round (over the page)
+- `070.png` sideways: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `084.png` sideways: Settings › Make it yours › Spacing, Normal (over the page)
-  - Spacing, Normal: opened a dialog
-- `085.png` sideways: Settings › Make it yours › Names under the tabs, Always (over the page)
+  - Spacing, Normal: did nothing on screen
+- `071.png` sideways: Settings › Make it yours › Names under the tabs, Always (over the page)
   - Names under the tabs, Always: opened a dialog
-- `086.png` sideways: Settings › Accessibility
+- `072.png` sideways: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `087.png` sideways: Settings › Accessibility › Text size, Normal (over the page)
+- `073.png` sideways: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `088.png` sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `074.png` sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched (no change shown), then back
-- `089.png` sideways: Settings › Accessibility › Bold text (switched)
+- `075.png` sideways: Settings › Accessibility › Bold text (switched)
   - Bold text: switched (no change shown), then back
-- `090.png` sideways: Settings › Accessibility › High contrast (switched)
+- `076.png` sideways: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `091.png` sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `077.png` sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `092.png` sideways: Settings › Accessibility › Easier reading spacing (switched)
+- `078.png` sideways: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `093.png` sideways: Settings › Accessibility › Show ticks on switches (switched)
+- `079.png` sideways: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `094.png` sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `080.png` sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `095.png` sideways: Settings › Accessibility › Bigger buttons (switched)
+- `081.png` sideways: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `096.png` sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `082.png` sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `097.png` sideways: Settings › Accessibility › No swiping (switched)
+- `083.png` sideways: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `098.png` sideways: Settings › Accessibility › Less motion (switched)
+- `084.png` sideways: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `099.png` sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `085.png` sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `100.png` sideways: Settings › Accessibility › Messages stay longer (switched)
+- `086.png` sideways: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: opened another app or Android's own screen
-- `101.png` sideways: Settings › Language and region
+- `087.png` sideways: Settings › Language and region
   - Language and region: opened Language and region
-- `102.png` sideways: Settings › Language and region › Language, English (over the page)
+- `088.png` sideways: Settings › Language and region › Language, English (over the page)
   - Language, English: opened a dialog
-- `103.png` sideways: Settings › Language and region › Region, As the phone: Australia (over the page)
+- `089.png` sideways: Settings › Language and region › Region, As the phone: Australia (over the page)
   - Region, As the phone: Australia: opened a dialog
-- `104.png` sideways: Settings › Language and region › Format
+- `090.png` sideways: Settings › Language and region › Format
   - Format: opened Format
-- `105.png` sideways: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+- `091.png` sideways: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
   - Temperature, Region default: Celsius (°C): did nothing on screen
-- `106.png` sideways: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+- `092.png` sideways: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
   - Currency, Region default: AUD: opened a dialog
-- `107.png` sideways: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+- `093.png` sideways: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `108.png` sideways: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `094.png` sideways: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `109.png` sideways: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
+- `095.png` sideways: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
   - Date format, Region default: 18/12/2026: opened a dialog
-- `110.png` sideways: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+- `096.png` sideways: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `111.png` sideways: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+- `097.png` sideways: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
   - Format: did nothing on screen
-- `112.png` sideways: Settings › Privacy and security
+- `098.png` sideways: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `113.png` sideways: Settings › Privacy and security › App lock, Off (a list of 12)
+- `099.png` sideways: Settings › Privacy and security › App lock, Off (a list of 12)
   - App lock, Off: opened a list of 12 choices
-- `114.png` sideways: Settings › Privacy and security › Hide from screenshots (switched)
+- `100.png` sideways: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `115.png` sideways: Settings › Privacy and security › Offline mode (switched)
+- `101.png` sideways: Settings › Privacy and security › Offline mode (switched)
   - Offline mode: switched on, then back
-- `116.png` sideways: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+- `102.png` sideways: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
   - Use a proxy or Tor, Off: opened a dialog
-- `117.png` sideways: Settings › Privacy and security › What this app sent. Nothing this month
+- `103.png` sideways: Settings › Privacy and security › What this app sent. Nothing this month
   - What this app sent. Nothing this month: opened What this app sent
-- `118.png` sideways: Settings › Help (over the page)
+- `104.png` sideways: Settings › Help (over the page)
   - Help: opened a dialog
-- `119.png` sideways: Settings › About
+- `105.png` sideways: Settings › About
   - About: opened About
-- `120.png` sideways: Settings › About › App version, 0.22.0 (over the page)
+- `106.png` sideways: Settings › About › App version, 0.22.0 (over the page)
   - App version, 0.22.0: changed the page
-- `121.png` sideways: Settings › About › Core version, 0.33.0 (over the page)
+- `107.png` sideways: Settings › About › Core version, 0.33.0 (over the page)
   - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen

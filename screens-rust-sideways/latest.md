@@ -1,15 +1,20 @@
 # screens-rust-sideways: success
 
-- commit: 4175b8f3195b1b34b9c29c7725acca980e4b9087
+- commit: 061ff5282c89332515fcdd80bcba4e95e1bc5c7c
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-clock/actions/runs/50379941361
-- time: 2026-12-18T22:03:59Z
+- run: https://github.com/plentysoftware/plenty-clock/actions/runs/50402673391
+- time: 2026-12-18T23:45:31Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+walk: sideways: Settings › Backups › Keep, The newest 7
+walk: sideways: Settings › Backups › Password for backups
+walk: sideways: Settings › Backups › Cancel
+walk: sideways: Settings › Backups › Back up now, Never
+walk: sideways: Settings › Recycle bin
 walk: sideways: Settings › Alarms
 walk: sideways: Settings › Alarms › Sound, The phone's alarm sound
 walk: sideways: Settings › Alarms › Get louder slowly
@@ -22,11 +27,6 @@ walk: sideways: Settings › Alarms › Holidays calendar, None
 walk: sideways: Settings › Alarms › Paused, Not paused
 walk: sideways: Settings › Alarms › Next calendar event
 walk: sideways: Settings › Ringing
-walk: sideways: Settings › Ringing › Stopping an alarm, Slide to stop
-walk: sideways: Settings › Ringing › Big words and buttons
-walk: sideways: Settings › Ringing › Volume buttons, Snooze
-walk: sideways: Settings › Ringing › Turn the phone over, Off
-walk: sideways: Settings › Ringing › Shake to snooze, Off
 walk: sideways: Settings › Waking up
 walk: sideways: Settings › Waking up › Prove you're awake, Off
 walk: sideways: Settings › Waking up › Are you awake?
@@ -129,5 +129,5 @@ walk: sideways: Settings › About › What's new
 walk: sideways: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
 walk: sideways: Settings › About › Privacy
 walk: sideways: Settings › Plenty Software
-121 screenshots, 0 problems: out/report.md
+107 screenshots, 0 problems: out/report.md
 ```
