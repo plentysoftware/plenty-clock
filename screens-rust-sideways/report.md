@@ -2,156 +2,124 @@
 
 ## Problems
 
-None.
+- sideways: the walk didn't come back to Settings (it ended on another app)
+
+The app's language: en-AU.
+Made-up content: tools/screens-before.sh (done).
+
+(sideways: Android didn't turn the screen; it's made 2400 × 1080 instead)
 
 ## sideways
 
 - `001.png` sideways: first open 1
-- `002.png` sideways: main screen
-- `003.png` sideways: Settings
-- `004.png` sideways: Settings › Plenty Connect
+- `002.png` sideways: first open 2
+- `003.png` sideways: main screen
+- `004.png` sideways: the World tab
+  - World tab: pictured
+- `005.png` sideways: the Timer tab
+  - Timer tab: pictured
+- `006.png` sideways: the Stopwatch tab
+  - Stopwatch tab: pictured
+- `007.png` sideways: Settings
+- `008.png` sideways: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-  - Scan the QR code: opened another app or Android's own screen
-- `005.png` sideways: Settings › Plenty Connect › OK (over the page)
-  - OK: changed the page
-- `006.png` sideways: Settings › Plenty Connect › Paste a join link (over the page)
+- `009.png` sideways: Settings › Plenty Connect › Paste a join link (over the page)
   - Paste a join link: opened a dialog
-- `007.png` sideways: Settings › Other ways to sync
+- `010.png` sideways: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `008.png` sideways: Settings › Other ways to sync › Sync with another device, Off
+- `011.png` sideways: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `009.png` sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `012.png` sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `010.png` sideways: Settings › Other ways to sync › Sync through a folder, Off
+- `013.png` sideways: Settings › Other ways to sync › Sync through a folder, Off
   - Sync through a folder, Off: opened Sync through a folder
   - Choose folder, None: opened another app or Android's own screen
-- `011.png` sideways: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
-  - Lock the sync files, With the backup password: opened a dialog
-- `012.png` sideways: Settings › Your data
+  - Lock the sync files, With the backup password: did nothing on screen
+- `014.png` sideways: Settings › Your data
   - Your data: opened Your data
-- `013.png` sideways: Settings › Your data › Choose what to export (over the page)
-  - Choose what to export: opened a dialog
+  - Choose what to export: did nothing on screen
   - Choose what to import: opened another app or Android's own screen
-- `014.png` sideways: Settings › Your data › Transfer between devices
-  - Transfer between devices: opened Move your data
-- `015.png` sideways: Settings › Your data › Transfer between devices › Save to a folder (over the page)
-  - Save to a folder: changed the page
-  - Share: opened another app or Android's own screen
-- `016.png` sideways: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
-  - Send to a device nearby: opened a dialog
-  - From a file: opened another app or Android's own screen
-  - Scan another device's code: opened another app or Android's own screen
-- `017.png` sideways: Settings › Your data › Transfer between devices › OK (over the page)
-  - OK: changed the page
-- `018.png` sideways: Settings › Your data › What's stored (over the page)
+  - Transfer between devices: did nothing on screen
+- `015.png` sideways: Settings › Your data › What's stored (over the page)
   - What's stored: opened a dialog
-- `019.png` sideways: Settings › Backups
+- `016.png` sideways: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-- `020.png` sideways: Settings › Backups › How often, Every day (over the page)
+- `017.png` sideways: Settings › Backups › How often, Every day (over the page)
   - How often, Every day: opened a dialog
-- `021.png` sideways: Settings › Backups › Keep, The newest 7 (a list of 9)
-  - Keep, The newest 7: opened a list of 9 choices
-- `022.png` sideways: Settings › Backups › Password for backups (switched)
+- `018.png` sideways: Settings › Backups › Keep, The newest 7 (over the page)
+  - Keep, The newest 7: opened a dialog
+- `019.png` sideways: Settings › Backups › Password for backups (switched)
   - Password for backups: switched on, then back
-- `023.png` sideways: Settings › Backups › Cancel (over the page)
+- `020.png` sideways: Settings › Backups › Cancel (over the page)
   - Cancel: changed the page
-- `024.png` sideways: Settings › Backups › Back up now, Never (over the page)
+- `021.png` sideways: Settings › Backups › Back up now, Never (over the page)
   - Back up now, Never: changed the page
-- `025.png` sideways: Settings › Backups › Back up now, Choose a backup folder first, or turn on a copy on Plenty Connect. (over the page)
+- `022.png` sideways: Settings › Backups › Back up now, Choose a backup folder first, or turn on a copy on Plenty Connect. (over the page)
   - Back up now, Choose a backup folder first, or turn on a copy on Plenty Connect.: changed the page
-- `026.png` sideways: Settings › Recycle bin
-  - Recycle bin: opened Recycle bin
-- `027.png` sideways: Settings › Recycle bin › Use the recycle bin (switched)
-  - Use the recycle bin: switched on, then back
-- `028.png` sideways: Settings › Recycle bin › Cancel (over the page)
-  - Cancel: changed the page
-- `029.png` sideways: Settings › Alarms
+  - Recycle bin: did nothing on screen
+- `023.png` sideways: Settings › Alarms
   - Alarms: opened Alarms
-  - Sound, The phone's alarm sound: did nothing on screen
-- `030.png` sideways: Settings › Alarms › Get louder slowly (switched)
-  - Get louder slowly: switched on, then back
-- `031.png` sideways: Settings › Alarms › Vibration pattern, Pulse (over the page)
+- `024.png` sideways: Settings › Alarms › Sound, The phone's alarm sound (over the page)
+  - Sound, The phone's alarm sound: opened a dialog
+- `025.png` sideways: Settings › Alarms › Get louder slowly (switched)
+  - Get louder slowly: switched (no change shown), then back
+- `026.png` sideways: Settings › Alarms › Vibration pattern, Pulse (over the page)
   - Vibration pattern, Pulse: opened a dialog
-- `032.png` sideways: Settings › Alarms › Pulse (switched)
-  - Pulse: switched (no change shown), then back
-- `033.png` sideways: Settings › Alarms › Heartbeat (switched)
-  - Heartbeat: switched on, then back
-  - Stop ringing after, 10 min: did nothing on screen
-- `034.png` sideways: Settings › Alarms › Long (switched)
-  - Long: switched on, then back
-- `035.png` sideways: Settings › Alarms › Snooze for, 10 min (over the page)
-  - Snooze for, 10 min: changed the page
-- `036.png` sideways: Settings › Alarms › Rapid (switched)
-  - Rapid: switched (no change shown), then back
-- `037.png` sideways: Settings › Alarms › Snooze limit, No limit (over the page)
-  - Snooze limit, No limit: changed the page
-- `038.png` sideways: Settings › Alarms › Rising (switched)
-  - Rising: switched (no change shown), then back
-- `039.png` sideways: Settings › Alarms › Shorter each time (switched)
-  - Shorter each time: switched on, then back
+- `027.png` sideways: Settings › Alarms › Stop ringing after, 10 min (over the page)
+  - Stop ringing after, 10 min: opened a dialog
+- `028.png` sideways: Settings › Alarms › Snooze for, 10 min (over the page)
+  - Snooze for, 10 min: opened a dialog
+- `029.png` sideways: Settings › Alarms › Snooze limit, No limit (over the page)
+  - Snooze limit, No limit: opened a dialog
+- `030.png` sideways: Settings › Alarms › Shorter each time (switched)
+  - Shorter each time: switched (no change shown), then back
   - Holidays calendar, None: opened another app or Android's own screen
-- `040.png` sideways: Settings › Alarms › Paused, Not paused (over the page)
-  - Paused, Not paused: opened a dialog
+  - Paused, Not paused: did nothing on screen
   - Next calendar event: opened another app or Android's own screen
-- `041.png` sideways: Settings › Ringing
-  - Ringing: opened Ringing
-- `042.png` sideways: Settings › Ringing › Stopping an alarm, Slide to stop (over the page)
-  - Stopping an alarm, Slide to stop: opened a dialog
-- `043.png` sideways: Settings › Ringing › Big words and buttons (switched)
-  - Big words and buttons: switched on, then back
-- `044.png` sideways: Settings › Ringing › Volume buttons, Snooze (over the page)
-  - Volume buttons, Snooze: opened a dialog
-- `045.png` sideways: Settings › Ringing › Turn the phone over, Off (over the page)
-  - Turn the phone over, Off: opened a dialog
-- `046.png` sideways: Settings › Ringing › Shake to snooze, Off (over the page)
-  - Shake to snooze, Off: opened a dialog
-- `047.png` sideways: Settings › Waking up
+  - Ringing: did nothing on screen
+- `031.png` sideways: Settings › Waking up
   - Waking up: opened Waking up
-- `048.png` sideways: Settings › Waking up › Prove you're awake, Off (over the page)
+- `032.png` sideways: Settings › Waking up › Prove you're awake, Off (over the page)
   - Prove you're awake, Off: opened a dialog
-- `049.png` sideways: Settings › Waking up › Are you awake? (switched)
+- `033.png` sideways: Settings › Waking up › Are you awake? (switched)
   - Are you awake?: switched on, then back
-- `050.png` sideways: Settings › Waking up › Morning read-out. Off
+- `034.png` sideways: Settings › Waking up › Morning read-out. Off
   - Morning read-out. Off: opened Morning read-out
-- `051.png` sideways: Settings › Waking up › Morning read-out. Off › For wake-up alarms (switched)
+- `035.png` sideways: Settings › Waking up › Morning read-out. Off › For wake-up alarms (switched)
   - For wake-up alarms: switched on, then back
-- `052.png` sideways: Settings › Waking up › Morning read-out. Off › Try it now (over the page)
-  - Try it now: changed the page
-- `053.png` sideways: Settings › Waking up › Morning read-out. Off › The time and date (switched)
+  - Try it now: did nothing on screen
+- `036.png` sideways: Settings › Waking up › Morning read-out. Off › The time and date (switched)
   - The time and date: switched on, then back
-- `054.png` sideways: Settings › Waking up › Morning read-out. Off › Today's weather (switched)
-  - Today's weather: switched on, then back
-- `055.png` sideways: Settings › Waking up › Morning read-out. Off › Weather for, Plenty Weather's place (over the page)
+- `037.png` sideways: Settings › Waking up › Morning read-out. Off › Today's weather (switched)
+  - Today's weather: switched (no change shown), then back
+- `038.png` sideways: Settings › Waking up › Morning read-out. Off › Weather for, Plenty Weather's place (over the page)
   - Weather for, Plenty Weather's place: opened a dialog
-- `056.png` sideways: Settings › Waking up › Morning read-out. Off › Today's calendar (switched)
+- `039.png` sideways: Settings › Waking up › Morning read-out. Off › Today's calendar (switched)
   - Today's calendar: switched on, then back
-- `057.png` sideways: Settings › Waking up › Morning read-out. Off › To-dos due today (switched)
+- `040.png` sideways: Settings › Waking up › Morning read-out. Off › To-dos due today (switched)
   - To-dos due today: switched on, then back
-- `058.png` sideways: Settings › Waking up › Morning read-out. Off › Your next alarm (switched)
+- `041.png` sideways: Settings › Waking up › Morning read-out. Off › Your next alarm (switched)
   - Your next alarm: switched on, then back
-- `059.png` sideways: Settings › Waking up › Morning read-out. Off › A thought for the day (switched)
+- `042.png` sideways: Settings › Waking up › Morning read-out. Off › A thought for the day (switched)
   - A thought for the day: switched on, then back
-- `060.png` sideways: Settings › Waking up › Morning read-out. Off › Your name, None (over the page)
+- `043.png` sideways: Settings › Waking up › Morning read-out. Off › Your name, None (over the page)
   - Your name, None: opened a dialog
-- `061.png` sideways: Settings › Waking up › Morning read-out. Off › Voice, The most natural one on the phone (over the page)
+- `044.png` sideways: Settings › Waking up › Morning read-out. Off › Voice, The most natural one on the phone (over the page)
   - Voice, The most natural one on the phone: opened a dialog
-- `062.png` sideways: Settings › Waking up › Morning read-out. Off › Speed, 95% (a list of 9)
-  - Speed, 95%: opened a list of 9 choices
+- `045.png` sideways: Settings › Waking up › Morning read-out. Off › Speed, 95% (over the page)
+  - Speed, 95%: opened a dialog
   - Get more voices: opened another app or Android's own screen
-- `063.png` sideways: Settings › Timer and stopwatch
+- `046.png` sideways: Settings › Timer and stopwatch
   - Timer and stopwatch: opened Timer and stopwatch
-- `064.png` sideways: Settings › Timer and stopwatch › Timer sound, The phone's alarm sound (over the page)
+- `047.png` sideways: Settings › Timer and stopwatch › Timer sound, The phone's alarm sound (over the page)
   - Timer sound, The phone's alarm sound: opened a dialog
-- `065.png` sideways: Settings › Timer and stopwatch › Keep the screen on (switched)
+- `048.png` sideways: Settings › Timer and stopwatch › Keep the screen on (switched)
   - Keep the screen on: switched on, then back
-- `066.png` sideways: Settings › World
-  - World: opened World
-- `067.png` sideways: Settings › World › Show your own city (switched)
-  - Show your own city: switched on, then back
-- `068.png` sideways: Settings › Nightstand
+  - World: did nothing on screen
+- `049.png` sideways: Settings › Nightstand
   - Nightstand: opened Nightstand
-- `069.png` sideways: Settings › Nightstand › Open nightstand
+- `050.png` sideways: Settings › Nightstand › Open nightstand
   - Open nightstand: opened 
   - (came back to , not Nightstand)
   - (came back to , not Settings)
