@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Builds the Rust library for the emulator (x86_64 only), so the shared household check (plenty-apps' workflow, which
+# runs one Gradle task) builds the Rust app: android/'s `:app:checkDebug` and `:app:checkRelease` run this first.
+# Slint comes from Plenty Core's one pinned source (plenty-core/tools/slint.sh), as in build.yml.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+bash plenty-core/tools/slint.sh
+rustup target add x86_64-linux-android
+command -v cargo-ndk >/dev/null || cargo install cargo-ndk --locked
+if [ -n "${ANDROID_HOME:-}" ] && [ ! -d "$ANDROID_HOME/platforms/android-36" ]; then
+  yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" > /dev/null
+fi
+export ANDROID_JAR="$ANDROID_HOME/platforms/android-36/android.jar"
+export ANDROID_NDK_HOME="${ANDROID_NDK_LATEST_HOME:-${ANDROID_NDK_HOME:-}}"
+cd crates/app
+rm -rf jniLibs
+cargo ndk --platform 26 -t x86_64 -o jniLibs build --release

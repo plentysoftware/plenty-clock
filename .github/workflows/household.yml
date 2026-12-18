@@ -1,11 +1,14 @@
 name: Household
 # Joins this app to a test Plenty Connect household on an Android emulator and goes through every screen, joined
-# (the shared workflow and its test household are in plentysoftware/plenty-apps). Runs on every push to main, or by hand.
-# Screenshots and a report go to the ci-results branch (folder "household").
+# (the shared workflow and its test household are in plentysoftware/plenty-apps). Runs on every push to main and
+# rust and to work branches (p2-..., p3-...), or by hand. Screenshots and a report go to the ci-results branch (folder
+# "household", or "household-<branch>" for a work branch; "-release" after it for the release build).
+# From 0.22.0 it checks the Rust app (it built the Kotlin app/ before): android/'s :app:checkDebug (and
+# :app:checkRelease) builds the Rust library for the emulator first (tools/build-rust.sh), as Plenty To Do's does.
 on:
   workflow_dispatch:
   push:
-    branches: [main, 'p2-*', 'p3-*']
+    branches: [main, rust, 'p2-*', 'p3-*']
 concurrency:
   group: household-${{ github.ref }}
   cancel-in-progress: true
@@ -13,12 +16,13 @@ permissions:
   contents: write
 jobs:
   household:
-    # on a work branch (p2-..., p3-...) only when the commit asks for it ("[checks]"); results in household-<branch>
-    if: github.ref_name == 'main' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[checks]')
     uses: plentysoftware/plenty-apps/.github/workflows/household.yml@main
     with:
-      name: ${{ github.ref_name == 'main' && 'household' || format('household-{0}', github.ref_name) }}
-      build: ':app:assembleFossDebug'
-      apk: 'app/build/outputs/apk/foss/debug'
+      build: '-p android :app:checkDebug'
+      apk: 'android/app/build/outputs/apk/debug'
+      release-build: '-p android :app:checkRelease'
+      release-apk: 'android/app/build/outputs/apk/release'
       dir: '.'
       shared: 'plenty-apps'
+      variants: '["debug", "release"]'
+      name: ${{ github.ref_name == 'main' && 'household' || format('household-{0}', github.ref_name) }}
