@@ -1,16 +1,15 @@
 # screens-rust-dark: success
 
-- commit: 4175b8f3195b1b34b9c29c7725acca980e4b9087
+- commit: 061ff5282c89332515fcdd80bcba4e95e1bc5c7c
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-clock/actions/runs/50379941361
-- time: 2026-12-18T21:57:43Z
+- run: https://github.com/plentysoftware/plenty-clock/actions/runs/50402673391
+- time: 2026-12-18T23:57:21Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-walk: dark: Settings › Other ways to sync › Sync through a folder, Off › Choose folder, None
 walk: dark: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password
 walk: dark: Settings › Your data
 walk: dark: Settings › Your data › Choose what to export
@@ -70,6 +69,7 @@ walk: dark: Settings › Timer and stopwatch
 walk: dark: Settings › Timer and stopwatch › Timer sound, The phone's alarm sound
 walk: dark: Settings › Timer and stopwatch › Keep the screen on
 walk: dark: Settings › World
+walk: dark: Settings › World › Show your own city
 walk: dark: Settings › Nightstand
 walk: dark: Settings › Nightstand › Open nightstand
 walk: dark: Settings › Nightstand › Red numbers
@@ -129,5 +129,5 @@ walk: dark: Settings › Privacy and security › What this app sent. Nothing th
 walk: dark: Settings › Help
 walk: dark: Settings › About
 walk: dark: Settings › Plenty Software
-104 screenshots, 0 problems: out/report.md
+105 screenshots, 0 problems: out/report.md
 ```
