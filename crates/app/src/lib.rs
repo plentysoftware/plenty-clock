@@ -440,17 +440,18 @@ impl St {
                 permissions: true,
                 advanced: false,
                 help_page: Some("https://github.com/plentysoftware/plenty-clock#help".into()),
-                version: "0.21.0".into(),
+                version: env!("CARGO_PKG_VERSION").into(),
                 home_assistant: true,
                 widgets: vec![make::note(&w("clk_widgets_note"))],
                 bottom_bar: true,
+                export: Default::default(),
             },
             bar: BAR,
             accent: ACCENT,
             phone_country: self.country.clone(),
             phone_first_day: self.first_day.get(),
             today: today(),
-            licence: "GPL-3.0".into(),
+            licence: "GPL-3.0-only".into(),
             credits: vec![
                 "Open-Meteo (CC BY 4.0)".into(),
                 "Slint".into(),
@@ -466,6 +467,7 @@ impl St {
                 make::note(&w("clk_online_weather")),
                 make::note(&w("clk_online_ha")),
             ],
+            privacy: Default::default(),
         }
     }
 }
@@ -2327,6 +2329,10 @@ pub fn run(
                     open_colour(&win, &title, key, &palette, chosen);
                 }
             }
+            // Transfer between devices' buttons and What's stored (Plenty Core 0.32.0): Clock's own answers
+            Tapped::Move(m) => settings_action(&win, &st, phone.as_ref(), m.id()),
+            // Help and About's links (Plenty Software, Help, the privacy policy)
+            Tapped::Open(url) => phone.open_link(&url),
             Tapped::Nothing => {}
         }
         if win.get_screen() == 1 {
