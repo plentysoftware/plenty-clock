@@ -1,21 +1,20 @@
-# screens-rust-tablet: cancelled
+# screens-rust-tablet: failure
 
-- commit: e272dc5333bb29c722488f1edcee29ca6a159bda
+- commit: 1965427550cf3ab01b9b764e6ecca44e24a2e40b
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-clock/actions/runs/50243503694
-- time: 2026-12-18T07:05:12Z
+- run: https://github.com/plentysoftware/plenty-clock/actions/runs/50245120811
+- time: 2026-12-18T07:39:15Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-warning: plenty-clock@0.22.0: The property 'viewport-height' has been deprecated: Please use 'content-height' instead
 warning: plenty-clock@0.22.0:     --> /home/runner/work/plenty-clock/plenty-clock/plenty-core/crates/plenty-ui/ui/plenty.slint:5971:13
 warning: plenty-clock@0.22.0:      |
 warning: plenty-clock@0.22.0: 5971 |             viewport-height: rows.preferred-height;
 warning: plenty-clock@0.22.0:      |             ^^^^^^^^^^^^^^^
-    Finished `release` profile [optimized] target(s) in 2m 14s
+    Finished `release` profile [optimized] target(s) in 2m 24s
      Copying libraries to /home/runner/work/plenty-clock/plenty-clock/crates/app/jniLibs
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -30,23 +29,23 @@ Daemon will be stopped at the end of the build
 > Task :app:processDebugNavigationResources
 > Task :shell:generateDebugResources
 > Task :shell:packageDebugResources
-> Task :shell:javaPreCompileDebug
+> Task :app:javaPreCompileDebug
 > Task :app:generateDebugAssets UP-TO-DATE
 > Task :shell:generateDebugAssets UP-TO-DATE
-> Task :app:javaPreCompileDebug
-> Task :shell:mergeDebugAssets
+> Task :shell:javaPreCompileDebug
 > Task :shell:parseDebugLocalResources
 > Task :app:parseDebugLocalResources
-> Task :app:mergeDebugAssets
-> Task :app:compressDebugAssets
+> Task :shell:mergeDebugAssets
 > Task :shell:generateDebugRFile
 > Task :app:generateDebugRFile
+> Task :app:mergeDebugAssets
 > Task :shell:compileDebugKotlin NO-SOURCE
 
 > Task :shell:compileDebugJavaWithJavac
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
+> Task :app:compressDebugAssets
 > Task :shell:bundleLibCompileToJarDebug
 > Task :app:generateDebugGlobalSynthetics
 > Task :app:compileDebugKotlin NO-SOURCE
@@ -56,14 +55,15 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :app:mergeDebugJavaResource
 > Task :app:desugarDebugFileDependencies
 > Task :app:checkDebugDuplicateClasses
-> Task :shell:bundleLibRuntimeToDirDebug
 > Task :shell:writeDebugAarMetadata
+> Task :shell:bundleLibRuntimeToDirDebug
 > Task :app:mapDebugSourceSetPaths
 > Task :app:checkDebugAarMetadata
 > Task :app:compileDebugNavigationResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
 > Task :shell:extractDeepLinksDebug
+> Task :app:mergeExtDexDebug
 
 > Task :shell:processDebugManifest
 /home/runner/work/plenty-clock/plenty-clock/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:95:9-96:96 Warning:
@@ -87,14 +87,13 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 > Task :shell:copyDebugJniLibsProjectOnly
 > Task :app:processDebugResources
 > Task :app:validateSigningDebug
-> Task :app:mergeExtDexDebug
 > Task :app:dexBuilderDebug
 > Task :app:mergeProjectDexDebug
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
 > Task :shell:checkDebugAarMetadata
-> Task :app:mergeDebugNativeLibs
 > Task :shell:stripDebugDebugSymbols NO-SOURCE
+> Task :app:mergeDebugNativeLibs
 > Task :shell:copyDebugJniLibsProjectAndLocalJars
 
 > Task :app:stripDebugDebugSymbols
@@ -112,12 +111,12 @@ Unable to strip the following libraries, packaging them as they are: libplenty_c
 > Task :shell:assembleDebug
 
 > Task :app:packageDebug
-There are no .so files available to package in the APK for armeabi-v7a.
 There are no .so files available to package in the APK for arm64-v8a.
+There are no .so files available to package in the APK for armeabi-v7a.
 
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797576937905.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797577728426.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-clock/plenty-clock/android/build/reports/problems/problems-report.html
 
@@ -127,7 +126,8 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 12s
+BUILD SUCCESSFUL in 1m 24s
 63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
+67 screenshots, 1 problems: out/report.md
 ```
