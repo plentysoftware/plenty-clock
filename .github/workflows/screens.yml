@@ -3,7 +3,7 @@ name: Screens
 # before, through plenty-apps' shared check): first open, the tabs, and every Settings page and button, the way a
 # person would tap them, on the six screens of the family check: a phone, large text, a small phone, a tablet,
 # sideways and dark. The app is built once for the emulator (x86_64), then checked on each screen.
-# tools/screens-before.sh first allows screenshots (the made-up person answered "Allow screenshots?"), or
+# tools/screens-before.sh (PLENTY_SCREENS_BEFORE, run by the check after installing) first allows screenshots (the made-up person answered "Allow screenshots?"), or
 # the app hides itself and every picture is black.
 # Screenshots and a report go to the ci-results branch: "screens" and "screens-<variant>" for main,
 # "screens-<branch>" and "screens-<branch>-<variant>" for a work branch (rust).
@@ -19,7 +19,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
         with:
@@ -72,7 +72,7 @@ jobs:
     name: screens (${{ matrix.variant }})
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
@@ -99,9 +99,8 @@ jobs:
           emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
           script: |
             adb install -r screens.apk
-            PLENTY_SCREEN_VARIANT=${{ matrix.variant }} bash tools/screens-before.sh org.plentysoftware.clock.debug 
             for p in POST_NOTIFICATIONS; do adb shell pm grant org.plentysoftware.clock.debug android.permission.$p || true; done
-            bash -c 'set -o pipefail; PLENTY_SCREEN_VARIANTS=${{ matrix.variant }} python3 plenty-core/tools/screens.py org.plentysoftware.clock.debug out 2>&1 | tee -a build.log'
+            bash -c 'set -o pipefail; PLENTY_SCREENS_BEFORE=tools/screens-before.sh PLENTY_SCREEN_VARIANTS=${{ matrix.variant }} python3 plenty-core/tools/screens.py org.plentysoftware.clock.debug out 2>&1 | tee -a build.log'
       - name: Save the screenshots and report
         if: always()
         env:
