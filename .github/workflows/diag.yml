@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [36]
+        api: [35, 36]
     steps:
       - uses: actions/checkout@v4
       - name: The APKs
@@ -19,13 +19,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p apks out
-          gh release download v0.21.0 -R plentysoftware/plenty-clock -p '*x86_64.apk' -D apks
           gh release download v0.21.1 -R plentysoftware/plenty-camera -p '*x86_64.apk' -D apks
-          gh release download v0.20.4 -R plentysoftware/plenty-clock -p '*.apk' -D apks/old
-          gh run download 49954881126 -R plentysoftware/plenty-clock -n plenty-clock-debug -D apks/clockdbg
           gh run download 50074759402 -R plentysoftware/plenty-camera -n plenty-camera-debug -D apks/cameradbg
-          gh run download 49510189413 -R plentysoftware/plenty-clock -n plenty-clock-debug -D apks/clockold
-          gh run download 49888194311 -R plentysoftware/plenty-camera -n plenty-camera-debug -D apks/cameraold
           find apks -name '*.apk' | sort
       - name: Let the emulator use KVM
         run: |
@@ -38,11 +33,11 @@ jobs:
           target: google_apis
           arch: x86_64
           disable-animations: true
-          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back emulated -camera-front emulated
           script: bash scenarios.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: diag-api${{ matrix.api }}
+          name: diag-camera-api${{ matrix.api }}
           path: out
           retention-days: 5
