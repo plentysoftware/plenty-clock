@@ -51,25 +51,28 @@ light: tab Stopwatch: Start > Settings (changed)
 ![light: tab Stopwatch: Start > Pause (changed)](shots/010-light-tab-stopwatch-start-pause-changed.png)  
 light: tab Stopwatch: Start > Pause (changed)
 
-![light: settings](shots/011-light-settings.png)  
+![light: top bar Options](shots/011-light-top-bar-options.png)  
+light: top bar Options
+
+![light: settings](shots/012-light-settings.png)  
 light: settings
 
 - Settings > Options: changed something on the page
 
-![Settings > Options (changed)](shots/012-settings-options-changed.png)  
+![Settings > Options (changed)](shots/013-settings-options-changed.png)  
 Settings > Options (changed)
 
-![Settings > New alarm](shots/013-settings-new-alarm.png)  
+![Settings > New alarm](shots/014-settings-new-alarm.png)  
 Settings > New alarm
 
 - Settings > New alarm: opened a new screen
 
-![Settings > New alarm > Wake-up alarm](shots/014-settings-new-alarm-wake-up-alarm.png)  
+![Settings > New alarm > Wake-up alarm](shots/015-settings-new-alarm-wake-up-alarm.png)  
 Settings > New alarm > Wake-up alarm
 
 - Settings > New alarm > Wake-up alarm: opened a new screen
 
-![Settings > New alarm > Wake-up alarm > Standard alarm](shots/015-settings-new-alarm-wake-up-alarm-standard-alarm.png)  
+![Settings > New alarm > Wake-up alarm > Standard alarm](shots/016-settings-new-alarm-wake-up-alarm-standard-alarm.png)  
 Settings > New alarm > Wake-up alarm > Standard alarm
 
 - Settings > New alarm > Wake-up alarm > Standard alarm: opened a new screen
@@ -78,7 +81,7 @@ Settings > New alarm > Wake-up alarm > Standard alarm
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:GgxVVnCxINnI2Ql_aSKQo1CjYfKFp1OFlh1hZ2aOAv6CxzbKHA", "dev_5B3wUOqi.", "removed", null], ["s1:TI862hq8dAI9TV7ID37ZCzwGe7eB0P--G9XnIls1c77YDKTvpdA", "dev_KytS_vJE.", "on", null]], "records": {"alarms": {"dev_5B3wUOqi.": 1, "dev_KytS_vJE.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:jiTwhDAIGP9deV4ezO5ogFA8Fv9qspbjjucjZGj27UHiSSJEWw", "dev_WAe1m7Rr.", "removed", null], ["s1:g2fGvtRdBaJjQiTNy-QqptucrPmTlZJNsa5yDU4dG4rM8lPzmwI", "dev_EPw19pJK.", "on", null]], "records": {"alarms": {"dev_EPw19pJK.": 1, "dev_WAe1m7Rr.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -96,5 +99,5 @@ Settings > New alarm > Wake-up alarm > Standard alarm
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.34.0 on port 8787, data in /tmp/household-L0mYv9
+Plenty Connect 0.34.0 on port 8787, data in /tmp/household-B4fKls
 ```
