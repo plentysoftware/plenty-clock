@@ -408,12 +408,19 @@ impl Hook<'_> {
 shell_phone!(Hook<'_>, p);
 
 impl crate::AppPhone for Android {
+    fn join_host(
+        &self,
+        app: &str,
+        joined: Box<dyn Fn() -> bool>,
+        join: Box<dyn Fn(plenty_sync::link::JoinLink, bool) -> Result<(), String>>,
+        syncs: Vec<String>,
+    ) -> Option<std::rc::Rc<dyn plenty_ui::join_start::Host>> {
+        let host = plenty_shell::join::ShellJoin::new(self.0, app, move || joined(), move |l, now| join(l, now))
+            .with_syncs(syncs);
+        Some(std::rc::Rc::new(host))
+    }
     fn genuine(&self) -> Option<bool> {
-        match plenty_privacy::genuine::verdict(&plenty_shell::signer::digests(self.0)) {
-            plenty_privacy::genuine::Genuine::Yes => Some(true),
-            plenty_privacy::genuine::Genuine::NotOurs => Some(false),
-            plenty_privacy::genuine::Genuine::Unknown => None,
-        }
+        plenty_shell::privacy_round::genuine(self.0)
     }
     fn open_link(&self, url: &str) {
         let _ = plenty_shell::files::open_link(self.0, url);
@@ -724,10 +731,8 @@ fn notification_hook(action: &str, _note: i32, phone: &ShellPhone) {
 fn background_hook(job: &str, phone: &ShellPhone) -> bool {
     let files = phone.files();
     // offline mode, the proxy and What this app sent hold for a job run without the app open too
-    let _ = crate::apply_outside(
-        &crate::load_saved(files.as_deref()).shared,
-        files.as_deref(),
-    );
+    plenty_shell::privacy_round::start(files.clone(), crate::privacy_pieces());
+    let _ = plenty_shell::privacy_round::apply(&crate::load_saved(files.as_deref()).shared);
     if job == clock_logic::othersync::JOB || job == clock_logic::othersync::JOB_SOON {
         let quick = job == clock_logic::othersync::JOB_SOON;
         let listen = if quick {
