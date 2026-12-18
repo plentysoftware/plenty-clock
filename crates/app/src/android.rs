@@ -64,7 +64,10 @@ fn sync_keep(p: &ShellPhone) -> Option<std::sync::Arc<plenty_sync::phone::keep::
     if !keep.has_status() {
         let xml = p
             .files()
-            .and_then(|f| f.parent().map(|d| d.join("shared_prefs/plenty_connect_othersync.xml")))
+            .and_then(|f| {
+                f.parent()
+                    .map(|d| d.join("shared_prefs/plenty_connect_othersync.xml"))
+            })
             .and_then(|f| std::fs::read_to_string(f).ok());
         let prefs: serde_json::Map<String, serde_json::Value> = xml
             .and_then(|x| plenty_store::takeover::read_prefs(&x).ok())
@@ -76,7 +79,11 @@ fn sync_keep(p: &ShellPhone) -> Option<std::sync::Arc<plenty_sync::phone::keep::
 }
 
 /// One sync with your other phones and the folder, here and now (a background job, or Sync now's thread).
-fn other_sync_here(p: &ShellPhone, listen_ms: i64, manual: bool) -> plenty_sync::phone::runner::Ran {
+fn other_sync_here(
+    p: &ShellPhone,
+    listen_ms: i64,
+    manual: bool,
+) -> plenty_sync::phone::runner::Ran {
     let (Some(keep), Ok(wifi)) = (sync_keep(p), plenty_shell::nearby::Wifi::new(p)) else {
         return plenty_sync::phone::runner::Ran::default();
     };
@@ -401,6 +408,13 @@ impl Hook<'_> {
 shell_phone!(Hook<'_>, p);
 
 impl crate::AppPhone for Android {
+    fn genuine(&self) -> Option<bool> {
+        match plenty_privacy::genuine::verdict(&plenty_shell::signer::digests(self.0)) {
+            plenty_privacy::genuine::Genuine::Yes => Some(true),
+            plenty_privacy::genuine::Genuine::NotOurs => Some(false),
+            plenty_privacy::genuine::Genuine::Unknown => None,
+        }
+    }
     fn open_link(&self, url: &str) {
         let _ = plenty_shell::files::open_link(self.0, url);
     }
@@ -625,7 +639,9 @@ impl crate::AppPhone for Android {
             plenty_sync::phone::runner::stop_folder(
                 &keep,
                 APP,
-                folder.as_ref().map(|f| f as &dyn plenty_sync::phone::folder::Folder),
+                folder
+                    .as_ref()
+                    .map(|f| f as &dyn plenty_sync::phone::folder::Folder),
             );
         }
     }
@@ -707,6 +723,11 @@ fn notification_hook(action: &str, _note: i32, phone: &ShellPhone) {
 /// Clock's background jobs (the read-out and its weather, Plenty Connect's sync, Home Assistant, backups).
 fn background_hook(job: &str, phone: &ShellPhone) -> bool {
     let files = phone.files();
+    // offline mode, the proxy and What this app sent hold for a job run without the app open too
+    let _ = crate::apply_outside(
+        &crate::load_saved(files.as_deref()).shared,
+        files.as_deref(),
+    );
     if job == clock_logic::othersync::JOB || job == clock_logic::othersync::JOB_SOON {
         let quick = job == clock_logic::othersync::JOB_SOON;
         let listen = if quick {
@@ -719,7 +740,9 @@ fn background_hook(job: &str, phone: &ShellPhone) -> bool {
         if !quick {
             if let (Some(keep), Some(store)) = (
                 sync_keep(phone),
-                files.as_deref().and_then(|f| plenty_store::Store::open(f).ok()),
+                files
+                    .as_deref()
+                    .and_then(|f| plenty_store::Store::open(f).ok()),
             ) {
                 crate::othersync::schedule(&Hook(phone), &keep, clock_logic::sync::minutes(&store));
             }

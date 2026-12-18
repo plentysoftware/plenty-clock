@@ -43,8 +43,8 @@ plenty_ui::lock_glue!(ClockWindow);
 
 #[cfg(target_os = "android")]
 mod android;
-mod phase2;
 mod othersync;
+mod phase2;
 mod phase3;
 mod widgets;
 
@@ -86,6 +86,10 @@ type Found = Option<Result<Vec<(String, String, String)>, String>>;
 
 /// What the app needs from the phone besides what Clock's logic needs (the shell on Android).
 pub trait AppPhone: Phone {
+    /// Is this app genuine? (About): Some(true) signed with the Plenty app key, Some(false) not, None unknown.
+    fn genuine(&self) -> Option<bool> {
+        None
+    }
     /// Opens a link (the privacy policy, feedback, Help).
     fn open_link(&self, url: &str);
     /// One of Android's own settings pages.
@@ -393,6 +397,8 @@ struct St {
     p3: phase3::P3,
     /// The region's first day of the week as the phone's calendar gave it last (for the shared Format page).
     first_day: std::cell::Cell<Option<i32>>,
+    /// Is this app genuine? (About), asked once at the start.
+    genuine: Option<bool>,
 }
 
 impl St {
@@ -467,7 +473,41 @@ impl St {
                 make::note(&w("clk_online_weather")),
                 make::note(&w("clk_online_ha")),
             ],
-            privacy: Default::default(),
+            privacy: self.privacy(),
+        }
+    }
+
+    /// The privacy round's pieces Clock turns on (Plenty Core's docs/PRIVACY-ROUND.md): Clock goes online for the
+    /// read-out's weather (Open-Meteo) and Home Assistant, so offline mode, a proxy or Tor for them, and What this app
+    /// sent; and Is this app genuine? in About. Not Share privately: what Clock shares is its own words and files
+    /// (a stopwatch's times, a .csv), with nothing hidden in them.
+    fn privacy(&self) -> plenty_ui::privacy::Privacy {
+        let sent = self
+            .files
+            .as_deref()
+            .map(|f| plenty_privacy::sent::SentLog::load(&f.join(SENT_FILE)).summary())
+            .unwrap_or_default()
+            .into_iter()
+            .map(|x| plenty_ui::privacy::SentLine {
+                host: x.host,
+                times: x.times,
+                last: x.last,
+            })
+            .collect();
+        let now = now_ms();
+        let offset = jiff::Timestamp::from_millisecond(now)
+            .map(|t| i64::from(t.to_zoned(jiff::tz::TimeZone::system()).offset().seconds()) * 1000)
+            .unwrap_or(0);
+        plenty_ui::privacy::Privacy {
+            pieces: plenty_ui::privacy::Pieces {
+                offline: true,
+                proxy: true,
+                sent: true,
+                ..Default::default()
+            },
+            genuine: self.genuine,
+            sent,
+            now: (now, offset),
         }
     }
 }
@@ -1137,6 +1177,8 @@ pub fn run(
 ) {
     let clock = Clock::open(phone.as_ref(), files.as_deref());
     let saved = load_saved(files.as_deref());
+    // offline mode, the proxy and What this app sent, from the start
+    let _ = apply_outside(&saved.shared, files.as_deref());
     let first = !clock.state.first_done;
     let st = Rc::new(RefCell::new(St {
         clock,
@@ -1164,6 +1206,7 @@ pub fn run(
         p2: phase2::P2::default(),
         p3: phase3::P3::default(),
         first_day: std::cell::Cell::new(None),
+        genuine: phone.genuine(),
     }));
     clock_logic::phone::make_channels(phone.as_ref());
     let apply = {
@@ -2597,6 +2640,27 @@ fn sends_key(k: String, row: &Row) -> String {
     }
 }
 
+/// What this app sent's list, in the app's files folder (never synced or sent).
+const SENT_FILE: &str = "privacy-sent.json";
+
+/// Offline mode and the proxy from the settings, and What this app sent's recorder: at the start, when they change,
+/// and before a background job. A proxy that can't be used is refused and its problem given back.
+pub(crate) fn apply_outside(
+    shared: &plenty_ui::shared::Shared,
+    files: Option<&std::path::Path>,
+) -> Option<String> {
+    let problem = plenty_sync::outside::set(shared.offline, &shared.proxy)
+        .err()
+        .map(|e| e.to_string());
+    let path = files.map(|f| f.join(SENT_FILE));
+    plenty_sync::outside::set_recorder(path.map(|p| {
+        Box::new(move |address: &str| {
+            let _ = plenty_privacy::sent::record_in(&p, address, now_ms());
+        }) as Box<dyn Fn(&str) + Send + Sync>
+    }));
+    problem
+}
+
 fn set_value(win: &ClockWindow, st: &Rc<RefCell<St>>, phone: &dyn AppPhone, key: &str, v: &Value) {
     if phase3::set_value(win, st, phone, key, v) {
         return;
@@ -2624,6 +2688,11 @@ fn set_value(win: &ClockWindow, st: &Rc<RefCell<St>>, phone: &dyn AppPhone, key:
         if key == "plenty_secure_screen" {
             phone.secure_screen(s.saved.shared.hide_screens);
         }
+        if key == "plenty_offline" || key == "plenty_proxy" {
+            if let Some(problem) = apply_outside(&s.saved.shared, s.files.as_deref()) {
+                win.set_message(problem.into());
+            }
+        }
         let c = s.saved.shared.choices.clone();
         apply_theme(win, &c, true, BAR, ACCENT);
         win.set_long_messages(c.long_messages);
@@ -2635,6 +2704,13 @@ fn set_value(win: &ClockWindow, st: &Rc<RefCell<St>>, phone: &dyn AppPhone, key:
 }
 
 fn settings_action(win: &ClockWindow, st: &Rc<RefCell<St>>, phone: &dyn AppPhone, id: &str) {
+    // What this app sent's Clear this list
+    if id == plenty_ui::privacy::CLEAR_SENT {
+        if let Some(f) = st.borrow().files.as_deref() {
+            let _ = std::fs::remove_file(f.join(SENT_FILE));
+        }
+        return;
+    }
     if othersync::action(win, st, phone, id) {
         return;
     }
