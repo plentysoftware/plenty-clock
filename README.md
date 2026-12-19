@@ -44,6 +44,8 @@
 Plenty Clock has your alarms, timers, stopwatch and world clocks in one simple app, and can keep them on your own Plenty Connect server so a new phone has them straight away. Rebuilt in Rust from 0.21.0, with everything it did before.
 
 > **Beta.** Plenty Clock is in beta (versions 0.x; the badge above shows the newest). It works and people use it every day, but expect the odd rough edge, and back up anything important. Releases are marked "(beta)".
+>
+> **0.22.0 (beta), next:** a fix-up release on Plenty Core 0.33.0, the same shared code as every other Plenty app. It is built and checked on GitHub, and not released yet.
 
 ## What it does
 
