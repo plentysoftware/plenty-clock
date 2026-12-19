@@ -1,5 +1,13 @@
 # Plenty Clock: status
 
+## 0.22.0 released (19 Dec 2026)
+
+- **Released:** https://github.com/plentysoftware/plenty-clock/releases/tag/v0.22.0 (pre-release, beta), from `main` 18684fe, Release run 50434544134.
+- **Signing:** all three APKs (arm64, armv7, x86_64) checked with `apksigner verify --print-certs`: SHA-256 `1a5e1a45d5a311f2806e65d273ced968aea737f7d70c9c5c8eb4bfe62a45d83b`, the family key.
+- **F-Droid:** plenty-fdroid repo.yml 50436263675 green; https://apps.plentysoftware.org/repo/index-v1.json lists 0.22.0.
+- **Website:** plentysoftware.org deploy.yml 50438771366 green; plentysoftware.org/apps/clock/ shows 0.22.0.
+- **Old releases:** 0.20.4 deleted; 0.21.0 kept as the fallback. Tags kept.
+
 ## Alignment round (18 Dec): 0.22.0 ready on `rust` (not released)
 
 **0.22.0 ready:** on Plenty Core v0.33.0 (the submodule at the tag, b75dbcd), `VERSION_CODE` 15, release note `.github/release-note.md`. **All green on `rust` 061ff52 (19 Dec):** Build 50402673434, Screens 50402673391 (all six screens), Household 50402673675. 061ff52 adds `android/gradle.properties` (Gradle 4 GB): Clock had none, so with `-p android` packaging ran on Gradle's 512 MB default and failed now and then (Build 50379941143's first try, in packageDebug). 4175b8f before it was green too (Build 50379941143, Screens 50379941361, Household 50379941966).
