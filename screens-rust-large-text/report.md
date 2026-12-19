@@ -54,7 +54,7 @@ Made-up content: tools/screens-before.sh (done).
   - No password: opened another app or Android's own screen
 - `023.png` large-text: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
   - Send to a device nearby: opened a dialog
-  - From a file: did nothing on screen
+  - From a file: opened another app or Android's own screen
 - `024.png` large-text: Settings › Your data › What's stored (over the page)
   - What's stored: opened a dialog
 - `025.png` large-text: Settings › Backups
@@ -142,7 +142,7 @@ Made-up content: tools/screens-before.sh (done).
 - `063.png` large-text: Settings › Nightstand
   - Nightstand: opened Nightstand
 - `064.png` large-text: Settings › Nightstand › Open nightstand
-  - Open nightstand: opened 10:03 pm, Friday 18 December.
+  - Open nightstand: opened 11:31 pm, Friday 18 December.
 - `065.png` large-text: Settings › Nightstand › Red numbers (switched)
   - Red numbers: switched on, then back
 - `066.png` large-text: Settings › Nightstand › Brightness, 30% (a list of 9)
