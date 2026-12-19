@@ -45,7 +45,7 @@ Plenty Clock has your alarms, timers, stopwatch and world clocks in one simple a
 
 > **Beta.** Plenty Clock is in beta (versions 0.x; the badge above shows the newest). It works and people use it every day, but expect the odd rough edge, and back up anything important. Releases are marked "(beta)".
 >
-> **0.22.0 (beta), next:** a fix-up release on Plenty Core 0.33.0, the same shared code as every other Plenty app. It is built and checked on GitHub, and not released yet.
+> **0.22.0 (beta), released 19 Dec 2026:** a fix-up release on Plenty Core 0.33.0, the same shared code as every other Plenty app.
 
 ## What it does
 
