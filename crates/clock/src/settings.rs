@@ -619,10 +619,10 @@ mod tests {
             ),
             (
                 "weather_lat",
-                &["", "-19.26", "90", "-90"],
+                &["", "-35.23", "90", "-90"],
                 &["90.1", "north", "NaN"],
             ),
-            ("weather_lon", &["", "146.8", "-180"], &["180.5", "inf"]),
+            ("weather_lon", &["", "149.2", "-180"], &["180.5", "inf"]),
             (
                 "ha_lights",
                 &["", "light.bed, scene.wake_up", "light.a,"],
@@ -630,7 +630,11 @@ mod tests {
             ),
             ("readout_voice", &["en-au-x-aua-local"], &["a\nb"]),
             ("readout_name", &["Declan"], &["\u{7}"]),
-            ("weather_place", &["Canberra, Queensland"], &["x\t"]),
+            (
+                "weather_place",
+                &["Canberra, Australian Capital Territory"],
+                &["x\t"],
+            ),
             (
                 "alarm_sound",
                 &["", "content://a", "plentymusic:liked"],
