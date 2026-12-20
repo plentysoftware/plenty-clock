@@ -392,15 +392,15 @@ mod tests {
             "nothing fetched without a place"
         );
         c.settings
-            .set("weather_lat", &serde_json::json!("-19.26"))
+            .set("weather_lat", &serde_json::json!("-35.23"))
             .unwrap();
         c.settings
-            .set("weather_lon", &serde_json::json!("146.82"))
+            .set("weather_lon", &serde_json::json!("149.22"))
             .unwrap();
         c.settings
             .set(
                 "weather_place",
-                &serde_json::json!("Canberra, Queensland"),
+                &serde_json::json!("Canberra, Australian Capital Territory"),
             )
             .unwrap();
         phone.web.borrow_mut().insert(
@@ -419,11 +419,11 @@ mod tests {
         let phone = Fake::new();
         phone.web.borrow_mut().insert(
             "https://geocoding-api.open-meteo.com/".into(),
-            r#"{"results":[{"name":"Canberra","admin1":"Queensland","country":"Australia","latitude":-35.23,"longitude":149.22}]}"#.into(),
+            r#"{"results":[{"name":"Canberra","admin1":"Australian Capital Territory","country":"Australia","latitude":-35.23,"longitude":149.22}]}"#.into(),
         );
-        let p = find_places(&|u| phone.fetch(u), "Towns ville").unwrap();
-        assert_eq!(p[0].0, "Canberra, Queensland, Australia");
-        assert!(phone.fetched.borrow()[0].ends_with("name=Towns%20ville"));
+        let p = find_places(&|u| phone.fetch(u), "Canb erra").unwrap();
+        assert_eq!(p[0].0, "Canberra, Australian Capital Territory, Australia");
+        assert!(phone.fetched.borrow()[0].ends_with("name=Canb%20erra"));
         let phone = Fake::new();
         assert!(find_places(&|u| phone.fetch(u), "x").is_err());
     }

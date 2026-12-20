@@ -74,7 +74,10 @@ fn a_0_20_4_file_comes_in_whole() {
     assert!(!s.bool("louder"));
     assert_eq!(s.text("paused_until"), "2027-01-02");
     assert_eq!(s.text("ha_lights"), "light.bedroom,scene.sunrise");
-    assert_eq!(s.text("weather_place"), "Canberra, Queensland, Australia");
+    assert_eq!(
+        s.text("weather_place"),
+        "Canberra, Australian Capital Territory, Australia"
+    );
     assert_eq!(s.vibration(), clock::vibes::Vibe::Heartbeat);
 }
 
